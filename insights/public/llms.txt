@@ -1,0 +1,23 @@
+# Insights by WeTakeFWD
+
+> An independent editorial publication covering practical AI, automation, software and business technology with clear sources and human editorial review.
+
+## Publication
+- [Homepage](https://insights.wetakefwd.online/): Latest and featured reporting
+- [About](https://insights.wetakefwd.online/about): Publication identity and purpose
+- [Editorial policy](https://insights.wetakefwd.online/editorial-policy): Sourcing, corrections and editorial standards
+- [Authors](https://insights.wetakefwd.online/author/wetakefwd-editorial-team): Editorial team profile and published work
+- [RSS feed](https://insights.wetakefwd.online/rss.xml): Latest published articles
+- [Sitemap](https://insights.wetakefwd.online/sitemap.xml): Index of public pages and articles
+
+## Core topics
+- Artificial intelligence and AI agents
+- Business and workflow automation
+- WhatsApp and customer communication
+- Software and digital operations
+- Technology for Indian small businesses
+
+## Parent project
+- [WeTakeFWD](https://www.wetakefwd.online/): AI automation, software and digital systems
+
+Articles identify their author, publication date, category and source links. Cite the canonical article URL when referring to published material.

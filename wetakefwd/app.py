@@ -97,11 +97,13 @@ def breadcrumb(items):
 ORGANIZATION_SCHEMA = {
     "@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE_URL}/#organization",
     "name": "WeTakeFWD", "alternateName": "We Take Forward", "url": SITE_URL,
-    "logo": f"{SITE_URL}/static/images/official-logo.png", "description": "AI automation and digital growth services for businesses in India.",
+    "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/static/images/official-logo.png", "width": 2560, "height": 640},
+    "description": "WeTakeFWD is an independent technology team building AI automation, websites, applications, custom software and digital growth systems for businesses in India.",
     "email": "wetakefwd@gmail.com", "telephone": "+91-8191904121",
     "areaServed": {"@type": "Country", "name": "India"},
     "sameAs": ["https://www.linkedin.com/company/wetakefwd-369/", "https://www.instagram.com/weta_kefwd", "https://x.com/wetakefwd"],
-    "knowsAbout": ["AI development", "AI automation", "AI agents", "business process automation", "custom software development", "AI chatbots"],
+    "knowsAbout": ["AI development", "AI automation", "AI agents", "business process automation", "custom software development", "AI chatbots", "website development", "app development", "CRM automation", "SEO", "Google Ads", "Meta Ads"],
+    "subjectOf": {"@type": "AboutPage", "@id": f"{SITE_URL}/about#about", "url": f"{SITE_URL}/about"},
     "contactPoint": {"@type": "ContactPoint", "telephone": "+91-8191904121", "email": "wetakefwd@gmail.com", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi"]},
 }
 
@@ -110,6 +112,14 @@ WEBSITE_SCHEMA = {
     "url": SITE_URL, "name": "WeTakeFWD", "alternateName": "We Take Forward",
     "description": "AI development, automation and custom software for businesses in India.",
     "publisher": {"@id": f"{SITE_URL}/#organization"}, "inLanguage": "en-IN",
+}
+
+ABOUT_PAGE_SCHEMA = {
+    "@context": "https://schema.org", "@type": "AboutPage", "@id": f"{SITE_URL}/about#about",
+    "url": f"{SITE_URL}/about", "name": "About WeTakeFWD",
+    "description": "Who WeTakeFWD is, what the team builds and how it works with businesses.",
+    "mainEntity": {"@id": f"{SITE_URL}/#organization"}, "isPartOf": {"@id": f"{SITE_URL}/#website"},
+    "inLanguage": "en-IN",
 }
 
 
@@ -137,6 +147,13 @@ def home():
     ]}
     return render_template("home_v2.html", organization_schema=ORGANIZATION_SCHEMA, website_schema=WEBSITE_SCHEMA, home_faq=HOME_FAQ,
                            home_faq_schema=faq_schema, featured_services=[SERVICE_BY_SLUG[slug] for slug in FEATURED_SLUGS])
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html", organization_schema=ORGANIZATION_SCHEMA,
+                           about_page_schema=ABOUT_PAGE_SCHEMA,
+                           breadcrumb_schema=breadcrumb([("Home", f"{SITE_URL}/"), ("About", f"{SITE_URL}/about")]))
 
 
 @app.route("/services")
@@ -308,7 +325,7 @@ def terms():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    urls = ([f"{SITE_URL}/", f"{SITE_URL}/services"] +
+    urls = ([f"{SITE_URL}/", f"{SITE_URL}/about", f"{SITE_URL}/services"] +
             [f"{SITE_URL}/services/{s['slug']}" for s in SERVICES] +
             [f"{SITE_URL}{page['path']}" for page in SEO_PAGES if not page.get('noindex')] +
             [f"{SITE_URL}/work", *[f"{SITE_URL}/work/{case['slug']}" for case in CASE_STUDIES]] +

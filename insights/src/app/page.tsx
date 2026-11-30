@@ -8,7 +8,7 @@ import { NewsletterSection } from "@/components/newsletter-section";
 import { NumberedList } from "@/components/numbered-list";
 import { categoryRecord, latestArticles } from "@/lib/queries";
 import { plainText } from "@/lib/article-content";
-import { PUBLICATION_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+import { absoluteUrl, PUBLICATION_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -38,6 +38,8 @@ export default async function HomePage() {
   const featured = latestPublished[0] ?? null;
   const latest = latestPublished.slice(1);
   const featuredReadingTime = featured ? Math.max(1, Math.ceil(plainText(featured.body).split(/\s+/).length / 220)) : 0;
+  const visibleArticles = featured ? [featured, ...latest] : latest;
+  const collectionSchema = { "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${SITE_URL}/#collection`, name: PUBLICATION_NAME, description: metadata.description, url: SITE_URL, isPartOf: { "@id": `${SITE_URL}/#website` }, mainEntity: { "@type": "ItemList", itemListElement: visibleArticles.map((article, index) => ({ "@type": "ListItem", position: index + 1, name: article.title, url: absoluteUrl(`/article/${article.slug}`) })) } };
 
   return <>
     <section className="home-featured"><div className="page-width">
@@ -59,5 +61,6 @@ export default async function HomePage() {
       </div>)}
     </div></section>
     <NewsletterSection />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema).replace(/</g, "\\u003c") }} />
   </>;
 }
