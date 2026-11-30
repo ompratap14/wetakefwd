@@ -15,6 +15,7 @@
 - [AI Automation for Clinics in Delhi NCR](https://www.wetakefwd.online/ai-automation-for-clinics-delhi-ncr): Free 20-minute workflow audit for clinics and diagnostic centres
 - [Insights](https://insights.wetakefwd.online/): Practical articles on AI and automation
 - [Practical Guides](https://www.wetakefwd.online/guides): Evergreen guides to AI automation, agents and business process improvement
+- [AI Automation Opportunity Calculator](https://www.wetakefwd.online/tools/automation-opportunity-calculator): Free planning tool for estimating recoverable work hours and choosing a first workflow to automate
 - [Selected Work](https://www.wetakefwd.online/work): Published case studies with real project screens
 - [Insights RSS](https://insights.wetakefwd.online/rss.xml): Latest articles in a machine-readable feed
 

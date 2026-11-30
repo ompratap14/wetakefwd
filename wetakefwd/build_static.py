@@ -33,7 +33,7 @@ def build():
     OUTPUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'static', OUTPUT / 'static', dirs_exist_ok=True)
     shutil.copy2(ROOT / 'static' / 'favicon.ico', OUTPUT / 'favicon.ico')
-    routes = (['/', '/about', '/services', '/work', '/guides', '/privacy', '/terms'] + ['/services/' + item['slug'] for item in SERVICES] +
+    routes = (['/', '/about', '/services', '/work', '/guides', '/tools/automation-opportunity-calculator', '/privacy', '/terms'] + ['/services/' + item['slug'] for item in SERVICES] +
               ['/guides/' + item['slug'] for item in GUIDES] +
               ['/work/' + item['slug'] for item in CASE_STUDIES] +
               [item['path'] for item in SEO_PAGES])

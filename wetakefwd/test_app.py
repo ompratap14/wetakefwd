@@ -25,7 +25,7 @@ class WebsiteTests(unittest.TestCase):
         self.values = dict(name="Test visitor", email="test@example.com", company="", service="Not sure yet", message="Test enquiry")
 
     def test_pages_and_primary_contact_link(self):
-        for path in (["/", "/about", "/services", "/work", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
+        for path in (["/", "/about", "/services", "/work", "/tools/automation-opportunity-calculator", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
                      ["/services/" + s["slug"] for s in site.SERVICES] +
                      ["/work/" + case["slug"] for case in site.CASE_STUDIES] +
                      [page["path"] for page in site.SEO_PAGES]):
@@ -80,13 +80,18 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('data-example-tab="future"', service)
         self.assertIn('data-example-panel="future" hidden', service)
         sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)
-        indexable_count = (3 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
+        indexable_count = (4 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
                            2 + 1 + len(site.CASE_STUDIES) + 1 + len(site.GUIDES))
         self.assertEqual(sitemap.count('<url>'), indexable_count)
-        self.assertEqual(sitemap.count('<lastmod>2026-11-28</lastmod>'), indexable_count)
+        self.assertEqual(sitemap.count('<lastmod>2026-11-30</lastmod>'), indexable_count)
         self.assertIn('<priority>1.0</priority>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/privacy</loc>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/terms</loc>', sitemap)
+        self.assertIn(f'<loc>{site.SITE_URL}/tools/automation-opportunity-calculator</loc>', sitemap)
+        calculator = self.client.get('/tools/automation-opportunity-calculator').get_data(as_text=True)
+        self.assertIn('AI Automation Opportunity Calculator', calculator)
+        self.assertIn('data-automation-calculator', calculator)
+        self.assertIn('"@type": "WebApplication"', calculator)
         about = self.client.get('/about').get_data(as_text=True)
         self.assertIn('AboutPage', about)
         self.assertIn('What is', about)

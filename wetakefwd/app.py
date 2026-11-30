@@ -323,6 +323,27 @@ def terms():
     return render_template("legal.html", page="terms")
 
 
+@app.route("/tools/automation-opportunity-calculator")
+def automation_calculator():
+    canonical = f"{SITE_URL}/tools/automation-opportunity-calculator"
+    tool_schema = {
+        "@context": "https://schema.org", "@type": "WebApplication",
+        "name": "AI Automation Opportunity Calculator", "url": canonical,
+        "description": "A free planning calculator that estimates recoverable work hours and helps businesses choose a practical first workflow to automate.",
+        "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+        "provider": {"@id": f"{SITE_URL}/#organization"},
+    }
+    return render_template(
+        "automation_calculator.html", tool_schema=tool_schema,
+        breadcrumb_schema=breadcrumb([
+            ("Home", f"{SITE_URL}/"),
+            ("AI Automation Opportunity Calculator", canonical),
+        ]),
+    )
+
+
 @app.route("/sitemap.xml")
 def sitemap():
     urls = ([f"{SITE_URL}/", f"{SITE_URL}/about", f"{SITE_URL}/services"] +
@@ -330,13 +351,14 @@ def sitemap():
             [f"{SITE_URL}{page['path']}" for page in SEO_PAGES if not page.get('noindex')] +
             [f"{SITE_URL}/work", *[f"{SITE_URL}/work/{case['slug']}" for case in CASE_STUDIES]] +
             [f"{SITE_URL}/guides", *[f"{SITE_URL}/guides/{guide['slug']}" for guide in GUIDES]] +
+            [f"{SITE_URL}/tools/automation-opportunity-calculator"] +
             [f"{SITE_URL}/privacy", f"{SITE_URL}/terms"])
-    updated = "2026-11-28"
+    updated = "2026-11-30"
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":
             priority, frequency = "1.0", "weekly"
-        elif url == f"{SITE_URL}/services":
+        elif url in (f"{SITE_URL}/services", f"{SITE_URL}/tools/automation-opportunity-calculator"):
             priority, frequency = "0.9", "monthly"
         else:
             priority, frequency = "0.8", "monthly"
