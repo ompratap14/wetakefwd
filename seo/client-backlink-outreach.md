@@ -2,9 +2,11 @@
 
 Updated: 30 November 2026
 
+> **CLOSED — DO NOT CONTACT CLIENTS.** On 30 November 2026, WeTakeFWD decided not to request backlink or credit placement from these clients. This file is retained only as a historical planning record. Do not send the messages or place links without a new, explicit client request and permission.
+
 ## Objective
 
-Earn genuine, relevant citations from clients whose work is already documented on the WeTakeFWD website. Each link should help a visitor understand who designed or built the referenced digital work. Do not purchase these links, mass-produce identical anchor text, or place them without the client's permission.
+Historical proposal only. The active SEO strategy must use independent editorial mentions, relevant directories, original research, useful public resources and voluntary citations instead of client backlink requests.
 
 ## Best placement
 
