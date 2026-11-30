@@ -277,6 +277,7 @@ button,input,select,textarea,.button,.nav-contact,.neo-btn,.neo-text-link,.neo-c
 .neo-audit .neo-btn{min-width:230px;justify-content:space-between;border:1px solid #ffffff33;border-radius:13px;background:#fff;color:#13265a;box-shadow:0 12px 30px #08132d40}
 .neo-audit .neo-btn:hover{background:#b9cbff;color:#111c36;transform:translateY(-2px)}
 .neo-audit small{color:#b9c5dc;line-height:1.5}
+.audit-deliverables{display:grid;gap:9px;margin:0 0 26px;padding:0;list-style:none;color:#fff}.audit-deliverables li{position:relative;padding-left:27px;font-size:14px;font-weight:700}.audit-deliverables li::before{content:"✓";position:absolute;left:0;top:-1px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#b9cbff;color:#111c36;font-size:11px}.audit-expectation{display:grid;gap:8px;margin-top:30px;padding:20px;border:1px solid #ffffff24;border-radius:16px;background:#ffffff0a}.audit-expectation b{margin-bottom:4px;color:#fff}.audit-expectation span{color:#cbd3e4;font-size:14px}.form-intro{margin:-8px 0 22px!important;color:#667085!important;font-size:14px!important}
 @media(max-width:760px){
   .neo-audit{padding:56px 0}
   .neo-audit-grid{grid-template-columns:1fr;gap:36px;padding:42px 30px}

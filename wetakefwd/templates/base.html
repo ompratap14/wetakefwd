@@ -57,13 +57,13 @@
           <a href="{{ url_for('home') }}#process">How we work</a>
           <a href="{{ url_for('guides_index') }}">Guides</a>
           <a href="{{ url_for('work_index') }}">Work</a>
-          <a class="nav-contact" href="{{ url_for('home') }}#contact">Let's talk <span aria-hidden="true">↗</span></a>
+          <a class="nav-contact" href="{{ url_for('home') }}#contact" data-track="audit_cta" data-track-location="navigation">Free audit <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
       <button class="menu-button" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </header>
-  <a class="floating-project-cta" href="{{ url_for('home') }}#contact" aria-label="Start a project with WeTakeFWD"><span>Start a project</span><b aria-hidden="true">↗</b></a>
+  <a class="floating-project-cta" href="{{ url_for('home') }}#contact" aria-label="Request a free workflow audit from WeTakeFWD" data-track="audit_cta" data-track-location="floating"><span>Free workflow audit</span><b aria-hidden="true">↗</b></a>
   <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
   <footer class="site-footer">
     <div class="container">

@@ -56,3 +56,28 @@ if(home&&!reduceMotion){
     });
   }
 }
+
+// First-party conversion signals for GTM/GA4. No personal form data is collected here.
+window.dataLayer=window.dataLayer||[];
+const pushConversion=(eventName,details={})=>window.dataLayer.push({event:eventName,...details});
+document.querySelectorAll('[data-track]').forEach(element=>{
+  element.addEventListener('click',()=>pushConversion(element.dataset.track,{
+    cta_location:element.dataset.trackLocation||'unspecified',
+    page_path:window.location.pathname
+  }));
+});
+const leadForm=document.querySelector('[data-lead-form]');
+if(leadForm){
+  let started=false;
+  leadForm.addEventListener('input',()=>{
+    if(started)return;
+    started=true;
+    pushConversion('lead_form_start',{form_name:'free_workflow_audit',page_path:window.location.pathname});
+  },{once:true});
+  leadForm.addEventListener('submit',()=>pushConversion('generate_lead',{
+    form_name:'free_workflow_audit',page_path:window.location.pathname
+  }));
+}
+if(document.querySelector('[data-lead-success]')){
+  pushConversion('lead_confirmation_view',{form_name:'free_workflow_audit',page_path:window.location.pathname});
+}
