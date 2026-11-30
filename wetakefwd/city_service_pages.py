@@ -3,6 +3,7 @@
 CITY_CONTEXTS = {
     "Etah": {
         "slug": "etah",
+        "schema_type": "AdministrativeArea",
         "audience": "schools, retailers, restaurants, clinics and local service teams",
         "context": "Many Etah teams manage customer communication and operations through calls, WhatsApp, paper and spreadsheets. A focused digital system can connect those steps without making the process difficult for staff or customers.",
         "example": "an Etah school or service business",
@@ -112,6 +113,38 @@ SERVICE_PROFILES = {
         "outcome": "can launch a controlled operations portal that connects customer records, tasks, documents and reporting around the way its team works.",
         "faq": ("Who owns the custom software?", "Code, hosting, access, data, documentation and support responsibilities are agreed clearly in the proposal before development starts."),
     },
+    "seo-services": {
+        "label": "SEO Services", "parent": "/services/seo-services",
+        "summary": "Search foundations, useful service content and local visibility built around the questions real customers ask.",
+        "approach": "We review the website, search demand, service areas, Google Business Profile, internal links and enquiry journey before deciding what to improve. The work prioritises accurate pages and measurable enquiries over manufactured keyword volume.",
+        "includes": ["Technical and on-page SEO review", "Service and local-search content planning", "Google Business Profile guidance", "Search Console, analytics and enquiry measurement"],
+        "outcome": "can organise its most important services into clear pages, improve local business information and measure which searches create calls, forms or WhatsApp conversations.",
+        "faq": ("Can you guarantee first position on Google?", "No responsible SEO provider can guarantee a position. We improve relevance, technical quality, local trust signals and measurement, then use Search Console evidence to guide the next priorities."),
+    },
+    "google-ads": {
+        "label": "Google Ads Management", "parent": "/services/meta-google-ads",
+        "summary": "Focused search campaigns and landing pages for people already looking for a relevant local service.",
+        "approach": "We separate high-intent searches from research and unrelated traffic, align each campaign with a useful landing page and define call, form or WhatsApp conversions before spending. Search terms, locations and lead quality are reviewed regularly.",
+        "includes": ["Search-intent and campaign planning", "Keyword, location and exclusion setup", "Landing-page and conversion tracking", "Search-term and lead-quality review"],
+        "outcome": "can advertise a priority service to a defined local area, send visitors to a focused page and measure which searches produce useful enquiries rather than counting clicks alone.",
+        "faq": ("Does the advertising budget include your management fee?", "Media spend is paid to Google and is kept separate from planning, setup and management fees. The proposed scope states both clearly before a campaign begins."),
+    },
+    "meta-ads": {
+        "label": "Meta Ads Management", "parent": "/services/meta-google-ads",
+        "summary": "Facebook and Instagram campaigns connected to a clear offer, useful creative and dependable lead follow-up.",
+        "approach": "We define the audience, message, creative formats and enquiry path before launching. Leads can be routed into a form, WhatsApp or CRM workflow, with campaign decisions based on qualified conversations rather than low-cost form submissions alone.",
+        "includes": ["Audience and offer planning", "Facebook and Instagram campaign setup", "Creative and landing-page coordination", "Lead tracking, routing and follow-up"],
+        "outcome": "can promote a defined offer to a relevant local audience, capture useful enquiry details and notify the responsible person while campaign and lead quality remain visible.",
+        "faq": ("Do Meta ads work for every local business?", "Not automatically. The offer, audience, creative, margin, follow-up capacity and realistic test budget must support the channel. We review those conditions before recommending a campaign."),
+    },
+    "social-media-marketing": {
+        "label": "Social Media Marketing", "parent": "/services/social-content",
+        "summary": "A practical content and publishing system that makes a local business easier to understand and trust.",
+        "approach": "We build content around real services, customer questions, proof and business moments instead of posting generic graphics. The plan defines useful themes, formats, approvals and the path from a post to an enquiry.",
+        "includes": ["Content themes and monthly planning", "Post, short-video and campaign creative", "Publishing and approval workflow", "Enquiry path and performance review"],
+        "outcome": "can turn common customer questions, real work and useful updates into a consistent social presence with a clear route to call, message or enquire.",
+        "faq": ("How often should a local business post?", "Consistency and usefulness matter more than a fixed daily volume. We recommend a sustainable schedule based on available proof, customer questions and the team’s ability to respond."),
+    },
 }
 
 ROUTE_SPECS = [
@@ -124,6 +157,7 @@ ROUTE_SPECS = [
     *( ("restaurant-website-development", city) for city in ("Etah", "Agra") ),
     ("custom-crm-development", "Agra"),
     ("custom-software-development", "Noida"),
+    *( (service, "Etah") for service in ("seo-services", "google-ads", "meta-ads", "social-media-marketing") ),
 ]
 
 
@@ -134,6 +168,7 @@ def build_page(service_slug, city_name):
     path = f"/{service_slug}/{city['slug']}"
     return dict(
         slug=f"{service_slug}-{city['slug']}", path=path, location=city_name,
+        area_type=city.get("schema_type", "City"),
         primary_keyword=title, title=title, short_title=f"{city_name} {service['label'].lower()}",
         category=f"{city_name.upper()} / {service['label'].upper()}",
         summary=f"{service['summary']} Built for {city['audience']} in {city_name}.",

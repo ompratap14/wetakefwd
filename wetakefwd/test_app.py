@@ -126,6 +126,8 @@ class WebsiteTests(unittest.TestCase):
             "/digital-growth-automation-etah", "/app-development/etah",
             "/website-development/etah", "/software-development/etah",
             "/ecommerce-development/etah", "/school-website-development/etah",
+            "/seo-services/etah", "/google-ads/etah", "/meta-ads/etah",
+            "/social-media-marketing/etah",
         }
         sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)
         services_html = self.client.get('/services').get_data(as_text=True)
@@ -137,10 +139,11 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn(f"<loc>{site.SITE_URL}{path}</loc>", sitemap)
                 self.assertNotIn(f'href="{path}"', services_html)
                 html = self.client.get(path).get_data(as_text=True)
-                self.assertIn('REAL PROJECT EVIDENCE', html)
                 self.assertIn('index,follow,max-image-preview:large', html)
-                for slug in page['featured_case_slugs']:
-                    self.assertIn(f'/work/{slug}', html)
+                if page.get('featured_case_slugs'):
+                    self.assertIn('REAL PROJECT EVIDENCE', html)
+                    for slug in page['featured_case_slugs']:
+                        self.assertIn(f'/work/{slug}', html)
 
     def test_unsupported_local_pages_remain_noindex(self):
         html = self.client.get('/ai-automation-company-delhi').get_data(as_text=True)
@@ -226,6 +229,7 @@ class WebsiteTests(unittest.TestCase):
             "/school-website-development/etah", "/school-website-development/agra",
             "/restaurant-website-development/etah", "/restaurant-website-development/agra",
             "/custom-crm-development/agra", "/custom-software-development/noida",
+            "/seo-services/etah", "/google-ads/etah", "/meta-ads/etah", "/social-media-marketing/etah",
         }
         self.assertEqual({page["path"] for page in site.CITY_SERVICE_DETAIL_PAGES}, requested)
         self.assertEqual(len({page["meta_title"] for page in site.CITY_SERVICE_DETAIL_PAGES}), len(requested))

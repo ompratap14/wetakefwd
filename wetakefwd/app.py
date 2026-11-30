@@ -201,7 +201,7 @@ def seo_service_page(slug):
     elif service["location"] == "Delhi NCR":
         area_served = {"@type": "AdministrativeArea", "name": "Delhi NCR"}
     else:
-        area_served = {"@type": "City", "name": service["location"]}
+        area_served = {"@type": service.get("area_type", "City"), "name": service["location"]}
     service_schema = {"@context": "https://schema.org", "@type": "Service", "name": service["title"],
                       "description": service["summary"], "url": canonical,
                       "provider": {"@id": f"{SITE_URL}/#organization"},

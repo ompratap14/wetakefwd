@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "installCommand": "echo Static site: no dependencies to install",
   "buildCommand": "echo Static site: using committed dist directory",
+  "rewrites": [{ "source": "/publication-feed.xml", "destination": "https://insights.wetakefwd.online/rss.xml" }],
   "headers": [
     {
       "source": "/(.*)",

@@ -147,18 +147,19 @@ SEO_PAGES.extend(LOCATION_MARKETING_PAGES)
 CITY_SERVICE_PAGES = [
     dict(
         slug="digital-growth-automation-etah", path="/digital-growth-automation-etah",
-        location="Etah", primary_keyword="Digital Growth and Automation Services in Etah",
+        location="Etah", area_type="AdministrativeArea", primary_keyword="Digital Growth and Automation Services in Etah",
         title="Digital Growth and Automation Services in Etah", short_title="Etah digital systems",
         category="ETAH / DIGITAL GROWTH + AUTOMATION",
         summary="Websites, marketing, custom software and practical automation for Etah businesses ready to improve how they attract customers and manage everyday work.",
         intro="Businesses in Etah often manage enquiries, follow-ups, records and customer communication through a mix of phone calls, WhatsApp, paper and spreadsheets. WeTakeFWD helps turn those disconnected steps into a clearer digital journey—from being discovered online to responding quickly and keeping important work organised.",
         detail="The right starting point depends on the bottleneck. A school may need a clearer admissions and parent communication flow; a retailer may need local discovery and faster enquiry handling; a clinic or service business may need appointment, reminder and follow-up automation. We begin with one useful outcome, preserve human ownership and build only what the team can maintain.",
-        includes=["Local search, websites and lead generation", "WhatsApp enquiry and follow-up workflows", "Custom dashboards, portals and business software", "AI-assisted automation with human review"],
+        includes=["Website, app and ecommerce development", "SEO, Google Ads, Meta Ads and social content", "WhatsApp enquiry and follow-up workflows", "Custom software and AI-assisted automation"],
         use_case="An Etah school can connect its website enquiry form to an organised admissions workflow, acknowledge parents immediately, assign follow-up to the right staff member and keep every conversation visible without replacing the personal support families expect.",
         meta_title="Digital Growth & Automation Services in Etah | WeTakeFWD",
-        meta_description="Digital growth, websites, custom software, WhatsApp workflows and AI automation services for schools, shops and growing businesses in Etah.",
+        meta_description="Websites, apps, SEO, Google and Meta ads, software and AI automation for schools, shops and growing businesses across Etah district.",
         faq=[
-            ("What services does WeTakeFWD provide for Etah businesses?", "We can combine websites, local search, digital campaigns, lead handling, WhatsApp and CRM workflows, custom software and practical AI automation. The first scope is based on the business problem rather than a fixed package."),
+            ("What services does WeTakeFWD provide for Etah businesses?", "We can combine websites, apps, ecommerce, SEO, Google Ads, Meta Ads, social content, lead handling, WhatsApp and CRM workflows, custom software and practical AI automation. The first scope is based on the business problem rather than a fixed package."),
+            ("Which areas around Etah can you support?", "We can work remotely with organisations across Etah district, including Etah city, Jalesar, Aliganj, Awagarh and nearby areas. Any on-site requirement, availability or local presence is confirmed accurately before work begins."),
             ("Can you work with schools, shops, clinics and restaurants in Etah?", "Yes. We shape the workflow around the organisation, its customers and the tools already in use. Any sector-specific privacy, consent or professional requirement must be reviewed before implementation."),
             ("Do you need to replace our current tools?", "Not always. We first assess the website, WhatsApp process, spreadsheets, CRM or other systems already in use and keep what still works."),
             ("Can you guarantee that an Etah business will rank first on Google?", "No. Search visibility depends on relevance, competition, technical quality, reviews, authority and ongoing work. We improve the elements we can control and measure performance through Search Console and enquiry data."),
@@ -305,7 +306,10 @@ for page in CITY_SERVICE_DETAIL_PAGES:
         candidate["path"] for candidate in CITY_SERVICE_DETAIL_PAGES
         if candidate["location"] == page["location"] and candidate["path"] != page["path"]
     ]
-    page["related_paths"] = [page["parent_path"], *city_peers[:2]]
+    if page["location"] == "Etah":
+        page["related_paths"] = [page["parent_path"], "/digital-growth-automation-etah", *city_peers[:1]]
+    else:
+        page["related_paths"] = [page["parent_path"], *city_peers[:2]]
 
 AI_LOCATION_PAGES = [
     dict(slug="ai-agency-delhi", path="/ai-agency-delhi", location="Delhi", primary_keyword="AI Agency in Delhi", title="AI Agency in Delhi", short_title="Delhi AI solutions", category="DELHI / AI SOLUTIONS", summary="Practical AI agents, automation and custom applications for Delhi businesses that want measurable operational improvement.", intro="WeTakeFWD helps Delhi businesses move from AI ideas to controlled, useful systems. We begin with a specific workflow, the information it depends on and the decisions that must remain with people, then design the smallest reliable solution that can prove value.", detail="Projects can combine AI agents, knowledge assistants, document processing, CRM automation and custom software. Every scope includes clear permissions, testing, human escalation and a plan for what happens after launch—not just a demonstration.", includes=["AI opportunity and workflow discovery", "AI agents and knowledge assistants", "Business automation and integrations", "Evaluation, guardrails and human review"], use_case="A Delhi service company can use an AI assistant to classify enquiries, find approved service information, prepare a response and ask a team member to approve it before anything is sent.", meta_title="AI Agency in Delhi | Agents & Automation — WeTakeFWD", meta_description="AI agency serving Delhi businesses with AI agents, workflow automation, knowledge assistants and custom AI applications built with human oversight.", faq=[("What should I look for in the best AI agency in Delhi?", "Look for clear problem definition, evidence-based scoping, secure data handling, evaluation, human controls and realistic ownership after launch—not broad claims or a model demo alone."), ("Does WeTakeFWD work with businesses throughout Delhi?", "Yes. We can deliver remotely and shape the solution around your team, systems and service area. Any on-site requirement is agreed during discovery.")]),
@@ -362,6 +366,27 @@ for _local_page in SEO_PAGES:
         _local_page["show_in_directory"] = False
         _local_page["featured_case_slugs"] = LOCAL_PROOF_CASES[_local_page["path"]]
 
+# These are services WeTakeFWD offers across Etah district. They are indexable
+# service-area pages, but deliberately do not borrow unrelated project case
+# studies as evidence of advertising or SEO performance.
+ETAH_SERVICE_AREA_PATHS = {
+    "/seo-services/etah", "/google-ads/etah", "/meta-ads/etah", "/social-media-marketing/etah",
+}
+for _local_page in SEO_PAGES:
+    if _local_page.get("path") in ETAH_SERVICE_AREA_PATHS:
+        _local_page["noindex"] = False
+        _local_page["show_in_directory"] = False
+
+_etah_hub = next(page for page in CITY_SERVICE_PAGES if page["path"] == "/digital-growth-automation-etah")
+_etah_hub["local_service_links"] = [
+    next(page for page in SEO_PAGES if page["path"] == path)
+    for path in (
+        "/website-development/etah", "/app-development/etah", "/software-development/etah",
+        "/ecommerce-development/etah", "/school-website-development/etah", "/seo-services/etah",
+        "/google-ads/etah", "/meta-ads/etah", "/social-media-marketing/etah",
+    )
+]
+
 
 def _short_meta(text, limit=158):
     """Keep search snippets concise without cutting a word in half."""
@@ -375,5 +400,13 @@ for _service in SERVICES:
         f"{_service['summary']} Explore WeTakeFWD's practical approach for businesses in India."
     )
 
+LOCAL_DESCRIPTIONS = {
+    "/school-website-development/etah": "Explore school website development in Etah for admissions, campus information and parent enquiries. See our work for Dr. Lokman Das Public School.",
+    "/ecommerce-development/etah": "Plan an online store in Etah with a product catalogue, cart and delivery checkout. Explore SS Cafe’s ordering app for a local example.",
+    "/seo-services/etah": "SEO services in Etah for stronger local visibility, useful service pages, Google Business Profile guidance and measurable enquiries.",
+    "/google-ads/etah": "Google Ads management in Etah with focused search campaigns, relevant landing pages, conversion tracking and lead-quality reviews.",
+    "/meta-ads/etah": "Meta Ads management in Etah for Facebook and Instagram campaigns, useful creative, lead tracking and dependable follow-up.",
+    "/social-media-marketing/etah": "Social media marketing in Etah with useful content planning, creative production, publishing workflows and clearer enquiry paths.",
+}
 for _page in SEO_PAGES:
-    _page["meta_description"] = _short_meta(_page["meta_description"])
+    _page["meta_description"] = LOCAL_DESCRIPTIONS.get(_page["path"], _short_meta(_page["meta_description"]))
