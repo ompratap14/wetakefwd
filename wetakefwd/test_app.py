@@ -25,7 +25,7 @@ class WebsiteTests(unittest.TestCase):
         self.values = dict(name="Test visitor", email="test@example.com", company="", service="Not sure yet", message="Test enquiry")
 
     def test_pages_and_primary_contact_link(self):
-        for path in (["/", "/about", "/services", "/work", "/tools/automation-opportunity-calculator", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
+        for path in (["/", "/about", "/services", "/work", "/guides", "/ai-for-business", "/tools/automation-opportunity-calculator", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
                      ["/services/" + s["slug"] for s in site.SERVICES] +
                      ["/work/" + case["slug"] for case in site.CASE_STUDIES] +
                      [page["path"] for page in site.SEO_PAGES]):
@@ -39,7 +39,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(self.client.get("/services/unknown").status_code, 404)
 
     def test_public_pages_have_distinct_seo_metadata_and_brand_logo(self):
-        paths = (["/", "/about", "/services"] + ["/services/" + s["slug"] for s in site.SERVICES] +
+        paths = (["/", "/about", "/services", "/ai-for-business"] + ["/services/" + s["slug"] for s in site.SERVICES] +
                  [page["path"] for page in site.SEO_PAGES])
         titles = set()
         for path in paths:
@@ -81,7 +81,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('data-example-tab="future"', service)
         self.assertIn('data-example-panel="future" hidden', service)
         sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)
-        indexable_count = (4 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
+        indexable_count = (5 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
                            2 + 1 + len(site.CASE_STUDIES) + 1 + len(site.GUIDES))
         self.assertEqual(sitemap.count('<url>'), indexable_count)
         self.assertEqual(sitemap.count('<lastmod>2026-12-01</lastmod>'), indexable_count)
@@ -98,6 +98,18 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('What is', about)
         with self.client.get('/robots.txt') as robots_response:
             self.assertIn('OAI-SearchBot', robots_response.get_data(as_text=True))
+
+    def test_ai_for_business_pillar_is_indexable_and_connected(self):
+        html = self.client.get('/ai-for-business').get_data(as_text=True)
+        self.assertIn('<link rel="canonical" href="https://www.wetakefwd.online/ai-for-business">', html)
+        self.assertIn('index,follow,max-image-preview:large', html)
+        self.assertIn('AI Strategy and Roadmap for Business', html)
+        self.assertIn('RAG and AI Knowledge Systems for Business', html)
+        self.assertIn('AI Evaluation and Governance for Business', html)
+        self.assertIn('"@type": "CollectionPage"', html)
+        self.assertIn('"@type": "FAQPage"', html)
+        self.assertIn('/ai-for-business', self.client.get('/guides').get_data(as_text=True))
+        self.assertIn('>AI Hub</a>', self.client.get('/').get_data(as_text=True))
 
     def test_evergreen_guides_are_indexable_and_discoverable(self):
         index_html = self.client.get('/guides').get_data(as_text=True)

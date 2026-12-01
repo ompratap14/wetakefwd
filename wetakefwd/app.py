@@ -267,6 +267,39 @@ def guides_index():
                            breadcrumb_schema=breadcrumb([("Home", f"{SITE_URL}/"), ("Guides", canonical)]))
 
 
+@app.route("/ai-for-business")
+def ai_for_business():
+    canonical = f"{SITE_URL}/ai-for-business"
+    pillar_slugs = (
+        "ai-strategy-roadmap-for-business", "rag-knowledge-systems-for-business",
+        "ai-evaluation-governance-business", "ai-development-services-india-cost-process-use-cases",
+        "ai-automation-roi-calculator-india", "ai-agent-vs-chatbot",
+    )
+    pillar_guides = [GUIDE_BY_SLUG[slug] for slug in pillar_slugs]
+    faq = [
+        ("What is AI for business?", "AI for business means applying AI within a defined product or workflow to improve a measurable outcome. The complete system includes software, information, controls, evaluation, people and operating ownership."),
+        ("Where should a business start with AI?", "Start with one frequent problem, record the current baseline and test the smallest AI-assisted step. Avoid beginning with an organisation-wide platform or a model chosen before the workflow is understood."),
+        ("What is the difference between AI automation and an AI agent?", "AI automation connects a workflow using rules, integrations and AI where interpretation is needed. An AI agent is a design within that workflow that can choose among permitted tools to work toward a defined outcome."),
+        ("How can a business manage AI risk?", "Define ownership, approved information, permissions, evaluation cases, human review, monitoring and escalation in proportion to the consequences of an incorrect output or action."),
+    ]
+    page_schema = {
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": "AI for Business",
+        "description": "An evergreen guide to AI strategy, systems, implementation, evaluation, governance and operations for businesses.",
+        "url": canonical, "isPartOf": {"@id": f"{SITE_URL}/#website"},
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": guide["title"], "url": f"{SITE_URL}/guides/{guide['slug']}"}
+            for index, guide in enumerate(pillar_guides, 1)
+        ]},
+    }
+    faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
+        for question, answer in faq
+    ]}
+    return render_template("ai_for_business.html", pillar_guides=pillar_guides, faq=faq,
+                           page_schema=page_schema, faq_schema=faq_schema,
+                           breadcrumb_schema=breadcrumb([("Home", f"{SITE_URL}/"), ("AI for Business", canonical)]))
+
+
 @app.route("/guides/<slug>")
 def guide_page(slug):
     guide = GUIDE_BY_SLUG.get(slug)
@@ -347,7 +380,7 @@ def automation_calculator():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    urls = ([f"{SITE_URL}/", f"{SITE_URL}/about", f"{SITE_URL}/services"] +
+    urls = ([f"{SITE_URL}/", f"{SITE_URL}/about", f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business"] +
             [f"{SITE_URL}/services/{s['slug']}" for s in SERVICES] +
             [f"{SITE_URL}{page['path']}" for page in SEO_PAGES if not page.get('noindex')] +
             [f"{SITE_URL}/work", *[f"{SITE_URL}/work/{case['slug']}" for case in CASE_STUDIES]] +
@@ -359,7 +392,7 @@ def sitemap():
     for url in urls:
         if url == f"{SITE_URL}/":
             priority, frequency = "1.0", "weekly"
-        elif url in (f"{SITE_URL}/services", f"{SITE_URL}/tools/automation-opportunity-calculator"):
+        elif url in (f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business", f"{SITE_URL}/tools/automation-opportunity-calculator"):
             priority, frequency = "0.9", "monthly"
         else:
             priority, frequency = "0.8", "monthly"

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}AI for Business | Strategy, Systems & Implementation{% endblock %}
+{% block description %}A practical, evergreen guide to AI for business: strategy, use cases, implementation, knowledge systems, evaluation, governance and responsible operations.{% endblock %}
+{% block canonical %}{{ site_url }}/ai-for-business{% endblock %}
+{% block schema %}<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script><script type="application/ld+json">{{ page_schema|tojson }}</script><script type="application/ld+json">{{ faq_schema|tojson }}</script>{% endblock %}
+{% block content %}
+<article class="ai-pillar">
+  <header class="ai-pillar-hero"><div class="shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span>AI for business</nav><span class="eyebrow">EVERGREEN AI KNOWLEDGE / WETAKEFWD</span><h1>AI for business<em>.</em></h1><p>Understand where AI creates value, how dependable systems are built and what responsible operation requires—from the first workflow to long-term governance.</p><div class="ai-pillar-actions"><a class="button button-coral" href="{{ url_for('seo_service_page', slug='ai-development-services-india') }}">Explore AI development</a><a href="{{ url_for('automation_calculator') }}">Estimate ROI and payback</a></div></div></header>
+
+  <section class="ai-pillar-intro section-space"><div class="shell story-grid"><div><span class="eyebrow">THE ENDURING QUESTION</span><h2>What should AI<br><em>be responsible for?</em></h2></div><div><p class="story-lead">Models, interfaces and product names will change. The durable work is defining a useful responsibility, supplying trustworthy information, limiting permissions, measuring quality and keeping people accountable.</p><p>Use this hub to choose the right starting point and move through the complete AI system lifecycle without treating every business problem as a model problem.</p></div></div></section>
+
+  <section class="ai-pillar-lifecycle section-space"><div class="shell"><div class="section-head"><span class="eyebrow">THE AI SYSTEM LIFECYCLE</span><span class="eyebrow">FROM INTENT TO OPERATION</span></div><div class="ai-lifecycle-grid">
+    <article><span>STRATEGY</span><h2>Choose the outcome</h2><p>Define the user, workflow, baseline, value, risk and reason AI may be useful.</p><a href="{{ url_for('guide_page', slug='ai-strategy-roadmap-for-business') }}">AI strategy and roadmap</a></article>
+    <article><span>KNOWLEDGE</span><h2>Ground the system</h2><p>Prepare approved information, retrieval, permissions, citations and update ownership.</p><a href="{{ url_for('guide_page', slug='rag-knowledge-systems-for-business') }}">RAG and knowledge systems</a></article>
+    <article><span>BUILD</span><h2>Connect the workflow</h2><p>Combine software, model APIs, rules, tools, validation and human escalation.</p><a href="{{ url_for('seo_service_page', slug='ai-development-services-india') }}">AI development services</a></article>
+    <article><span>EVALUATE</span><h2>Prove quality</h2><p>Test representative cases, failure modes, costs and decisions before release.</p><a href="{{ url_for('guide_page', slug='ai-evaluation-governance-business') }}">Evaluation and governance</a></article>
+    <article><span>OPERATE</span><h2>Monitor real use</h2><p>Track outcomes, exceptions, changing information, usage, cost and ownership.</p><a href="{{ url_for('guide_page', slug='ai-evaluation-governance-business') }}#section-5">Operating controls</a></article>
+    <article><span>IMPROVE</span><h2>Expand with evidence</h2><p>Add responsibility only after the first workflow remains dependable in practice.</p><a href="{{ url_for('guide_page', slug='ai-automation-roi-calculator-india') }}">Measure ROI</a></article>
+  </div></div></section>
+
+  <section class="ai-pillar-paths section-space"><div class="shell"><div class="scope-intro"><h2>Choose by the job,<br><em>not the label.</em></h2><p>The smallest dependable design is usually the strongest design.</p></div><div class="ai-path-grid">
+    <a href="{{ url_for('seo_service_page', slug='ai-chatbot-development') }}"><small>CONVERSATION</small><h3>AI chatbots</h3><p>Answer, guide, collect and hand off through a conversational interface.</p></a>
+    <a href="{{ url_for('seo_service_page', slug='ai-agent-development') }}"><small>MULTI-STEP ACTION</small><h3>AI agents</h3><p>Work toward a defined outcome using limited tools and explicit controls.</p></a>
+    <a href="{{ url_for('seo_service_page', slug='ai-automation-services-india') }}"><small>CONNECTED WORKFLOW</small><h3>AI automation</h3><p>Move repeated work across systems while preserving ownership and exceptions.</p></a>
+    <a href="{{ url_for('seo_service_page', slug='ai-development-services-india') }}"><small>CUSTOM PRODUCT</small><h3>AI applications</h3><p>Build a focused experience around business data, users and operating needs.</p></a>
+  </div></div></section>
+
+  <section class="ai-pillar-library section-space"><div class="shell"><div class="section-head"><span class="eyebrow">EVERGREEN READING</span><span class="eyebrow">BUILT TO BE UPDATED</span></div><h2>A durable AI library.</h2><div class="guide-grid">{% for guide in pillar_guides %}<a class="guide-card" href="{{ url_for('guide_page', slug=guide.slug) }}"><small>{{ guide.kicker }}</small><h3>{{ guide.title }}</h3><p>{{ guide.summary }}</p><span>{{ guide.reading_time }} · Read guide</span></a>{% endfor %}</div></div></section>
+
+  <section class="ai-pillar-principles section-space"><div class="shell service-decision-grid"><div><span class="eyebrow">LONG-TERM PRINCIPLES</span><h2>Build for change without losing control.</h2><p>AI systems should remain understandable, measurable and owned even when models and vendors change.</p></div><ul><li>Business outcomes before model selection</li><li>Approved information and minimal permissions</li><li>Evaluation before autonomy</li><li>Human accountability for consequential decisions</li><li>Monitoring, documentation and clear ownership</li><li>Portable architecture where practical</li></ul></div></section>
+
+  <section class="questions section-space"><div class="shell questions-grid"><div><span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span><h2>Start with<br><em>clarity.</em></h2></div><div class="faq-list">{% for question, answer in faq %}<details><summary>{{ question }}<b aria-hidden="true">+</b></summary><p>{{ answer }}</p></details>{% endfor %}</div></div></section>
+  <section class="interior-cta"><div class="shell"><span class="eyebrow">ONE WORKFLOW / ONE MEASURABLE START</span><h2>Turn AI interest into<br><em>a responsible next step.</em></h2><a class="button button-dark" href="{{ url_for('home') }}#contact" data-track="audit_cta" data-track-location="ai-for-business">Request a free workflow review</a></div></section>
+</article>
+{% endblock %}
