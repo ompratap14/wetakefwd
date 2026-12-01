@@ -379,6 +379,32 @@ def automation_calculator():
     )
 
 
+@app.route("/tools/ai-workflow-readiness-assessment")
+def ai_readiness_assessment():
+    canonical = f"{SITE_URL}/tools/ai-workflow-readiness-assessment"
+    faqs = [
+        {"question": "What makes a workflow suitable for AI automation?", "answer": "A strong first workflow is frequent, repeatable, measurable and supported by accessible information. Its outputs can be reviewed, exceptions can be escalated and a named person remains responsible."},
+        {"question": "Does a high score mean the workflow should run without people?", "answer": "No. Readiness means the workflow may be suitable for a controlled pilot. Human approval and monitoring remain essential wherever errors could affect customers, money, safety, rights, privacy or reputation."},
+        {"question": "What should a business automate first?", "answer": "Start with one narrow source of friction such as enquiry routing, repeated support questions, document intake, reporting or exception monitoring. Measure the current result before testing a pilot."},
+        {"question": "Is the AI readiness assessment free?", "answer": "Yes. It runs in your browser, does not require an account and does not submit or store your answers."},
+    ]
+    tool_schema = {
+        "@context": "https://schema.org", "@type": "WebApplication",
+        "name": "AI Workflow Readiness Assessment", "url": canonical,
+        "description": "A free business tool that scores AI workflow readiness, identifies risk and recommends a practical first automation workflow.",
+        "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+        "featureList": ["AI readiness score", "Workflow risk level", "Recommended first workflow", "Practical next steps"],
+        "provider": {"@id": f"{SITE_URL}/#organization"},
+    }
+    return render_template(
+        "ai_readiness_assessment.html", tool_schema=tool_schema, faqs=faqs,
+        faq_schema={"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": item["question"], "acceptedAnswer": {"@type": "Answer", "text": item["answer"]}} for item in faqs]},
+        breadcrumb_schema=breadcrumb([("Home", f"{SITE_URL}/"), ("AI Workflow Readiness Assessment", canonical)]),
+    )
+
+
 @app.route("/sitemap.xml")
 def sitemap():
     urls = ([f"{SITE_URL}/", f"{SITE_URL}/about", f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business"] +
@@ -386,14 +412,14 @@ def sitemap():
             [f"{SITE_URL}{page['path']}" for page in SEO_PAGES if not page.get('noindex')] +
             [f"{SITE_URL}/work", *[f"{SITE_URL}/work/{case['slug']}" for case in CASE_STUDIES]] +
             [f"{SITE_URL}/guides", *[f"{SITE_URL}/guides/{guide['slug']}" for guide in GUIDES]] +
-            [f"{SITE_URL}/tools/automation-opportunity-calculator"] +
+            [f"{SITE_URL}/tools/automation-opportunity-calculator", f"{SITE_URL}/tools/ai-workflow-readiness-assessment"] +
             [f"{SITE_URL}/privacy", f"{SITE_URL}/terms"])
     updated = "2026-12-01"
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":
             priority, frequency = "1.0", "weekly"
-        elif url in (f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business", f"{SITE_URL}/tools/automation-opportunity-calculator"):
+        elif url in (f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business", f"{SITE_URL}/tools/automation-opportunity-calculator", f"{SITE_URL}/tools/ai-workflow-readiness-assessment"):
             priority, frequency = "0.9", "monthly"
         else:
             priority, frequency = "0.8", "monthly"
