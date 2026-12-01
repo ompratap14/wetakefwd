@@ -64,6 +64,8 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('"@type": "Offer"', clinic)
         self.assertNotIn('class="intro-skip"', home)
         self.assertIn('Your next growth move isn', home)
+        self.assertIn('builds AI automation, custom software and connected digital systems', home)
+        self.assertIn('https://insights.wetakefwd.online/article/ai-for-business-use-cases', home)
         self.assertIn('<em>It', home)
         self.assertIn('data-video-intro', home)
         self.assertIn('/static/video/wetakefwd-intro.mp4', home)
@@ -108,6 +110,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('AI Evaluation and Governance for Business', html)
         self.assertIn('"@type": "CollectionPage"', html)
         self.assertIn('"@type": "FAQPage"', html)
+        self.assertIn('AI for Business: 12 Practical Use Cases That Work', html)
         self.assertIn('/ai-for-business', self.client.get('/guides').get_data(as_text=True))
         self.assertIn('>AI Hub</a>', self.client.get('/').get_data(as_text=True))
 
