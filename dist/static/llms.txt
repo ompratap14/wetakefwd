@@ -7,6 +7,7 @@
 - [About WeTakeFWD](https://www.wetakefwd.online/about): Verified identity, capabilities and working approach
 - [Services](https://www.wetakefwd.online/services): Complete capability directory
 - [AI Development Services in India](https://www.wetakefwd.online/ai-development-services-india): Custom AI applications and integrations
+- [AI Development Services Buyer Guide](https://www.wetakefwd.online/guides/ai-development-services-india-cost-process-use-cases): Cost factors, delivery process, use cases and provider questions for Indian businesses
 - [AI Automation Services in India](https://www.wetakefwd.online/ai-automation-services-india): Workflow automation for business operations
 - [AI Agent Development](https://www.wetakefwd.online/ai-agent-development): Focused AI agents with controls and human review
 - [Business Automation Services](https://www.wetakefwd.online/business-automation-services): Connected business processes and handoffs

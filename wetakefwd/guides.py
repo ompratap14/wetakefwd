@@ -2,6 +2,74 @@
 
 GUIDES = [
     {
+        "slug": "ai-development-services-india-cost-process-use-cases",
+        "title": "AI Development Services in India: Cost, Process and Use Cases",
+        "short_title": "AI development services",
+        "kicker": "BUYER'S GUIDE / INDIA",
+        "summary": "A practical buyer's guide to custom AI development services in India—including suitable use cases, delivery stages, cost factors, evaluation and questions to ask before choosing a team.",
+        "seo_title": "AI Development Services in India: Cost & Process",
+        "seo_description": "Understand AI development services in India, including use cases, project stages, cost factors, evaluation and how to start a controlled AI pilot.",
+        "reading_time": "10 min read",
+        "updated": "1 December 2026",
+        "date_published": "2026-12-01",
+        "date_modified": "2026-12-01",
+        "intro": [
+            "AI development services turn a defined business responsibility into software that can interpret information, retrieve approved knowledge, prepare a recommendation or complete permitted actions. The useful product is the complete controlled workflow—not the model alone.",
+            "This guide is for Indian businesses comparing AI development options. It explains what can be built, what affects cost, how a dependable project should proceed and which questions reveal whether an idea is ready for investment.",
+        ],
+        "takeaways": [
+            "Start with one user, workflow and measurable outcome.",
+            "Budget for application logic, data, integrations, evaluation and monitoring—not only model usage.",
+            "Choose the least autonomous design that can achieve the outcome.",
+            "Prove quality and operating ownership in a contained pilot before expanding.",
+        ],
+        "sections": [
+            {"heading": "What AI development services include", "paragraphs": [
+                "A complete engagement may cover product discovery, feasibility testing, knowledge preparation, model selection, retrieval, software development, API integration, user experience, evaluation, deployment and ongoing monitoring.",
+                "Some projects need an AI agent that can use tools. Others need a smaller assistant that searches approved material and prepares a cited answer. Conventional rules should handle predictable decisions; AI is most useful where limited interpretation is genuinely required.",
+            ], "bullets": ["AI opportunity and product discovery", "Knowledge assistants and retrieval systems", "Document classification and extraction", "AI agents with limited tool access", "AI features inside existing software", "Evaluation, guardrails and human review"]},
+            {"heading": "Business use cases worth evaluating", "paragraphs": [
+                "A strong candidate happens frequently, has accessible inputs and produces an outcome that can be checked. It also has a clear owner and a safe path for uncertain cases.",
+            ], "bullets": ["Finding answers across approved internal policies", "Classifying enquiries and preparing the next response", "Extracting fields from forms, invoices or operational documents", "Summarising a case with links to its source records", "Drafting proposals or reports from controlled information", "Adding natural-language search to an existing business product"]},
+            {"heading": "The development process", "steps": [
+                "Discovery: define the user, current workflow, baseline, data, risks and success measure.",
+                "Feasibility: test representative information, difficult cases, model quality and required integrations.",
+                "Controlled build: combine application logic, approved knowledge, permissions, validation and escalation.",
+                "Evaluation: compare outputs against expected results before customer or operational use.",
+                "Pilot: release to a limited group with monitoring and a named owner.",
+                "Improvement: review failures, cost, adoption and changing source information before expanding.",
+            ], "paragraphs": ["A polished demonstration is not evidence of production reliability. The evaluation set should include normal requests, ambiguous wording, missing information, incorrect assumptions and cases the system must refuse or escalate."]},
+            {"heading": "What affects AI development cost in India", "paragraphs": [
+                "There is no dependable fixed price for custom AI development without a defined workflow. Cost changes with product scope, data readiness, integrations, permissions, quality requirements, usage and the consequences of incorrect output.",
+                "Ask for an estimate that separates one-time discovery and implementation from recurring model, software, monitoring and support costs. Compare the complete first-year cost with a measured business baseline.",
+            ], "bullets": ["Number of users, workflows and interfaces", "Condition and accessibility of source information", "CRM, ERP, messaging or product integrations", "Security and role-based access requirements", "Evaluation depth and human-review controls", "Expected request volume and model usage", "Monitoring, maintenance and support"]},
+            {"heading": "How to compare an AI development provider", "paragraphs": [
+                "A credible team should be willing to narrow the project, explain limitations and identify work that should remain deterministic or human. Ask how quality will be measured, what happens when information is missing and who owns the system after launch.",
+            ], "bullets": ["Can they explain the business outcome without AI terminology?", "Will they test feasibility before proposing a broad build?", "How will responses and actions be evaluated?", "What information, permissions and integrations are required?", "Which actions require confirmation or escalation?", "How are failures, usage and recurring costs monitored?", "What documentation and handover are included?"]},
+            {"heading": "When not to begin development", "paragraphs": [
+                "Delay implementation when the process has no owner, source information is unreliable, success cannot be measured or the proposed system needs broad access before a narrow use case is proven. Improving these foundations is productive discovery, not a failed AI project.",
+            ], "bullets": ["The problem is described only as a desire to use AI", "Teams disagree about the current process", "There is no approved source for important answers", "A wrong action could create serious harm without review", "The business case depends on replacing all human involvement"]},
+            {"heading": "A practical first step", "paragraphs": [
+                "Choose one repeated workflow and record its current time, delay, error or missed opportunity for two to four weeks. Then test the smallest AI-assisted step against real examples.",
+                "Use the WeTakeFWD ROI calculator to make implementation and operating assumptions visible. If the opportunity remains credible, a focused workflow review can define a feasibility pilot and the evidence required to continue.",
+            ]},
+        ],
+        "faq": [
+            ("What are AI development services?", "They are the product, software and engineering activities required to design, build, evaluate and operate a custom AI application or AI-assisted workflow around a defined business outcome."),
+            ("How much does AI development cost in India?", "Cost depends on workflow complexity, data, integrations, security, evaluation, usage and support. A responsible estimate follows discovery and separates implementation from recurring operating costs."),
+            ("How long does custom AI development take?", "A narrow feasibility prototype may take a few weeks. Production systems take longer because integrations, permissions, evaluation, user testing and deployment must be completed. The timeline should follow scope rather than a generic promise."),
+            ("Does every AI project need a custom model?", "No. Many useful products combine established models with approved knowledge, application logic, APIs and evaluation. Custom training is justified only when evidence shows it is needed."),
+            ("What is the safest way to start?", "Begin with one bounded workflow, narrow permissions, representative tests, visible human escalation and a measurable baseline. Expand only after the pilot produces dependable evidence."),
+        ],
+        "sources": [
+            ("OpenAI: A practical guide to building agents", "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"),
+            ("NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
+            ("Transforming Small Businesses: An AI Playbook for India's SMEs", "https://www.psa.gov.in/CMS/web/sites/default/files/publication/WEF_Transforming_Small_Businesses_2025.pdf"),
+        ],
+        "service_path": "/ai-development-services-india",
+        "service_label": "Explore AI development services",
+    },
+    {
         "slug": "ai-automation-roi-calculator-india",
         "title": "How to Calculate AI Automation ROI in India",
         "short_title": "AI automation ROI",

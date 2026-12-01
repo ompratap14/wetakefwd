@@ -115,6 +115,18 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn(guide['title'], html)
                 self.assertIn(f'<loc>{site.SITE_URL}{path}</loc>', sitemap)
 
+    def test_ai_development_cluster_answers_buyer_intent(self):
+        service = self.client.get('/ai-development-services-india').get_data(as_text=True)
+        guide_path = '/guides/ai-development-services-india-cost-process-use-cases'
+        guide = self.client.get(guide_path).get_data(as_text=True)
+        self.assertIn('AI Development Services in India', service)
+        self.assertIn('What affects AI development cost?', service)
+        self.assertIn('From business problem', service)
+        self.assertIn(guide_path, service)
+        self.assertIn('/tools/automation-opportunity-calculator', service)
+        self.assertIn('AI Development Services in India: Cost, Process and Use Cases', guide)
+        self.assertIn('/ai-development-services-india', guide)
+
     def test_case_studies_are_real_work_pages_and_indexable(self):
         self.assertEqual(len(site.CASE_STUDIES), 5)
         sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)
