@@ -131,6 +131,20 @@ button,input,select,textarea,.button,.nav-contact,.neo-btn,.neo-text-link,.neo-c
 @media(max-width:580px){.tool-hero{padding:54px 0}.tool-hero h1{font-size:47px}.tool-workspace{padding:42px 0}.calculator-panel{padding:21px}.calculator-pair{grid-template-columns:1fr}.score-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.score-options span{min-height:65px;padding:5px 2px;font-size:15px}.score-options span small{font-size:7px}.result-score{padding:22px}.result-score strong{font-size:58px}.result-metrics{grid-template-columns:1fr}.result-metrics>div{border-right:0;border-bottom:1px solid #d7dce6}.result-metrics>div:last-child{border-bottom:0}.result-metrics small{min-height:0}.result-recommendation,.calculator-result>.calculator-head{padding:22px}.result-caveat{padding:0 22px 22px}.result-actions{grid-template-columns:1fr;padding:0 22px 22px}.tool-explainer,.tool-steps{padding:58px 0}.tool-steps>.shell>div{grid-template-columns:1fr}}
 @media(max-width:900px){.guide-tool-banner{grid-template-columns:1fr;gap:14px}}
 @media(max-width:580px){.guide-tool-feature{padding-top:28px}.guide-tool-banner{padding:22px}.guide-tool-banner h2{font-size:27px}}
+
+/* Keep the mobile brand and menu on one exact visual centreline. */
+@media(max-width:820px){
+  .site-header .header-inner{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;justify-content:stretch;width:100%;height:66px;min-height:66px;margin:0;padding:0 18px;gap:12px}
+  .site-header .header-mobile-brand{align-self:center;justify-self:start;height:44px;margin:0;overflow:visible}
+  .site-header .header-mobile-brand img{display:block;width:min(166px,48vw);height:auto;margin:0;transform:none}
+  .site-header .menu-button{display:grid;place-content:center;align-self:center;justify-self:end;width:44px;height:44px;margin:0;padding:8px}
+  .site-header .menu-button span{width:28px;height:2px;margin:4px 0}
+  .site-header .main-nav{top:calc(100% + 7px)}
+}
+@media(max-width:370px){
+  .site-header .header-inner{padding-inline:14px}
+  .site-header .header-mobile-brand img{width:145px}
+}
 .neo-home .neo-copy h1 {
   line-height: 1.18;
   letter-spacing: -0.015em;
