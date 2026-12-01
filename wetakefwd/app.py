@@ -96,7 +96,7 @@ def breadcrumb(items):
 
 ORGANIZATION_SCHEMA = {
     "@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE_URL}/#organization",
-    "name": "WeTakeFWD", "alternateName": "We Take Forward", "url": SITE_URL,
+    "name": "WeTakeFWD", "alternateName": ["We Take Forward", "WeTakeForward", "We Take Fwd"], "url": SITE_URL,
     "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/static/images/official-logo.png", "width": 2560, "height": 640},
     "description": "WeTakeFWD is an independent technology team building AI automation, websites, applications, custom software and digital growth systems for businesses in India.",
     "email": "wetakefwd@gmail.com", "telephone": "+91-8191904121",
@@ -109,7 +109,7 @@ ORGANIZATION_SCHEMA = {
 
 WEBSITE_SCHEMA = {
     "@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE_URL}/#website",
-    "url": SITE_URL, "name": "WeTakeFWD", "alternateName": "We Take Forward",
+    "url": SITE_URL, "name": "WeTakeFWD", "alternateName": ["We Take Forward", "WeTakeForward", "We Take Fwd"],
     "description": "AI development, automation and custom software for businesses in India.",
     "publisher": {"@id": f"{SITE_URL}/#organization"}, "inLanguage": "en-IN",
 }

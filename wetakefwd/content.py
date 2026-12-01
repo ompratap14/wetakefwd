@@ -96,6 +96,7 @@ SERVICES = [
 
 HOME_FAQ = [
     dict(question="What does WeTakeFWD do?", answer="WeTakeFWD helps businesses use AI, automation and digital systems to grow and work more efficiently. We connect websites, marketing, AI and automation to help businesses get found, earn trust and turn interest into enquiries."),
+    dict(question="Is WeTakeFWD the same as WeTakeForward?", answer="Yes. WeTakeFWD is the official brand name and shortened form of We Take Forward. People may also search for it as WeTakeForward or We Take Fwd; all refer to the same independent technology team at wetakefwd.online."),
     dict(question="Can you work with our existing website or CRM?", answer="Yes. We review what you already use, keep what works and plan integrations or improvements around the gaps."),
     dict(question="Do we need an AI solution?", answer="Not always. We first identify the bottleneck. A better website, clearer campaign or simpler workflow may be the right first step."),
     dict(question="How do projects begin?", answer="We start with a discovery conversation, review the goal and current setup, then propose a scoped first phase with deliverables and timeline."),

@@ -58,6 +58,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('name="redirect" value="https://www.wetakefwd.online/thank-you/"', home)
         self.assertIn('"@type": "Organization"', home)
         self.assertIn('"@type": "WebSite"', home)
+        self.assertIn('WeTakeForward', home)
         self.assertIn('/ai-development-services-india', home)
         clinic = self.client.get('/ai-automation-for-clinics-delhi-ncr').get_data(as_text=True)
         self.assertIn('Free 20-minute AI Automation Audit', clinic)
@@ -98,6 +99,7 @@ class WebsiteTests(unittest.TestCase):
         about = self.client.get('/about').get_data(as_text=True)
         self.assertIn('AboutPage', about)
         self.assertIn('What is', about)
+        self.assertIn('shortened form of “We Take Forward.”', about)
         with self.client.get('/robots.txt') as robots_response:
             self.assertIn('OAI-SearchBot', robots_response.get_data(as_text=True))
 

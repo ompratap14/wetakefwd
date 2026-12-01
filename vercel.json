@@ -17,6 +17,8 @@
     }
   ],
   "redirects": [
+    { "source": "/wetakeforward", "destination": "/about", "permanent": true },
+    { "source": "/we-take-forward", "destination": "/about", "permanent": true },
     { "source": "/ai-development", "destination": "/ai-development-services-india", "permanent": true },
     { "source": "/ai-development-company-india", "destination": "/ai-development-services-india", "permanent": true },
     { "source": "/ai-automation", "destination": "/ai-automation-services-india", "permanent": true },
