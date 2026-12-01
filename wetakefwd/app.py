@@ -275,8 +275,9 @@ def guide_page(slug):
     canonical = f"{SITE_URL}/guides/{slug}"
     article_schema = {
         "@context": "https://schema.org", "@type": "Article", "headline": guide["title"],
-        "description": guide["summary"], "url": canonical, "datePublished": "2026-11-27",
-        "dateModified": "2026-11-28", "inLanguage": "en-IN",
+        "description": guide["summary"], "url": canonical,
+        "datePublished": guide.get("date_published", "2026-11-27"),
+        "dateModified": guide.get("date_modified", "2026-11-28"), "inLanguage": "en-IN",
         "author": {"@type": "Organization", "name": "WeTakeFWD", "url": SITE_URL},
         "publisher": {"@id": f"{SITE_URL}/#organization"},
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
@@ -328,8 +329,8 @@ def automation_calculator():
     canonical = f"{SITE_URL}/tools/automation-opportunity-calculator"
     tool_schema = {
         "@context": "https://schema.org", "@type": "WebApplication",
-        "name": "AI Automation Opportunity Calculator", "url": canonical,
-        "description": "A free planning calculator that estimates recoverable work hours and helps businesses choose a practical first workflow to automate.",
+        "name": "AI Automation ROI Calculator India", "url": canonical,
+        "description": "A free calculator for estimating recoverable hours, monthly capacity value, implementation payback, first-year net benefit and AI automation ROI in Indian rupees.",
         "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
@@ -339,7 +340,7 @@ def automation_calculator():
         "automation_calculator.html", tool_schema=tool_schema,
         breadcrumb_schema=breadcrumb([
             ("Home", f"{SITE_URL}/"),
-            ("AI Automation Opportunity Calculator", canonical),
+            ("AI Automation ROI Calculator", canonical),
         ]),
     )
 
@@ -353,7 +354,7 @@ def sitemap():
             [f"{SITE_URL}/guides", *[f"{SITE_URL}/guides/{guide['slug']}" for guide in GUIDES]] +
             [f"{SITE_URL}/tools/automation-opportunity-calculator"] +
             [f"{SITE_URL}/privacy", f"{SITE_URL}/terms"])
-    updated = "2026-11-30"
+    updated = "2026-12-01"
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":

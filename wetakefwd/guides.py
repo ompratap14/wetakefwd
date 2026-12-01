@@ -2,6 +2,68 @@
 
 GUIDES = [
     {
+        "slug": "ai-automation-roi-calculator-india",
+        "title": "How to Calculate AI Automation ROI in India",
+        "short_title": "AI automation ROI",
+        "kicker": "ROI GUIDE / INDIA",
+        "summary": "A practical method for estimating AI automation costs, savings, payback and first-year ROI in Indian rupees—with a free calculator and worked example.",
+        "seo_title": "AI Automation ROI Calculator India: Formula & Guide",
+        "seo_description": "Calculate AI automation ROI, monthly savings and payback in India. Use the free calculator, formula and worked example before investing.",
+        "reading_time": "8 min read",
+        "updated": "1 December 2026",
+        "date_published": "2026-12-01",
+        "date_modified": "2026-12-01",
+        "intro": [
+            "AI automation ROI is the financial value created by a workflow after implementation and operating costs are included. A useful estimate starts with observed work, not a promised percentage from a software vendor.",
+            "This guide gives Indian businesses a transparent formula, a worked example in rupees and a free calculator. Treat the result as a planning range, then validate it with a controlled pilot.",
+        ],
+        "takeaways": [
+            "Measure current workload and errors before estimating savings.",
+            "Include implementation, integration, software, usage, monitoring and training costs.",
+            "Calculate payback from monthly net value, not gross time savings.",
+            "Use conservative assumptions and test them in a supervised pilot.",
+        ],
+        "sections": [
+            {"heading": "The AI automation ROI formula", "paragraphs": [
+                "First-year net benefit = annual gross benefit minus implementation cost minus twelve months of operating cost. First-year ROI percentage = first-year net benefit divided by total first-year cost, multiplied by 100.",
+                "Estimated payback in months = one-time implementation cost divided by monthly gross benefit minus monthly operating cost. If monthly operating cost is greater than the monthly benefit, the investment does not pay back under those assumptions.",
+            ], "bullets": ["Annual gross benefit = recoverable hours per year × realistic hourly value", "Total first-year cost = implementation cost + 12 × monthly running cost", "First-year ROI = net benefit ÷ total first-year cost × 100", "Payback months = implementation cost ÷ monthly net benefit"]},
+            {"heading": "What belongs in the cost estimate", "paragraphs": [
+                "The licence price is rarely the complete cost. Include the work required to understand the process, connect systems, prepare information, test exceptions, train users and monitor the workflow after launch.",
+            ], "bullets": ["Process discovery and solution design", "Implementation and integration", "Data preparation or knowledge-base cleanup", "Software subscriptions and AI model usage", "Testing, security and staff training", "Monitoring, maintenance and improvement"]},
+            {"heading": "Worked example in Indian rupees", "paragraphs": [
+                "Suppose three people each spend five hours a week on a repeated workflow. A conservative assessment suggests eight hours can be recovered each week. At an indicative value of ₹500 per hour and 48 operating weeks, the annual gross capacity value is ₹1,92,000.",
+                "If implementation costs ₹1,50,000 and the workflow costs ₹10,000 per month to operate, total first-year cost is ₹2,70,000. The first-year net benefit is negative ₹78,000, so this version needs a lower cost, higher volume or broader measurable benefit before approval. A negative result is useful: it prevents an attractive demonstration from becoming a weak investment.",
+            ]},
+            {"heading": "Benefits beyond recovered hours", "paragraphs": [
+                "Time is the easiest benefit to estimate, but it is not always the largest. Faster lead response, fewer missed follow-ups, shorter collection cycles, reduced correction work and better customer availability may create more value. Count these only when the baseline and improvement can be measured without double-counting.",
+            ], "bullets": ["Additional qualified leads contacted on time", "Reduced rework and preventable errors", "Faster appointment, order or invoice handling", "Improved conversion or collection rate", "Better service availability and response time"]},
+            {"heading": "How to make the estimate credible", "steps": [
+                "Observe the current workflow for two to four weeks.",
+                "Separate total time from the portion that can realistically be recovered.",
+                "Use low, expected and high scenarios instead of one perfect number.",
+                "Keep human review time and exception handling in the operating cost.",
+                "Run a small pilot and replace estimates with measured results.",
+            ], "paragraphs": ["A credible business case explains its assumptions. If another person cannot reproduce the calculation, it is not ready for an investment decision."]},
+            {"heading": "Calculate your opportunity", "paragraphs": [
+                "Use the free WeTakeFWD calculator to compare workload, readiness, project cost, monthly operating cost, payback and first-year ROI. Then review the assumptions with the people who actually perform the workflow.",
+                "Open the AI Automation ROI Calculator from the Tools section of this website. No sign-up is required to calculate a result.",
+            ]},
+        ],
+        "faq": [
+            ("What is a good ROI for AI automation?", "There is no universal threshold. Compare the result with the organisation's normal investment criteria, risk and alternative uses of capital. A smaller dependable workflow may be preferable to a higher projected return based on weak assumptions."),
+            ("How long should automation take to pay back?", "Payback depends on project cost, volume and monthly net benefit. Calculate it using implementation cost divided by monthly benefit after running costs, then test whether that period fits the business's risk tolerance."),
+            ("Should employee salaries be counted as savings?", "Use a realistic hourly value to estimate capacity, but do not describe capacity as cash savings unless expenditure actually falls. Recovered time may instead support faster service, more volume or higher-value work."),
+            ("Can the calculator guarantee savings?", "No. It is a directional planning tool. Actual outcomes depend on process quality, adoption, data, systems, exceptions, implementation and ongoing operation."),
+        ],
+        "sources": [
+            ("NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
+            ("Transforming Small Businesses: An AI Playbook for India's SMEs", "https://www.psa.gov.in/CMS/web/sites/default/files/publication/WEF_Transforming_Small_Businesses_2025.pdf"),
+        ],
+        "service_path": "/tools/automation-opportunity-calculator",
+        "service_label": "Use the free ROI calculator",
+    },
+    {
         "slug": "ai-automation-small-business-india",
         "title": "AI Automation for Small Business in India",
         "short_title": "AI automation for small business",
