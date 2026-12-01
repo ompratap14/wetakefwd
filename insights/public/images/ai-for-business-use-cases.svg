@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">AI for business practical workflows</title>
+  <desc id="desc">Editorial diagram showing business inputs flowing through an AI layer to approved customer, operations and sales outcomes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081a43"/><stop offset="1" stop-color="#0f2e70"/></linearGradient>
+    <linearGradient id="ai" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d5ae0"/><stop offset="1" stop-color="#65a1ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="15" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#9ab8ff" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <text x="110" y="120" fill="#9dbaff" font-family="Arial, sans-serif" font-size="25" letter-spacing="8">AI FOR BUSINESS</text>
+  <text x="110" y="195" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="58">From repetitive work to</text>
+  <text x="110" y="265" fill="#77a8ff" font-family="Georgia, serif" font-style="italic" font-size="64">reviewable outcomes.</text>
+  <g fill="#142f6b" stroke="#6f96ef" stroke-width="2">
+    <rect x="105" y="385" width="300" height="108" rx="28"/><rect x="105" y="535" width="300" height="108" rx="28"/><rect x="105" y="685" width="300" height="108" rx="28"/>
+  </g>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="28" font-weight="700">
+    <text x="165" y="430">Enquiries</text><text x="165" y="580">Documents</text><text x="165" y="730">Business data</text>
+  </g>
+  <g fill="#9dbaff" font-family="Arial, sans-serif" font-size="20">
+    <text x="165" y="463">Email · WhatsApp · forms</text><text x="165" y="613">Invoices · notes · policies</text><text x="165" y="763">CRM · orders · reports</text>
+  </g>
+  <g stroke="#76a4ff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"><path d="M405 439C505 439 505 520 615 520"/><path d="M405 589H615"/><path d="M405 739C505 739 505 658 615 658"/></g>
+  <circle cx="780" cy="589" r="164" fill="#1846b5" opacity=".35" filter="url(#glow)"/>
+  <circle cx="780" cy="589" r="128" fill="url(#ai)"/>
+  <text x="780" y="575" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="800" font-size="62">AI</text>
+  <text x="780" y="618" text-anchor="middle" fill="#dce8ff" font-family="Arial, sans-serif" font-size="21" letter-spacing="4">ASSIST · CHECK · ROUTE</text>
+  <g stroke="#76a4ff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"><path d="M945 520C1055 520 1055 439 1155 439"/><path d="M945 589H1155"/><path d="M945 658C1055 658 1055 739 1155 739"/></g>
+  <g fill="#10285e" stroke="#6f96ef" stroke-width="2">
+    <rect x="1155" y="385" width="340" height="108" rx="28"/><rect x="1155" y="535" width="340" height="108" rx="28"/><rect x="1155" y="685" width="340" height="108" rx="28"/>
+  </g>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="28" font-weight="700">
+    <text x="1215" y="430">Faster response</text><text x="1215" y="580">Human approval</text><text x="1215" y="730">Measured result</text>
+  </g>
+  <g fill="#9dbaff" font-family="Arial, sans-serif" font-size="20">
+    <text x="1215" y="463">Classify · draft · follow up</text><text x="1215" y="613">Review · correct · escalate</text><text x="1215" y="763">Time · quality · revenue</text>
+  </g>
+  <circle cx="1185" cy="405" r="16" fill="#50d890"/><circle cx="1185" cy="555" r="16" fill="#ffd164"/><circle cx="1185" cy="705" r="16" fill="#7aa8ff"/>
+</svg>
