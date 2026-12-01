@@ -144,6 +144,15 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('AI Development Services in India: Cost, Process and Use Cases', guide)
         self.assertIn('/ai-development-services-india', guide)
 
+    def test_2027_guides_are_substantial_and_transparent(self):
+        for slug in ('ai-trends-business-2027', 'ai-small-business-india-2027', 'ai-agents-business-2027'):
+            with self.subTest(slug=slug):
+                page = self.client.get(f'/guides/{slug}').get_data(as_text=True)
+                self.assertIn('2027', page)
+                self.assertIn('EDITORIAL NOTE', page)
+                self.assertIn('published 1 December 2026', page)
+                self.assertIn(f'<link rel="canonical" href="https://www.wetakefwd.online/guides/{slug}">', page)
+
     def test_case_studies_are_real_work_pages_and_indexable(self):
         self.assertEqual(len(site.CASE_STUDIES), 5)
         sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)

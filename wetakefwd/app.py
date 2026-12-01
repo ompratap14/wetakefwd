@@ -274,6 +274,7 @@ def ai_for_business():
         "ai-strategy-roadmap-for-business", "rag-knowledge-systems-for-business",
         "ai-evaluation-governance-business", "ai-development-services-india-cost-process-use-cases",
         "ai-automation-roi-calculator-india", "ai-agent-vs-chatbot",
+        "ai-trends-business-2027", "ai-small-business-india-2027", "ai-agents-business-2027",
     )
     pillar_guides = [GUIDE_BY_SLUG[slug] for slug in pillar_slugs]
     faq = [

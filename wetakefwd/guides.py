@@ -2,6 +2,212 @@
 
 GUIDES = [
     {
+        "slug": "ai-trends-business-2027",
+        "title": "AI Trends for Business in 2027: What Actually Matters",
+        "short_title": "AI trends for business 2027",
+        "kicker": "2027 BUSINESS AI OUTLOOK",
+        "summary": "A practical 2027 outlook for business leaders: agent reliability, context, governance, cost control, human oversight and the shift from isolated tools to measured workflows.",
+        "seo_title": "AI Trends for Business 2027: Practical Outlook",
+        "seo_description": "Explore the AI trends businesses should prepare for in 2027, including agents, context platforms, cost governance, evaluation and human oversight.",
+        "reading_time": "12 min read", "updated": "1 December 2026",
+        "date_published": "2026-12-01", "date_modified": "2026-12-01",
+        "edition_note": "2027 planning edition, published 1 December 2026. Forecasts are attributed to their original sources and will be reviewed as new evidence becomes available.",
+        "intro": [
+            "The important AI story for 2027 is not that every business will become autonomous. It is that more AI systems will move from isolated drafting tasks into connected workflows—and businesses will have to prove that those workflows are useful, reliable and controlled.",
+            "This guide separates durable operating priorities from speculative product hype. It uses evidence available in late 2026 and clearly identifies forecasts rather than presenting future events as established facts.",
+        ],
+        "takeaways": [
+            "Reliability and measurable value will matter more than maximum autonomy.",
+            "Approved business context will become a core part of dependable AI systems.",
+            "Agent identity, permissions, evaluation and evidence need named owners.",
+            "AI cost must be measured per useful business outcome, not only per token.",
+        ],
+        "sections": [
+            {"heading": "1. Agents move from demos into governed workflows", "paragraphs": [
+                "Businesses will increasingly connect agents to knowledge, software and operational actions. That increases potential value, but it also increases the consequence of an incorrect choice or tool call.",
+                "Gartner has forecast that more than 40% of agentic AI projects will be cancelled by the end of 2027 because of cost, unclear value or inadequate risk controls. The practical lesson is not to avoid agents; it is to require a business owner, measurable outcome and controlled responsibility before expanding autonomy.",
+            ], "bullets": ["Give every agent one defined job", "Begin with read or draft access before write access", "Require approval for consequential actions", "Log tool use, outcomes, corrections and cost"]},
+            {"heading": "2. Business context becomes infrastructure", "paragraphs": [
+                "General model capability is not enough for business work. A system needs current product information, policies, account context, permissions and workflow state. Context must be maintained as deliberately as software.",
+                "Gartner identifies AI context platforms as a strategic technology trend for 2027. Whatever product name wins, the durable requirement is the same: approved sources, meaningful metadata, access rules, citations and update ownership.",
+            ], "bullets": ["Identify authoritative sources", "Separate public, internal and sensitive information", "Record version and effective dates", "Test whether retrieval finds the required evidence"]},
+            {"heading": "3. AI cost becomes an operating metric", "paragraphs": [
+                "As usage grows, a cheap demonstration can become an expensive production workflow. Leaders will need visibility into model calls, retries, context size, human review, integration and support.",
+                "The useful metric is cost per correctly completed business outcome. A lower model bill does not create value if staff spend more time correcting results or customers abandon the process.",
+            ], "bullets": ["Cost per completed task", "Cost per qualified enquiry or resolved case", "Human review minutes per outcome", "Failure, retry and escalation cost", "Value created or loss avoided"]},
+            {"heading": "4. Evaluation becomes continuous", "paragraphs": [
+                "A one-time test cannot protect a system whose sources, users, models and integrations change. Businesses should maintain representative evaluation cases and rerun them after material changes.",
+            ], "bullets": ["Normal and high-volume requests", "Ambiguous and incomplete inputs", "Conflicting information", "Sensitive or prohibited actions", "Correct refusal and human escalation"]},
+            {"heading": "5. Human oversight becomes a designed workflow", "paragraphs": [
+                "Human-in-the-loop should not mean that a person checks everything forever. It should mean the system knows which decisions require approval, which exceptions require expertise and what context must be included in the handoff.",
+                "Microsoft's agent adoption maturity model places human-agent process design, business impact, governance, technology and organisational readiness together. The operating model matters as much as the model.",
+            ]},
+            {"heading": "What businesses should do before 2027", "steps": [
+                "Inventory existing AI tools, experiments and unofficial workflows.",
+                "Choose one repeated workflow with a measurable baseline.",
+                "Define the information, permissions, prohibited actions and owner.",
+                "Build a small supervised pilot and test difficult cases.",
+                "Measure quality, cost and business outcome over several cycles.",
+                "Document the conditions for expansion, change or shutdown.",
+            ], "paragraphs": ["The strongest 2027 position is not having the most AI tools. It is knowing which systems create value, why they are allowed to operate and who remains accountable."]},
+        ],
+        "faq": [
+            ("What will be the biggest AI trend for business in 2027?", "The most important shift is likely to be from isolated AI assistance toward connected, governed workflows. Reliability, context, permissions, cost and measurement will determine whether those workflows survive."),
+            ("Will AI agents replace employees in 2027?", "AI may change tasks and roles, but responsible business use still requires people to own outcomes, handle exceptions, maintain context and make consequential decisions."),
+            ("How should a small business prepare for 2027?", "Start with one frequent workflow, record the baseline, use approved information, keep access narrow and measure the result before investing in a broader platform."),
+        ],
+        "sources": [
+            ("Gartner: Top Strategic Technology Trends for 2027", "https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027"),
+            ("Gartner: Agent reliability and 2027 project risk", "https://www.gartner.com/en/articles/ai-agent-reality-check"),
+            ("Microsoft Learn: Agentic AI adoption maturity model", "https://learn.microsoft.com/en-us/agents/adoption-maturity-model"),
+            ("NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
+        ],
+        "service_path": "/ai-for-business", "service_label": "Explore the AI for business hub",
+    },
+    {
+        "slug": "ai-small-business-india-2027",
+        "title": "AI for Small Business in India 2027: Practical Guide",
+        "short_title": "AI for small business India 2027",
+        "kicker": "2027 INDIA SMALL BUSINESS GUIDE",
+        "summary": "A practical 2027 guide for Indian small businesses choosing AI use cases, WhatsApp and CRM workflows, costs, controls and a measurable first pilot.",
+        "seo_title": "AI for Small Business in India 2027: Guide",
+        "seo_description": "A practical 2027 AI guide for Indian small businesses covering use cases, WhatsApp, CRM, costs, risks and a measurable first automation pilot.",
+        "reading_time": "11 min read", "updated": "1 December 2026",
+        "date_published": "2026-12-01", "date_modified": "2026-12-01",
+        "edition_note": "2027 planning edition, published 1 December 2026. Product pricing and platform policies can change; verify current provider terms before implementation.",
+        "intro": [
+            "For an Indian small business, useful AI is rarely a separate destination. It sits inside the channels and processes already used every day: WhatsApp enquiries, customer follow-up, documents, appointments, orders, payments and reporting.",
+            "This 2027 guide focuses on workflows that can be started in a contained way. It does not assume that every business needs custom AI software or that automation should replace the people who understand customers and exceptions.",
+        ],
+        "takeaways": [
+            "Begin with a business problem, not a model or subscription.",
+            "WhatsApp, CRM and document workflows are often more useful than a general chatbot.",
+            "Include implementation, usage, review and maintenance in the cost.",
+            "A 30-day supervised pilot should produce evidence for the next decision.",
+        ],
+        "sections": [
+            {"heading": "Why 2027 matters for Indian small businesses", "paragraphs": [
+                "India's MSMEs operate at enormous scale while often working with limited staff, fragmented records and high dependence on messaging. The World Economic Forum's India MSME AI playbook estimates that AI could unlock more than $500 billion in economic value for the sector, while also describing barriers around awareness, readiness and adoption.",
+                "That opportunity does not mean every business should buy an AI platform. It means small businesses should become better at finding narrow, feasible use cases and measuring them.",
+            ]},
+            {"heading": "Five practical starting points", "bullets": [
+                "Enquiry handling: capture website and WhatsApp enquiries, classify the need and assign the next action.",
+                "Follow-up: prepare contextual messages and remind the owner when a lead or customer needs attention.",
+                "Document work: extract fields from invoices, forms or order records and send uncertain cases for review.",
+                "Knowledge assistance: help staff find approved service, product or policy information with sources.",
+                "Operational reporting: combine permitted data into a recurring summary and flag unusual changes.",
+            ], "paragraphs": ["The first workflow should occur often enough to measure, use information the business is allowed to process and have a clear correct outcome or review step."]},
+            {"heading": "WhatsApp and CRM in the 2027 workflow", "paragraphs": [
+                "WhatsApp may be the customer-facing channel, but the business still needs an organised record of ownership, consent, status and next action. A CRM or lightweight operational database prevents conversations from becoming isolated messages on individual phones.",
+            ], "bullets": ["Record consent and communication preference", "Keep templates accurate and approved", "Assign every lead or case to an owner", "Stop automation when a person replies or an exception appears", "Preserve context during human handoff"]},
+            {"heading": "How to estimate the cost", "paragraphs": [
+                "Separate one-time setup from recurring operation. Setup may include workflow discovery, integration, data preparation, user experience, testing and training. Recurring cost may include messaging, model use, hosting, monitoring, maintenance and support.",
+                "Compare complete cost with capacity recovered, faster response, fewer missed opportunities, reduced correction and improved customer experience. Avoid promising savings that have not been measured.",
+            ]},
+            {"heading": "A safe 30-day pilot", "steps": [
+                "Week 1: map the current steps, exceptions, volume and baseline.",
+                "Week 2: build the smallest version with approved data and limited permissions.",
+                "Week 3: test routine, unclear, incorrect and sensitive cases.",
+                "Week 4: run under supervision and compare quality, time and outcome with the baseline.",
+            ]},
+            {"heading": "Questions to ask a provider", "bullets": [
+                "Which exact workflow and outcome are included?",
+                "What data is used, where is it stored and who can access it?",
+                "What can happen automatically and what requires approval?",
+                "How will quality, failure, usage and cost be measured?",
+                "Who owns the accounts, code, documentation and data?",
+                "What happens when the system is wrong or unavailable?",
+            ]},
+            {"heading": "The 2027 priority", "paragraphs": [
+                "The goal is not to appear more advanced. It is to make one part of the business faster, clearer or more dependable without losing customer trust or operational ownership.",
+            ]},
+        ],
+        "faq": [
+            ("Which AI tool is best for a small business in India in 2027?", "There is no universal best tool. Choose the workflow first, then compare products by fit, data access, integration, control, total cost and the quality of the measurable outcome."),
+            ("Can a small business use AI with WhatsApp?", "Yes, through an approved WhatsApp Business setup and suitable integrations. Consent, templates, opt-out, ownership and human escalation should be designed before launch."),
+            ("How much should a small business spend on AI?", "Start with a contained pilot whose cost is proportionate to the workflow's current value or loss. Include setup, software, usage, review, maintenance and support in the decision."),
+        ],
+        "sources": [
+            ("World Economic Forum: AI Playbook for India's MSMEs", "https://www.weforum.org/publications/transforming-small-businesses-an-ai-playbook-for-india-s-msmes"),
+            ("IndiaAI / WEF: Transforming Small Businesses", "https://reports.weforum.org/docs/WEF_Transforming_Small_Businesses_2025.pdf"),
+            ("NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"),
+        ],
+        "service_path": "/ai-automation-services-india", "service_label": "Explore AI automation services",
+    },
+    {
+        "slug": "ai-agents-business-2027",
+        "title": "AI Agents for Business in 2027: Strategy, Cost and Risk",
+        "short_title": "AI agents for business 2027",
+        "kicker": "2027 AI AGENT BUYER'S GUIDE",
+        "summary": "A decision guide to AI agents in 2027: suitable workflows, architecture, operating cost, permissions, evaluation, human oversight and signs an agent is unnecessary.",
+        "seo_title": "AI Agents for Business in 2027: Complete Guide",
+        "seo_description": "Plan AI agents for business in 2027. Compare use cases, architecture, costs, permissions, evaluation, human oversight and implementation risks.",
+        "reading_time": "12 min read", "updated": "1 December 2026",
+        "date_published": "2026-12-01", "date_modified": "2026-12-01",
+        "edition_note": "2027 planning edition, published 1 December 2026. It combines current implementation practice with attributed forecasts and will be updated during 2027.",
+        "intro": [
+            "An AI agent is useful when software must interpret a situation, choose among permitted tools and complete several steps toward a defined outcome. It is unnecessary when a fixed rule, search interface or conventional automation can do the job more reliably.",
+            "In 2027, the difficult work will not be producing an agent demonstration. It will be operating an agent with dependable context, narrow permissions, measurable quality, predictable cost and a person who remains accountable.",
+        ],
+        "takeaways": [
+            "Choose the least autonomous design that can achieve the outcome.",
+            "Separate model reasoning from deterministic business rules.",
+            "Treat identity, tool permissions and logs as core architecture.",
+            "Measure completed outcomes, human corrections and total operating cost.",
+        ],
+        "sections": [
+            {"heading": "What an AI agent should be responsible for", "paragraphs": [
+                "Write the responsibility as a bounded job: prepare a qualified lead brief, identify missing onboarding information, assemble a cited support response or monitor a queue for defined exceptions. Avoid goals such as 'run sales' or 'manage operations' that hide many high-consequence decisions.",
+            ], "bullets": ["One named user or team", "One defined outcome", "Approved knowledge and tools", "Explicit prohibited actions", "A human escalation path", "A measurable completion standard"]},
+            {"heading": "Architecture that can survive production", "paragraphs": [
+                "A production agent combines a model with application logic, context retrieval, tool definitions, identity, permissions, validation, observability and recovery. Business rules should remain deterministic when interpretation is not required.",
+            ], "bullets": ["Context layer with source ownership", "Tool layer with minimum permissions", "Policy and validation before actions", "State management across steps", "Logs for input, tool use, output and result", "Evaluation cases and production monitoring"]},
+            {"heading": "Agent identity and permissions", "paragraphs": [
+                "An agent should not share a broad human account or permanent credential. Its identity should reveal which system acted, on whose behalf, with which permission and under which policy.",
+                "Gartner identifies AI agent identity as a strategic concern as organisations give agents access to more systems. The safest design begins with observation and drafting, then adds action only when the evidence supports it.",
+            ]},
+            {"heading": "The complete cost of an agent", "bullets": [
+                "Discovery, process design and integration",
+                "Knowledge preparation and access control",
+                "Model, retrieval, hosting and tool usage",
+                "Testing, evaluation and security review",
+                "Human approval and exception handling",
+                "Monitoring, incident response and maintenance",
+            ], "paragraphs": ["Track cost per correctly completed outcome. Token cost alone ignores failed attempts, staff corrections, integration work and support."]},
+            {"heading": "Evaluation before autonomy", "paragraphs": [
+                "Test the complete system using routine, ambiguous, adversarial and high-consequence cases. An agent should demonstrate correct tool choice, correct parameters, supported reasoning, safe refusal and useful escalation.",
+            ], "bullets": ["Task completion and accuracy", "Tool-selection and action accuracy", "Correct use of business evidence", "Refusal and escalation quality", "Latency, retries and operating cost", "Business outcome and user override rate"]},
+            {"heading": "When not to build an agent", "bullets": [
+                "A fixed rule can handle the decision",
+                "The process has no agreed owner or steps",
+                "Required information is unreliable or unavailable",
+                "The system needs broad permissions before proving value",
+                "A wrong action would create unacceptable harm",
+                "The workflow occurs too rarely to justify operation",
+            ]},
+            {"heading": "A practical 2027 rollout", "steps": [
+                "Start as a read-only observer or drafting assistant.",
+                "Compare results with an existing human baseline.",
+                "Add one limited tool and explicit confirmation.",
+                "Monitor failures, corrections, cost and business value.",
+                "Expand only the permissions supported by evidence.",
+                "Keep a shutdown path, owner and review schedule.",
+            ]},
+        ],
+        "faq": [
+            ("What is an AI agent for business?", "It is a software system designed around a defined business responsibility that can interpret context and use permitted tools across several steps, with controls and escalation."),
+            ("How much will an AI agent cost in 2027?", "Cost will depend on workflow complexity, integrations, usage, context, permissions, testing and support. Compare complete operating cost per correct outcome rather than relying on a generic package price."),
+            ("Does every business need an AI agent?", "No. A chatbot, search tool, conventional automation or simpler software may be more reliable and economical. Use an agent only when the work genuinely requires interpretation across steps."),
+        ],
+        "sources": [
+            ("Gartner: AI Agent Success Requires Reliability", "https://www.gartner.com/en/articles/ai-agent-reality-check"),
+            ("Gartner: Top Strategic Technology Trends for 2027", "https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027"),
+            ("Microsoft Learn: Agentic AI adoption maturity model", "https://learn.microsoft.com/en-us/agents/adoption-maturity-model"),
+            ("NIST AI Resource Center", "https://airc.nist.gov/"),
+        ],
+        "service_path": "/ai-agent-development", "service_label": "Explore AI agent development",
+    },
+    {
         "slug": "ai-strategy-roadmap-for-business",
         "title": "AI Strategy and Roadmap for Business",
         "short_title": "AI strategy and roadmap",

@@ -20,6 +20,9 @@
 - [AI Strategy and Roadmap](https://www.wetakefwd.online/guides/ai-strategy-roadmap-for-business): Framework for prioritising use cases and building an adaptable AI roadmap
 - [RAG and AI Knowledge Systems](https://www.wetakefwd.online/guides/rag-knowledge-systems-for-business): Retrieval, approved knowledge, citations, permissions and evaluation
 - [AI Evaluation and Governance](https://www.wetakefwd.online/guides/ai-evaluation-governance-business): Quality testing, risk-based controls, ownership and production monitoring
+- [AI Trends for Business 2027](https://www.wetakefwd.online/guides/ai-trends-business-2027): Evidence-backed outlook on agents, context, cost governance, evaluation and human oversight
+- [AI for Small Business in India 2027](https://www.wetakefwd.online/guides/ai-small-business-india-2027): Practical use cases, WhatsApp and CRM workflows, costs, controls and a 30-day pilot
+- [AI Agents for Business in 2027](https://www.wetakefwd.online/guides/ai-agents-business-2027): Strategy, architecture, cost, permissions, evaluation and implementation risk
 - [AI Automation ROI Calculator India](https://www.wetakefwd.online/tools/automation-opportunity-calculator): Free tool for estimating recoverable hours, monthly value, first-year ROI and implementation payback in Indian rupees
 - [AI Automation ROI Guide](https://www.wetakefwd.online/guides/ai-automation-roi-calculator-india): Transparent formulas, cost categories and a worked ROI example for Indian businesses
 - [Selected Work](https://www.wetakefwd.online/work): Published case studies with real project screens
