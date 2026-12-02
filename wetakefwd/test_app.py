@@ -25,7 +25,7 @@ class WebsiteTests(unittest.TestCase):
         self.values = dict(name="Test visitor", email="test@example.com", company="", service="Not sure yet", message="Test enquiry")
 
     def test_pages_and_primary_contact_link(self):
-        for path in (["/", "/about", "/services", "/work", "/guides", "/ai-for-business", "/tools/automation-opportunity-calculator", "/tools/ai-workflow-readiness-assessment", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
+        for path in (["/", "/about", "/services", "/work", "/guides", "/ai-for-business", "/tools", "/tools/automation-opportunity-calculator", "/tools/ai-workflow-readiness-assessment", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
                      ["/services/" + s["slug"] for s in site.SERVICES] +
                      ["/work/" + case["slug"] for case in site.CASE_STUDIES] +
                      [page["path"] for page in site.SEO_PAGES]):
@@ -84,7 +84,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('data-example-tab="future"', service)
         self.assertIn('data-example-panel="future" hidden', service)
         sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)
-        indexable_count = (6 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
+        indexable_count = (7 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
                            2 + 1 + len(site.CASE_STUDIES) + 1 + len(site.GUIDES))
         self.assertEqual(sitemap.count('<url>'), indexable_count)
         self.assertEqual(sitemap.count('<lastmod>2026-12-01</lastmod>'), indexable_count)
@@ -93,6 +93,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn(f'<loc>{site.SITE_URL}/terms</loc>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/tools/automation-opportunity-calculator</loc>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/tools/ai-workflow-readiness-assessment</loc>', sitemap)
+        self.assertIn(f'<loc>{site.SITE_URL}/tools</loc>', sitemap)
         calculator = self.client.get('/tools/automation-opportunity-calculator').get_data(as_text=True)
         self.assertIn('AI Automation ROI Calculator', calculator)
         self.assertIn('data-automation-calculator', calculator)
@@ -104,6 +105,12 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('ai-readiness-assessment.js', readiness)
         self.assertIn('"@type": "WebApplication"', readiness)
         self.assertIn('"@type": "FAQPage"', readiness)
+        tools = self.client.get('/tools').get_data(as_text=True)
+        self.assertIn('Free AI Tools for Business', tools)
+        self.assertIn('/tools/ai-workflow-readiness-assessment', tools)
+        self.assertIn('/tools/automation-opportunity-calculator', tools)
+        self.assertIn('"@type": "CollectionPage"', tools)
+        self.assertIn('"@type": "FAQPage"', tools)
         about = self.client.get('/about').get_data(as_text=True)
         self.assertIn('AboutPage', about)
         self.assertIn('What is', about)

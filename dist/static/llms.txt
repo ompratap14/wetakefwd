@@ -17,6 +17,7 @@
 - [Insights](https://insights.wetakefwd.online/): Practical articles on AI and automation
 - [Practical Guides](https://www.wetakefwd.online/guides): Evergreen guides to AI automation, agents and business process improvement
 - [AI for Business](https://www.wetakefwd.online/ai-for-business): Evergreen pillar covering AI strategy, knowledge systems, implementation, evaluation, governance and operations
+- [Free AI Tools for Business](https://www.wetakefwd.online/tools): Readiness and ROI planning tools for choosing a responsible first AI workflow
 - [AI Strategy and Roadmap](https://www.wetakefwd.online/guides/ai-strategy-roadmap-for-business): Framework for prioritising use cases and building an adaptable AI roadmap
 - [RAG and AI Knowledge Systems](https://www.wetakefwd.online/guides/rag-knowledge-systems-for-business): Retrieval, approved knowledge, citations, permissions and evaluation
 - [AI Evaluation and Governance](https://www.wetakefwd.online/guides/ai-evaluation-governance-business): Quality testing, risk-based controls, ownership and production monitoring

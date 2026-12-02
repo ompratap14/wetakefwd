@@ -379,6 +379,26 @@ def automation_calculator():
     )
 
 
+@app.route("/tools")
+def tools_index():
+    canonical = f"{SITE_URL}/tools"
+    faqs = [
+        {"question": "Which AI tool should I use first?", "answer": "Start with the AI Workflow Readiness Assessment. It helps determine whether one workflow is suitable for a controlled pilot. If it is, use the ROI Calculator to test the business case."},
+        {"question": "Are the WeTakeFWD business AI tools free?", "answer": "Yes. Both tools are free to use without an account. Assessment inputs and calculator values are processed in the browser."},
+        {"question": "Do these tools guarantee automation results?", "answer": "No. They provide directional planning estimates. Actual outcomes depend on process quality, data, systems, adoption, controls and implementation."},
+    ]
+    items = [
+        {"name": "AI Workflow Readiness Assessment", "url": f"{SITE_URL}/tools/ai-workflow-readiness-assessment"},
+        {"name": "AI Automation ROI Calculator", "url": f"{SITE_URL}/tools/automation-opportunity-calculator"},
+    ]
+    return render_template(
+        "tools.html", faqs=faqs,
+        collection_schema={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free AI Tools for Business", "url": canonical, "description": "Free tools for assessing AI workflow readiness and estimating automation ROI.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": index, "name": item["name"], "url": item["url"]} for index, item in enumerate(items, 1)]}},
+        faq_schema={"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": item["question"], "acceptedAnswer": {"@type": "Answer", "text": item["answer"]}} for item in faqs]},
+        breadcrumb_schema=breadcrumb([("Home", f"{SITE_URL}/"), ("Free AI Tools for Business", canonical)]),
+    )
+
+
 @app.route("/tools/ai-workflow-readiness-assessment")
 def ai_readiness_assessment():
     canonical = f"{SITE_URL}/tools/ai-workflow-readiness-assessment"
@@ -407,7 +427,7 @@ def ai_readiness_assessment():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    urls = ([f"{SITE_URL}/", f"{SITE_URL}/about", f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business"] +
+    urls = ([f"{SITE_URL}/", f"{SITE_URL}/about", f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business", f"{SITE_URL}/tools"] +
             [f"{SITE_URL}/services/{s['slug']}" for s in SERVICES] +
             [f"{SITE_URL}{page['path']}" for page in SEO_PAGES if not page.get('noindex')] +
             [f"{SITE_URL}/work", *[f"{SITE_URL}/work/{case['slug']}" for case in CASE_STUDIES]] +
@@ -419,7 +439,7 @@ def sitemap():
     for url in urls:
         if url == f"{SITE_URL}/":
             priority, frequency = "1.0", "weekly"
-        elif url in (f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business", f"{SITE_URL}/tools/automation-opportunity-calculator", f"{SITE_URL}/tools/ai-workflow-readiness-assessment"):
+        elif url in (f"{SITE_URL}/services", f"{SITE_URL}/ai-for-business", f"{SITE_URL}/tools", f"{SITE_URL}/tools/automation-opportunity-calculator", f"{SITE_URL}/tools/ai-workflow-readiness-assessment"):
             priority, frequency = "0.9", "monthly"
         else:
             priority, frequency = "0.8", "monthly"
