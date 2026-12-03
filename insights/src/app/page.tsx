@@ -12,8 +12,8 @@ import { absoluteUrl, PUBLICATION_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: { absolute: "Insights by WeTakeFwd | AI, Automation & Business Technology" },
-  description: "Practical articles on AI, automation, WhatsApp, software and business technology from WeTakeFwd.",
+  title: { absolute: "Technology Insights: AI, Automation & Business | WeTakeFwd" },
+  description: "Technology insights and practical analysis on AI, automation, software, WhatsApp and business systems from WeTakeFwd.",
   alternates: { canonical: SITE_URL, types: { "application/rss+xml": `${SITE_URL}/rss.xml` } },
   openGraph: { type: "website", title: PUBLICATION_NAME, description: TAGLINE, url: SITE_URL },
 };
