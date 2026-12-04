@@ -87,7 +87,7 @@ class WebsiteTests(unittest.TestCase):
         indexable_count = (7 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
                            2 + 1 + len(site.CASE_STUDIES) + 1 + len(site.GUIDES))
         self.assertEqual(sitemap.count('<url>'), indexable_count)
-        self.assertEqual(sitemap.count('<lastmod>2026-12-01</lastmod>'), indexable_count)
+        self.assertEqual(sitemap.count('<lastmod>2026-12-04</lastmod>'), indexable_count)
         self.assertIn('<priority>1.0</priority>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/privacy</loc>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/terms</loc>', sitemap)
@@ -167,6 +167,20 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn('EDITORIAL NOTE', page)
                 self.assertIn('published 1 December 2026', page)
                 self.assertIn(f'<link rel="canonical" href="https://www.wetakefwd.online/guides/{slug}">', page)
+
+    def test_search_growth_guides_are_indexable_and_interlinked(self):
+        slugs = ('ai-use-cases-by-department', 'ai-implementation-plan-90-days', 'ai-readiness-checklist-business', 'rag-vs-fine-tuning-business')
+        sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)
+        hub = self.client.get('/ai-for-business').get_data(as_text=True)
+        for slug in slugs:
+            with self.subTest(slug=slug):
+                path = f'/guides/{slug}'
+                page = self.client.get(path).get_data(as_text=True)
+                self.assertEqual(self.client.get(path).status_code, 200)
+                self.assertIn(f'<loc>{site.SITE_URL}{path}</loc>', sitemap)
+                self.assertIn(f'<link rel="canonical" href="{site.SITE_URL}{path}">', page)
+                self.assertIn('Related practical guides', page)
+                self.assertIn(path, hub)
 
     def test_case_studies_are_real_work_pages_and_indexable(self):
         self.assertEqual(len(site.CASE_STUDIES), 5)

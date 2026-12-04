@@ -275,6 +275,8 @@ def ai_for_business():
         "ai-evaluation-governance-business", "ai-development-services-india-cost-process-use-cases",
         "ai-automation-roi-calculator-india", "ai-agent-vs-chatbot",
         "ai-trends-business-2027", "ai-small-business-india-2027", "ai-agents-business-2027",
+        "ai-use-cases-by-department", "ai-implementation-plan-90-days",
+        "ai-readiness-checklist-business", "rag-vs-fine-tuning-business",
     )
     pillar_guides = [GUIDE_BY_SLUG[slug] for slug in pillar_slugs]
     faq = [
@@ -321,7 +323,19 @@ def guide_page(slug):
         {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
         for question, answer in guide["faq"]
     ]}
-    return render_template("guide.html", guide=guide, article_schema=article_schema, faq_schema=faq_schema,
+    related_map = {
+        "ai-trends-business-2027": ("ai-use-cases-by-department", "ai-implementation-plan-90-days", "ai-readiness-checklist-business"),
+        "ai-strategy-roadmap-for-business": ("ai-implementation-plan-90-days", "ai-readiness-checklist-business", "ai-use-cases-by-department"),
+        "rag-knowledge-systems-for-business": ("rag-vs-fine-tuning-business", "ai-evaluation-governance-business", "ai-readiness-checklist-business"),
+        "ai-evaluation-governance-business": ("ai-readiness-checklist-business", "rag-vs-fine-tuning-business", "ai-implementation-plan-90-days"),
+        "ai-use-cases-by-department": ("business-processes-to-automate-first", "ai-readiness-checklist-business", "ai-implementation-plan-90-days"),
+        "ai-implementation-plan-90-days": ("ai-strategy-roadmap-for-business", "ai-readiness-checklist-business", "ai-use-cases-by-department"),
+        "ai-readiness-checklist-business": ("ai-implementation-plan-90-days", "ai-evaluation-governance-business", "ai-use-cases-by-department"),
+        "rag-vs-fine-tuning-business": ("rag-knowledge-systems-for-business", "ai-evaluation-governance-business", "ai-development-services-india-cost-process-use-cases"),
+    }
+    related_slugs = related_map.get(slug, ("ai-use-cases-by-department", "ai-readiness-checklist-business", "ai-implementation-plan-90-days"))
+    related_guides = [GUIDE_BY_SLUG[item] for item in related_slugs if item != slug and item in GUIDE_BY_SLUG]
+    return render_template("guide.html", guide=guide, related_guides=related_guides, article_schema=article_schema, faq_schema=faq_schema,
                            breadcrumb_schema=breadcrumb([("Home", f"{SITE_URL}/"), ("Guides", f"{SITE_URL}/guides"), (guide["title"], canonical)]))
 
 
@@ -434,7 +448,7 @@ def sitemap():
             [f"{SITE_URL}/guides", *[f"{SITE_URL}/guides/{guide['slug']}" for guide in GUIDES]] +
             [f"{SITE_URL}/tools/automation-opportunity-calculator", f"{SITE_URL}/tools/ai-workflow-readiness-assessment"] +
             [f"{SITE_URL}/privacy", f"{SITE_URL}/terms"])
-    updated = "2026-12-01"
+    updated = "2026-12-04"
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":

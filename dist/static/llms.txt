@@ -26,6 +26,10 @@
 - [AI Agents for Business in 2027](https://www.wetakefwd.online/guides/ai-agents-business-2027): Strategy, architecture, cost, permissions, evaluation and implementation risk
 - [AI Automation ROI Calculator India](https://www.wetakefwd.online/tools/automation-opportunity-calculator): Free tool for estimating recoverable hours, monthly value, first-year ROI and implementation payback in Indian rupees
 - [AI Workflow Readiness Assessment](https://www.wetakefwd.online/tools/ai-workflow-readiness-assessment): Free tool that scores workflow readiness, identifies risk and recommends a practical first AI workflow
+- [AI Use Cases by Department](https://www.wetakefwd.online/guides/ai-use-cases-by-department): Thirty practical examples across sales, marketing, service, operations, finance and HR
+- [90-Day AI Implementation Plan](https://www.wetakefwd.online/guides/ai-implementation-plan-90-days): From workflow selection and preparation to a supervised, measurable pilot
+- [AI Readiness Checklist](https://www.wetakefwd.online/guides/ai-readiness-checklist-business): Workflow, information, technology, risk, people and operating readiness
+- [RAG vs Fine-Tuning](https://www.wetakefwd.online/guides/rag-vs-fine-tuning-business): A business decision guide to prompting, retrieval and model tuning
 - [AI Automation ROI Guide](https://www.wetakefwd.online/guides/ai-automation-roi-calculator-india): Transparent formulas, cost categories and a worked ROI example for Indian businesses
 - [Selected Work](https://www.wetakefwd.online/work): Published case studies with real project screens
 - [Insights RSS](https://insights.wetakefwd.online/rss.xml): Latest articles in a machine-readable feed
