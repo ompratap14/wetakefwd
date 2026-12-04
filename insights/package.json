@@ -22,7 +22,8 @@
     "publish:google-ai-search-business": "tsx scripts/publish-google-ai-search-business-2027.ts",
     "schedule:whatsapp-automations": "tsx scripts/schedule-whatsapp-automations.ts",
     "schedule:automation-audit": "tsx scripts/schedule-automation-audit.ts",
-    "schedule:ai-agents-small-business": "tsx scripts/schedule-ai-agents-small-business.ts"
+    "schedule:ai-agents-small-business": "tsx scripts/schedule-ai-agents-small-business.ts",
+    "schedule:ai-agent-security": "tsx scripts/schedule-ai-agent-security-prompt-injection.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
