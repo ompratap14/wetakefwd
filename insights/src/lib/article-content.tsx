@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { slugify } from "@/lib/site";
 
 type Node = { type?: string; text?: string; attrs?: Record<string, unknown>; marks?: { type: string; attrs?: Record<string, unknown> }[]; content?: Node[] };
@@ -43,6 +44,16 @@ function render(node: Node, key: number | string): ReactNode {
     case "orderedList": return <ol key={key}>{children}</ol>;
     case "listItem": return <li key={key}>{children}</li>;
     case "blockquote": return <blockquote key={key}>{children}</blockquote>;
+    case "image": {
+      const src = safeHref(node.attrs?.src);
+      const alt = typeof node.attrs?.alt === "string" ? node.attrs.alt : "";
+      const caption = typeof node.attrs?.caption === "string" ? node.attrs.caption : "";
+      if (!src) return null;
+      return <figure className="article-inline-image" key={key}>
+        <Image src={src} alt={alt} width={1536} height={1024} sizes="(max-width: 760px) 100vw, 720px" />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>;
+    }
     case "codeBlock": return <pre key={key}><code>{plainText(node)}</code></pre>;
     case "horizontalRule": return <hr key={key} />;
     case "hardBreak": return <br key={key} />;

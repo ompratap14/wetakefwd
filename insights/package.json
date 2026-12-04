@@ -19,6 +19,7 @@
     "publish:ai-automation-cost-india": "tsx scripts/publish-ai-automation-cost-india-2027.ts",
     "publish:ai-voice-agents-india": "tsx scripts/publish-ai-voice-agents-india.ts",
     "publish:ai-for-business-use-cases": "tsx scripts/publish-ai-for-business-use-cases.ts",
+    "publish:google-ai-search-business": "tsx scripts/publish-google-ai-search-business-2027.ts",
     "schedule:whatsapp-automations": "tsx scripts/schedule-whatsapp-automations.ts",
     "schedule:automation-audit": "tsx scripts/schedule-automation-audit.ts",
     "schedule:ai-agents-small-business": "tsx scripts/schedule-ai-agents-small-business.ts"

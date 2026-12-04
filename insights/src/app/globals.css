@@ -85,6 +85,7 @@ img,svg,video,canvas{max-width:100%}
 .article-content,.content-page,.page-hero,.admin-main{overflow-wrap:anywhere}
 .article-content iframe,.article-content video{width:100%;max-width:100%;aspect-ratio:16/9;height:auto}
 .article-content table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;-webkit-overflow-scrolling:touch}
+.article-inline-image{margin:40px 0 42px}.article-inline-image img{display:block;width:100%;height:auto;border-radius:10px}.article-inline-image figcaption{margin-top:10px;color:var(--muted);font:13px/1.55 var(--font-inter),Inter,sans-serif}
 .article-content pre{max-width:100%;-webkit-overflow-scrolling:touch}
 input,textarea,select,button{max-width:100%}
 
@@ -254,4 +255,5 @@ html[data-theme="dark"] .brand-author-avatar{background:#F7F9FC;border-color:#56
 html[data-theme="dark"] .latest-section,
 html[data-theme="dark"] .related-section{background:#10151C}
 html[data-theme="dark"] .article-cover figcaption{color:#C2CAD5}
+html[data-theme="dark"] .article-inline-image figcaption{color:#C2CAD5}
 
