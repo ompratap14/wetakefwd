@@ -143,7 +143,7 @@ async function schedule() {
     coverImageUrl: "/images/ai-agent-security-prompt-injection-cover.png",
     coverImageAlt: "Indian business leaders reviewing an AI workflow with a suspicious document and human approval checkpoint",
     status: "SCHEDULED" as const,
-    isFeatured: false,
+    isFeatured: true,
     publishedAt: null,
     scheduledFor,
     seoTitle: "AI Agent Security: How to Stop Prompt Injection Risk",
