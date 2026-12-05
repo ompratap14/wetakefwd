@@ -38,6 +38,29 @@ const body = {
       item(text("Mandatory control: ", true), text("a named owner who can review, correct, pause and improve the workflow.")),
     ),
 
+    heading("Best AI use cases by business goal"),
+    paragraph(text("If you are shortlisting ideas, start with the outcome rather than the tool. These are the strongest practical matches for common business goals:")),
+    bullets(
+      item(text("Get more leads: ", true), text("classify enquiries, enrich lead records, draft contextual follow-ups and remind the owner when a next step is overdue.")),
+      item(text("Respond to customers faster: ", true), text("retrieve approved answers, prepare first replies and escalate complaints or unusual requests to a person.")),
+      item(text("Reduce administration: ", true), text("extract data from documents, summarize meetings, update systems and flag incomplete records.")),
+      item(text("Improve sales consistency: ", true), text("prepare call briefs, proposal drafts and pipeline-risk summaries from approved CRM information.")),
+      item(text("Make knowledge easier to find: ", true), text("answer internal questions from current policies, product information and standard operating procedures with source citations.")),
+      item(text("Support better decisions: ", true), text("summarize trusted data, identify exceptions and prepare questions while leaving the final judgment with an accountable person.")),
+    ),
+
+    heading("AI use cases by department"),
+    paragraph(text("Different teams benefit from different starting points. The useful question is not whether a department can use AI, but whether it has repeatable work with clear information, an owner and a measurable result.")),
+    bullets(
+      item(text("Sales: ", true), text("lead qualification, account research, follow-up drafting, call summaries and pipeline-risk alerts.")),
+      item(text("Marketing: ", true), text("research synthesis, campaign variations, content repurposing and performance summaries with editorial review.")),
+      item(text("Customer service: ", true), text("ticket classification, approved-answer retrieval, reply drafting and human escalation.")),
+      item(text("Operations: ", true), text("document processing, order exceptions, supplier communication and recurring status reports.")),
+      item(text("Finance: ", true), text("invoice extraction, collections reminders, variance commentary and anomaly flags for review.")),
+      item(text("HR and internal teams: ", true), text("policy search, onboarding checklists, meeting actions and first-draft internal communications.")),
+    ),
+    paragraph(text("For a larger department-by-department library, see "), text("30 practical AI use cases across eight teams", false, "https://www.wetakefwd.online/guides/ai-use-cases-by-department"), text(".")),
+
     heading("12 practical AI use cases for business"),
     heading("1. Enquiry classification and routing", 3),
     paragraph(text("AI can read a website form, email or WhatsApp message, identify the request, capture key details and route it to sales, support, accounts or operations. Urgent or unclear messages can go directly to a person.")),
@@ -89,6 +112,17 @@ const body = {
 
     quote(text("The pattern behind all 12 examples: ", true), text("AI prepares, classifies, retrieves or flags. A responsible person approves the consequential decision.")),
 
+    heading("Practical AI examples for small businesses"),
+    paragraph(text("Small businesses usually get value from narrow workflows connected to tools they already use—not from building a large AI platform first.")),
+    bullets(
+      item(text("Local service business: ", true), text("capture a website or WhatsApp enquiry, ask the missing qualification questions and prepare a booking-ready summary.")),
+      item(text("Retail or ecommerce business: ", true), text("classify support questions, draft product descriptions from verified data and flag unusual orders for review.")),
+      item(text("School or training provider: ", true), text("route admission enquiries, answer approved policy questions and prepare reminders while keeping staff responsible for sensitive communication.")),
+      item(text("Clinic or professional practice: ", true), text("organize appointment enquiries, summarize administrative documents and retrieve approved information without making medical or professional decisions.")),
+      item(text("Restaurant or hospitality business: ", true), text("triage event enquiries, prepare review responses and summarize recurring guest feedback for a manager.")),
+    ),
+    paragraph(text("The best small-business pilot often takes one repeated task from intake to a reviewable result. Use the "), text("30-minute automation audit", false, "https://insights.wetakefwd.online/article/30-minute-automation-audit-first-workflow"), text(" to find that task before selecting software.")),
+
     heading("How to choose the right first workflow"),
     paragraph(text("Score each candidate from one to five on the following factors. A strong pilot scores highly on frequency, friction and measurability, but low on risk and implementation complexity.")),
     bullets(
@@ -124,13 +158,19 @@ const body = {
     heading("What is the best AI use case for a small business?", 3),
     paragraph(text("Usually, it is a repetitive administrative or customer-response workflow with clear inputs and a simple human review: enquiry routing, follow-up drafting, document extraction or internal knowledge search.")),
     heading("How much does business AI automation cost?", 3),
-    paragraph(text("Cost depends on workflow complexity, integrations, message or model usage, data preparation, security and ongoing support. A narrow pilot should establish value before a larger platform investment.")),
+    paragraph(text("Cost depends on workflow complexity, integrations, message or model usage, data preparation, security and ongoing support. A narrow pilot should establish value before a larger platform investment. For cost categories, example budgets and ROI calculations, read the "), text("AI automation cost guide for India", false, "https://insights.wetakefwd.online/article/ai-automation-cost-india-2027-pricing-roi-guide"), text(".")),
     heading("Can AI run a business process without people?", 3),
     paragraph(text("Some low-risk steps can run automatically, but consequential processes still need ownership, monitoring, escalation and periodic review. Full autonomy is not the goal when the cost of a wrong action is high.")),
     heading("How do we measure AI return on investment?", 3),
     paragraph(text("Measure a business baseline first. Compare time per task, volume completed, error rate, response speed, conversion, cost and quality. Include implementation and operating costs rather than counting only labour hours.")),
     heading("Do we need perfect data before starting?", 3),
     paragraph(text("No, but the information used by the workflow must be accurate enough for its risk level. A pilot can expose data gaps; it should not hide them behind fluent answers.")),
+    heading("How is AI used in business today?", 3),
+    paragraph(text("Businesses use AI to assist with reading, writing, classification, retrieval, extraction, summarization, forecasting and exception detection. The most dependable implementations connect one of those capabilities to a defined workflow, approved data and a human owner.")),
+    heading("Which business departments benefit most from AI?", 3),
+    paragraph(text("Sales, marketing, customer service, operations and finance often provide strong starting points because they contain frequent information-heavy tasks. The best department is the one with a measurable bottleneck, usable data and someone accountable for the result.")),
+    heading("How long does an AI workflow take to implement?", 3),
+    paragraph(text("A narrow pilot may take a few weeks when the workflow and information are already clear. Connected or higher-risk systems take longer because permissions, integrations, evaluation, security and change management must be designed and tested.")),
 
     heading("The bottom line"),
     paragraph(text("AI creates value when it improves a real workflow. Start with work your team already repeats, make the system’s limits visible, keep a person accountable and expand only after the result is measured.")),
@@ -142,6 +182,7 @@ const body = {
       item(text("Microsoft — AI for business growth: real-world use cases and potential ROI", false, "https://www.microsoft.com/en-us/windows/business/knowledge-center/ai-roi-business-growth-use-cases")),
       item(text("NIST — Artificial Intelligence Risk Management Framework", false, "https://www.nist.gov/itl/ai-risk-management-framework")),
       item(text("OpenAI — Small Business AI Jam report", false, "https://cdn.openai.com/pdf/small-business-jam-report-dec-2025.pdf")),
+      item(text("Goldman Sachs 10,000 Small Businesses — The AI Economy Is a Small Business Economy", false, "https://www.goldmansachs.com/pdfs/community-transformation/small-business-ai-institute/ai-impact-report.pdf")),
     ),
   ],
 };
@@ -178,6 +219,7 @@ async function publish() {
       { title: "Microsoft: AI business use cases and ROI", url: "https://www.microsoft.com/en-us/windows/business/knowledge-center/ai-roi-business-growth-use-cases" },
       { title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
       { title: "OpenAI Small Business AI Jam report", url: "https://cdn.openai.com/pdf/small-business-jam-report-dec-2025.pdf" },
+      { title: "Goldman Sachs: The AI Economy Is a Small Business Economy", url: "https://www.goldmansachs.com/pdfs/community-transformation/small-business-ai-institute/ai-impact-report.pdf" },
     ] as Prisma.InputJsonValue,
     authorId: author.id,
     categoryId: category.id,
