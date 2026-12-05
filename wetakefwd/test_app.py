@@ -127,7 +127,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('AI Evaluation and Governance for Business', html)
         self.assertIn('"@type": "CollectionPage"', html)
         self.assertIn('"@type": "FAQPage"', html)
-        self.assertIn('AI for Business: 12 Practical Use Cases That Work', html)
+        self.assertIn('AI Use Cases for Business: 12 Practical Workflows for 2027', html)
         self.assertIn('/ai-for-business', self.client.get('/guides').get_data(as_text=True))
         self.assertIn('>AI Hub</a>', self.client.get('/').get_data(as_text=True))
 

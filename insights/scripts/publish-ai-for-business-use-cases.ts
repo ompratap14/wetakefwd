@@ -118,7 +118,7 @@ const body = {
       item(text("Week 3 — test difficult cases. ", true), text("Include missing data, contradictory instructions, unusual requests and deliberate attempts to make the system overstep.")),
       item(text("Week 4 — compare and decide. ", true), text("Measure the new workflow against the baseline. Expand only if quality and business value improve without unacceptable risk.")),
     ),
-    paragraph(text("For a deeper planning framework, use the "), text("WeTakeFwd AI Strategy Roadmap", false, "https://www.wetakefwd.online/guides/ai-strategy-roadmap-for-business"), text(". To compare expected benefits and costs before a pilot, try the "), text("AI automation ROI calculator", false, "https://www.wetakefwd.online/tools/ai-automation-roi-calculator"), text(".")),
+    paragraph(text("For a deeper planning framework, use the "), text("WeTakeFwd AI Strategy Roadmap", false, "https://www.wetakefwd.online/guides/ai-strategy-roadmap-for-business"), text(". If you need more examples organised around real teams, explore "), text("30 AI use cases by department", false, "https://www.wetakefwd.online/guides/ai-use-cases-by-department"), text(". Before committing to a pilot, use the "), text("AI workflow readiness assessment", false, "https://www.wetakefwd.online/tools/ai-workflow-readiness-assessment"), text(" and the "), text("automation opportunity calculator", false, "https://www.wetakefwd.online/tools/automation-opportunity-calculator"), text(".")),
 
     heading("Frequently asked questions"),
     heading("What is the best AI use case for a small business?", 3),
@@ -160,9 +160,9 @@ async function publish() {
   const existing = await db.article.findUnique({ where: { slug } });
   await db.article.updateMany({ where: { isFeatured: true, slug: { not: slug } }, data: { isFeatured: false } });
   const data = {
-    title: "AI for Business: 12 Practical Use Cases That Work",
-    subtitle: "A grounded guide to choosing and measuring AI workflows across sales, service, operations, finance and knowledge work.",
-    summary: "Explore 12 practical AI use cases for business, learn which workflow to automate first, and use a 30-day pilot plan to measure real value safely.",
+    title: "AI Use Cases for Business: 12 Practical Workflows for 2027",
+    subtitle: "Twelve proven starting points across enquiries, sales, service, documents, finance and reporting—plus a scorecard for choosing the first pilot.",
+    summary: "Explore 12 practical AI use cases for business in 2027, including sales, customer service, documents and reporting, with a framework for choosing the right first workflow.",
     body: body as Prisma.InputJsonValue,
     coverImageUrl: "/images/ai-for-business-use-cases.svg",
     coverImageAlt: "Diagram showing business enquiries, documents and data flowing through an AI layer to faster responses, human approval and measured results",
@@ -170,8 +170,8 @@ async function publish() {
     isFeatured: true,
     publishedAt: existing?.publishedAt || new Date(),
     scheduledFor: null,
-    seoTitle: "AI for Business: 12 Practical Use Cases That Work",
-    seoDescription: "Discover 12 practical AI use cases for business, how to choose the right first workflow, what not to automate, and a measurable 30-day pilot plan.",
+    seoTitle: "AI Use Cases for Business: 12 Practical Workflows (2027)",
+    seoDescription: "Explore 12 practical AI use cases for business in 2027 across sales, service, documents and reporting, plus a framework for choosing your first workflow.",
     canonicalOverride: null,
     sources: [
       { title: "AWS: Practical AI for business operations", url: "https://aws.amazon.com/smart-business/resources-for-smb/ai-for-business/" },
