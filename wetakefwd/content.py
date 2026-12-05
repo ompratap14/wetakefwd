@@ -409,7 +409,7 @@ for _local_page in SEO_PAGES:
 # service-area pages, but deliberately do not borrow unrelated project case
 # studies as evidence of advertising or SEO performance.
 ETAH_SERVICE_AREA_PATHS = {
-    "/seo-services/etah", "/google-ads/etah", "/meta-ads/etah", "/social-media-marketing/etah",
+    "/ai-automation/etah", "/seo-services/etah", "/google-ads/etah", "/meta-ads/etah", "/social-media-marketing/etah",
 }
 for _local_page in SEO_PAGES:
     if _local_page.get("path") in ETAH_SERVICE_AREA_PATHS:
@@ -421,10 +421,40 @@ _etah_hub["local_service_links"] = [
     next(page for page in SEO_PAGES if page["path"] == path)
     for path in (
         "/website-development/etah", "/app-development/etah", "/software-development/etah",
-        "/ecommerce-development/etah", "/school-website-development/etah", "/seo-services/etah",
+        "/ecommerce-development/etah", "/school-website-development/etah", "/ai-automation/etah", "/seo-services/etah",
         "/google-ads/etah", "/meta-ads/etah", "/social-media-marketing/etah",
     )
 ]
+
+# Etah is the first focused local AI market. Keep this page genuinely useful
+# and distinct rather than publishing the same city-swapped copy everywhere.
+_etah_ai = next(page for page in SEO_PAGES if page["path"] == "/ai-automation/etah")
+_etah_ai.update(
+    primary_keyword="AI Automation Services in Etah",
+    title="AI Automation Services in Etah",
+    short_title="Etah AI automation",
+    category="ETAH / AI AUTOMATION",
+    summary="Practical AI automation services in Etah for enquiries, follow-up, documents and everyday operational work—with people responsible for every important decision.",
+    intro="Etah schools, shops, restaurants, clinics and service teams often coordinate work through calls, WhatsApp, paper registers and spreadsheets. AI automation can help when one repeated step is slowing the team down: sorting enquiries, preparing follow-ups, extracting information or making an overdue task visible. We begin with that workflow rather than selling a large AI platform.",
+    detail="We map how the work arrives, which information is approved, what the system may prepare or update, when a person must review it and how success will be measured. Delivery can be remote across Etah district, including Etah city, Jalesar, Aliganj and Awagarh. WeTakeFWD does not claim a physical Etah office; any on-site requirement is agreed accurately before work begins.",
+    includes=[
+        "One-workflow AI automation audit",
+        "WhatsApp, website, inbox and CRM connections",
+        "AI classification, extraction and first-draft assistance",
+        "Human approvals, exception handling and measurement",
+    ],
+    use_case="An Etah school can route admission enquiries, collect missing non-sensitive details and prepare a reply for staff review. A local restaurant can organise order or event enquiries and alert the responsible person. A service business can turn website and WhatsApp enquiries into an owned follow-up list without hiding unusual requests from the team.",
+    meta_title="AI Automation Services in Etah | WeTakeFWD",
+    meta_description="AI automation services in Etah for enquiries, WhatsApp follow-up, documents and operations. Start with one measurable workflow and human oversight.",
+    faq=[
+        ("What can an Etah business automate with AI?", "Useful starting points include enquiry classification, approved reply drafts, follow-up reminders, document data extraction, internal knowledge search and weekly reporting. The right first workflow depends on volume, data quality, risk and who owns the result."),
+        ("Can AI automation work with WhatsApp and our existing website?", "Often yes. We first confirm the available APIs, consent, data access and the current follow-up process. The workflow should improve ownership and response speed without sending uncertain or sensitive messages automatically."),
+        ("How much does AI automation cost in Etah?", "Cost depends on the workflow, integrations, usage, security and support required. We recommend a narrow measurable pilot before any larger investment rather than quoting one generic package for every business."),
+        ("Does WeTakeFWD have an office in Etah?", "We support organisations across Etah district remotely and can agree suitable on-site requirements when needed. We do not claim a physical Etah office unless one is established and verified."),
+        ("Will AI replace our staff?", "The purpose is to reduce repetitive handling and missed follow-up. Staff remain responsible for customer relationships, exceptions and decisions that require judgement."),
+    ],
+    related_paths=["/business-automation-services", "/digital-growth-automation-etah", "/ai-automation-services-india"],
+)
 
 
 def _short_meta(text, limit=158):
@@ -440,6 +470,7 @@ for _service in SERVICES:
     )
 
 LOCAL_DESCRIPTIONS = {
+    "/ai-automation/etah": "AI automation services in Etah for enquiries, WhatsApp follow-up, documents and operations. Start with one measurable workflow and human oversight.",
     "/school-website-development/etah": "Explore school website development in Etah for admissions, campus information and parent enquiries. See our work for Dr. Lokman Das Public School.",
     "/ecommerce-development/etah": "Plan an online store in Etah with a product catalogue, cart and delivery checkout. Explore SS Cafe’s ordering app for a local example.",
     "/seo-services/etah": "SEO services in Etah for stronger local visibility, useful service pages, Google Business Profile guidance and measurable enquiries.",

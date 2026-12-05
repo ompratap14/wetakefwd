@@ -326,6 +326,16 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn('"areaServed"', html)
                 self.assertIn(page["related_paths"][0], html)
 
+    def test_etah_ai_automation_page_is_indexable_and_locally_useful(self):
+        html = self.client.get("/ai-automation/etah").get_data(as_text=True)
+        sitemap = self.client.get("/sitemap.xml").get_data(as_text=True)
+        self.assertIn("AI Automation Services in Etah", html)
+        self.assertIn("Etah city, Jalesar, Aliganj and Awagarh", html)
+        self.assertIn("WhatsApp, website, inbox and CRM connections", html)
+        self.assertIn('index,follow,max-image-preview:large', html)
+        self.assertIn(f"<loc>{site.SITE_URL}/ai-automation/etah</loc>", sitemap)
+        self.assertIn('href="/ai-automation/etah"', self.client.get("/digital-growth-automation-etah").get_data(as_text=True))
+
     def test_old_app_city_urls_redirect_to_nested_urls(self):
         for old_slug, destination in site.LEGACY_PATH_REDIRECTS.items():
             with self.subTest(old_slug=old_slug):
