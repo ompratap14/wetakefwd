@@ -336,6 +336,22 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn(f"<loc>{site.SITE_URL}/ai-automation/etah</loc>", sitemap)
         self.assertIn('href="/ai-automation/etah"', self.client.get("/digital-growth-automation-etah").get_data(as_text=True))
 
+    def test_us_business_automation_page_is_substantial_and_indexable(self):
+        path = "/business-automation-services-usa"
+        html = self.client.get(path).get_data(as_text=True)
+        sitemap = self.client.get("/sitemap.xml").get_data(as_text=True)
+        self.assertIn("Business Automation Services for US Businesses", html)
+        self.assertIn("delivered remotely from India", html)
+        self.assertIn("We do not claim a US office", html)
+        self.assertIn("Workflow audit and automation opportunity map", html)
+        self.assertIn("What affects business automation cost?", html)
+        self.assertIn("What business processes can a US small business automate?", html)
+        self.assertIn('"areaServed": {', html)
+        self.assertIn('"name": "United States"', html)
+        self.assertIn('index,follow,max-image-preview:large', html)
+        self.assertIn(f"<loc>{site.SITE_URL}{path}</loc>", sitemap)
+        self.assertIn('href="/business-automation-services-usa"', self.client.get("/business-automation-services").get_data(as_text=True))
+
     def test_old_app_city_urls_redirect_to_nested_urls(self):
         for old_slug, destination in site.LEGACY_PATH_REDIRECTS.items():
             with self.subTest(old_slug=old_slug):

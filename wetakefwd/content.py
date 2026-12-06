@@ -381,6 +381,76 @@ CLINIC_AUTOMATION_PAGE = dict(
 )
 SEO_PAGES.append(CLINIC_AUTOMATION_PAGE)
 
+US_BUSINESS_AUTOMATION_PAGE = dict(
+    slug="business-automation-services-usa", path="/business-automation-services-usa",
+    location="United States", area_type="Country",
+    primary_keyword="Business Automation Services USA",
+    title="Business Automation Services for US Businesses",
+    short_title="US workflow automation", category="UNITED STATES / BUSINESS AUTOMATION",
+    summary="Remote business automation services for US small and midsize teams that want faster lead response, cleaner handoffs and less repetitive administration.",
+    intro="Many US service businesses lose time between a new enquiry and the next useful action. Information is copied between forms, inboxes, spreadsheets, calendars and CRMs; follow-up depends on memory; reporting arrives late. WeTakeFWD maps one workflow, connects the tools already in use and keeps exceptions visible to the person responsible for the outcome.",
+    detail="Projects are delivered remotely from India for businesses in the United States. We do not claim a US office or US-based legal entity. Before implementation, we confirm working hours, data access, vendor terms, security responsibilities and any industry or state-specific requirements that the client must have reviewed by qualified advisers. The first release is deliberately narrow so its effect can be measured before expansion.",
+    includes=[
+        "Workflow audit and automation opportunity map",
+        "Lead intake, CRM and follow-up automation",
+        "Email, document, calendar and reporting workflows",
+        "AI-assisted classification, extraction and drafting",
+        "Approvals, exception handling, monitoring and handover",
+    ],
+    outcomes=[
+        ("Respond while intent is fresh", "Capture enquiries, collect the missing context, create the right record and notify an owner without waiting for manual copying."),
+        ("Make ownership visible", "Assign follow-up, reminders and exceptions to a named person so work does not disappear between inboxes and tools."),
+        ("Reduce repeat administration", "Move approved information between systems, prepare routine drafts and surface only the cases that need judgement."),
+        ("Measure the change", "Compare response time, work completed, corrections and conversion before and after the workflow launches."),
+    ],
+    process=[
+        ("Map one costly workflow", "Document the trigger, systems, information, owner, exceptions and current baseline before selecting technology."),
+        ("Design the controlled flow", "Define what runs automatically, what AI may assist with and where approval or escalation is mandatory."),
+        ("Build and test with real cases", "Connect the required tools, test normal and difficult inputs and verify permissions, logs and failure handling."),
+        ("Launch, measure and hand over", "Release the smallest useful version, compare outcomes with the baseline and document how the team can operate it."),
+    ],
+    process_heading="From workflow audit to measurable automation.",
+    process_intro="Automation should improve a business result, not merely connect more software. Each phase keeps ownership and evidence visible.",
+    cost_heading="What affects business automation cost?",
+    cost_intro="Pricing depends on the workflow and risk—not a generic package. A focused first implementation is easier to test, operate and improve.",
+    cost_factors=[
+        "Number and quality of system integrations",
+        "Workflow volume, branches and exception rate",
+        "AI usage, approved knowledge and evaluation needs",
+        "Authentication, permissions, logging and security requirements",
+        "Documentation, training, monitoring and ongoing support",
+    ],
+    fit_heading="When is workflow automation a strong fit?",
+    fit_intro="The best candidates are repetitive enough to matter, clear enough to test and owned by someone who can handle exceptions.",
+    fit_for=[
+        "The same task happens every day or every week",
+        "Information is repeatedly copied between reliable systems",
+        "Delays, missed follow-up or corrections have a measurable cost",
+        "A person owns the workflow and can review exceptions",
+        "The business can compare a before-and-after baseline",
+    ],
+    use_case="A US professional-services firm receives a website enquiry. The workflow validates the fields, creates or updates the CRM contact, classifies the requested service, prepares an acknowledgement from approved information and assigns the opportunity. Low-confidence or sensitive requests wait for a person instead of receiving an automated answer.",
+    supporting_links=[
+        ("Which business processes should you automate first?", "/guides/business-processes-to-automate-first"),
+        ("Explore 30 AI use cases by department", "/guides/ai-use-cases-by-department"),
+        ("Assess your workflow's automation readiness", "/tools/ai-workflow-readiness-assessment"),
+    ],
+    meta_title="Business Automation Services USA | Workflow Automation",
+    meta_description="Business automation services for US small and midsize teams. Improve lead response, CRM follow-up, documents and reporting with human oversight.",
+    faq=[
+        ("What business processes can a US small business automate?", "Common starting points include lead intake, CRM updates, appointment reminders, onboarding tasks, document extraction, invoice follow-up, internal notifications and recurring reports. The first process should be frequent, measurable and easy for an owner to review."),
+        ("What is the difference between workflow automation and AI automation?", "Workflow automation moves information or triggers actions using defined rules. AI automation can also classify, extract, retrieve, summarize or draft when inputs vary. A dependable system may use both, with human review where judgement matters."),
+        ("Can WeTakeFWD work with US businesses remotely?", "Yes. We can deliver discovery, implementation, testing, documentation and support remotely from India. We do not claim a US office. Working hours, communication, access and client-side legal or compliance responsibilities are agreed before the project starts."),
+        ("Which tools can you connect?", "Depending on available APIs and permissions, a workflow may connect websites, email, calendars, forms, spreadsheets, CRMs, help desks, document stores, databases and approved AI services. Compatibility is verified during discovery."),
+        ("How long does business automation take to implement?", "A narrow workflow may be delivered in a few weeks when the process and systems are clear. Multi-team, high-risk or heavily integrated work takes longer because access, testing, security, exception handling and change management must be designed properly."),
+        ("How much do business automation services cost?", "Cost depends on integrations, workflow branches, volume, AI usage, security, documentation and support. We scope one measurable workflow first instead of publishing a price that ignores those differences."),
+        ("Will automation replace our employees?", "The objective is to reduce avoidable handling and missed steps. People remain responsible for relationships, exceptions, approvals and decisions with financial, legal, safety or reputational consequences."),
+    ],
+    related_paths=["/business-automation-services", "/ai-automation-services-india", "/custom-software-development"],
+    show_in_directory=True,
+)
+SEO_PAGES.append(US_BUSINESS_AUTOMATION_PAGE)
+
 # Keep unsupported city and agency URLs accessible to visitors with direct
 # links, but do not use them as the site's indexable SEO strategy.
 for _local_page in [*LOCATION_MARKETING_PAGES, *CITY_SERVICE_PAGES, *APP_DEVELOPMENT_CITY_PAGES, *NESTED_CITY_SERVICE_PAGES, *AI_LOCATION_PAGES, CLINIC_AUTOMATION_PAGE]:
