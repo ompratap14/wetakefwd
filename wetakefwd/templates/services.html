@@ -8,7 +8,7 @@
   <div class="shell">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span>Services</nav>
     <div class="interior-grid">
-      <div><span class="eyebrow">WETAKEFWD / THE CAPABILITIES</span><h1>Build your<br><em>next move.</em></h1><p>From a smarter first response to a connected growth engine, choose the challenge you want to solve. We'll shape the right mix of AI, design and technology around it.</p><a class="button button-coral" href="#explore-services">Explore the services <span>↓</span></a><figure class="service-hero-quote"><blockquote>“The only way to do great work is to love what you do.”</blockquote><figcaption>— Steve Jobs</figcaption></figure></div>
+      <div><span class="eyebrow">WETAKEFWD / THE CAPABILITIES</span><h1>Build your<br><em>next move.</em></h1><p>From a smarter first response to a connected growth engine, choose the challenge you want to solve. We'll shape the right mix of AI, design and technology around it.</p><a class="button button-coral" href="#primary-services-heading">Explore the services <span>↓</span></a><figure class="service-hero-quote"><blockquote>“The only way to do great work is to love what you do.”</blockquote><figcaption>— Steve Jobs</figcaption></figure></div>
       <div class="service-network" aria-label="A connected journey from business challenge to better outcomes">
         <span class="network-label">ONE CONNECTED JOURNEY</span>
         <div class="network-ring network-ring-one"></div><div class="network-ring network-ring-two"></div>
@@ -21,6 +21,18 @@
     </div>
   </div>
 </section>
+{% set primary_paths = ['/ai-automation-services-india', '/web-development', '/custom-software-development'] %}
+<section class="related-services section-space" aria-labelledby="primary-services-heading">
+  <div class="shell">
+    <div class="section-head"><span class="eyebrow">WHERE TO START</span><span class="eyebrow">THREE WAYS TO SOLVE THE PROBLEM</span></div>
+    <h2 id="primary-services-heading">Choose the work<br><em>you need done.</em></h2>
+    <div class="related-grid">
+      <a href="/ai-automation-services-india"><small>CONNECT YOUR EXISTING TOOLS</small><h3>AI automation services</h3><span>Reduce repeat work and missed handoffs ↗</span></a>
+      <a href="/web-development"><small>IMPROVE YOUR ONLINE PRESENCE</small><h3>Website development services</h3><span>Build or redesign a site customers can use ↗</span></a>
+      <a href="/custom-software-development"><small>BUILD WHAT YOUR TEAM IS MISSING</small><h3>Custom software development</h3><span>Create a portal, dashboard or internal application ↗</span></a>
+    </div>
+  </div>
+</section>
 <section class="directory section-space" id="explore-services">
   <div class="shell">
     <div class="section-head"><span class="eyebrow">EXPLORE WHAT WE DO</span><span class="eyebrow">10 WAYS TO MOVE FORWARD</span></div>
@@ -30,6 +42,6 @@
     <div class="directory-list">{% for service in services %}<a class="directory-row reveal" data-category="{{ service.category|lower }}" href="{{ url_for('service_page', slug=service.slug) }}"><span class="directory-num">{{ "%02d"|format(loop.index) }}</span><div class="directory-copy"><small>{{ service.category }}</small><h3>{{ service.title }}</h3><p>{{ service.summary }}</p></div><span class="directory-arrow" aria-hidden="true">↗</span></a>{% endfor %}</div>
   </div>
 </section>
-<section class="related-services section-space" aria-labelledby="core-services-heading"><div class="shell"><div class="section-head"><span class="eyebrow">CORE SERVICE PAGES</span><span class="eyebrow">FOCUSED ON REAL BUSINESS NEEDS</span></div><h2 id="core-services-heading">Explore the service<br><em>you need most.</em></h2><p class="example-intro">Every page focuses on one clear business capability, with practical scope, buyer questions and a direct next step.</p><div class="related-grid">{% for item in core_service_pages %}<a href="{{ item.path }}"><small>{{ item.category }}</small><h3>{{ item.title }}</h3><span>Explore service ↗</span></a>{% endfor %}</div></div></section>
+<section class="related-services section-space" aria-labelledby="core-services-heading"><div class="shell"><div class="section-head"><span class="eyebrow">MORE SPECIALIST SERVICES</span><span class="eyebrow">FOCUSED ON REAL BUSINESS NEEDS</span></div><h2 id="core-services-heading">Explore the service<br><em>you need most.</em></h2><p class="example-intro">Every page focuses on one clear business capability, with practical scope, buyer questions and a direct next step.</p><div class="related-grid">{% for item in core_service_pages if item.path not in primary_paths %}<a href="{{ item.path }}"><small>{{ item.category }}</small><h3>{{ item.title }}</h3><span>Explore service ↗</span></a>{% endfor %}</div></div></section>
 <section class="interior-cta"><div class="shell"><span class="eyebrow">NOT SURE WHERE TO START?</span><h2>Tell us the challenge.<br><em>We'll find the first move.</em></h2><a class="button button-dark" href="{{ url_for('home') }}#contact">Start a conversation <span>↗</span></a></div></section>
 {% endblock %}
