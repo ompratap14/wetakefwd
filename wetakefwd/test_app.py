@@ -92,7 +92,7 @@ class WebsiteTests(unittest.TestCase):
         indexable_count = (7 + len(site.SERVICES) + len([page for page in site.SEO_PAGES if not page.get('noindex')]) +
                            2 + 1 + len(site.CASE_STUDIES) + 1 + len(site.GUIDES))
         self.assertEqual(sitemap.count('<url>'), indexable_count)
-        self.assertEqual(sitemap.count('<lastmod>2026-12-04</lastmod>'), indexable_count)
+        self.assertEqual(sitemap.count('<lastmod>'), indexable_count)
         self.assertIn('<priority>1.0</priority>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/privacy</loc>', sitemap)
         self.assertIn(f'<loc>{site.SITE_URL}/terms</loc>', sitemap)
@@ -191,6 +191,18 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn('"@type": "FAQPage"', html)
                 self.assertIn(guide['title'], html)
                 self.assertIn(f'<loc>{site.SITE_URL}{path}</loc>', sitemap)
+
+    def test_website_whatsapp_enquiry_guide_supports_service_and_has_publish_date(self):
+        path = "/guides/website-whatsapp-enquiry-to-crm"
+        service = "/services/whatsapp-crm-automation"
+        page = self.client.get(path).get_data(as_text=True)
+        self.assertIn("Run four tests before customers use it", page)
+        self.assertIn(f'href="{service}"', page)
+        self.assertIn('"datePublished": "2026-12-08"', page)
+        self.assertIn(f'href="{path}"', self.client.get(service).get_data(as_text=True))
+        self.assertIn(f'href="{path}"', self.client.get("/guides").get_data(as_text=True))
+        self.assertIn(f'<loc>{site.SITE_URL}{path}</loc><lastmod>2026-12-08</lastmod>',
+                      self.client.get("/sitemap.xml").get_data(as_text=True))
 
     def test_ai_development_cluster_answers_buyer_intent(self):
         service = self.client.get('/ai-development-services-india').get_data(as_text=True)

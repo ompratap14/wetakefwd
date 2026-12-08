@@ -791,6 +791,63 @@ GUIDES = [
         ],
         "service_path": "/ai-development-services-india", "service_label": "Design a business AI system",
     },
+    {
+        "slug": "website-whatsapp-enquiry-to-crm",
+        "title": "How to Route Website and WhatsApp Enquiries to Your CRM",
+        "short_title": "Website and WhatsApp enquiries to CRM",
+        "kicker": "LEAD ROUTING PLAYBOOK",
+        "summary": "Set up one queue for website and WhatsApp enquiries, catch duplicates without dropping new requests, and make sure every lead has an owner.",
+        "seo_title": "Website and WhatsApp Enquiries to CRM: A Setup Guide",
+        "seo_description": "Route website forms and WhatsApp enquiries to one CRM queue. Use practical rules for matching contacts, assigning leads and testing follow-up.",
+        "reading_time": "5 min read",
+        "updated": "8 December 2026",
+        "date_published": "2026-12-08",
+        "date_modified": "2026-12-08",
+        "intro": [
+            "Picture a local service business that accepts enquiries through a website form and WhatsApp. A customer fills in the form, then sends a WhatsApp message asking when someone will call. Without a shared queue, two people might reply or each might assume the other is handling it.",
+            "Start with one enquiry route and one owner. You don't need an AI chatbot to assign enquiries, check for an existing request or notify a salesperson."
+        ],
+        "takeaways": [
+            "Keep one record per enquiry, not one record per message or one record per customer.",
+            "Give each new enquiry a named owner and a fallback when that person is unavailable.",
+            "Treat a successful CRM record and a human response as separate events."
+        ],
+        "sections": [
+            {"heading": "Capture the details someone needs to respond", "paragraphs": [
+                "Start with a name, a reply channel, the requested service, the time received and the source. Add the lead owner, next action and status in the CRM instead of asking the customer to provide them.",
+                "Keep the original enquiry text accessible to the owner. Record the customer’s contact preferences separately so an enquiry through one channel isn’t treated as permission to market through another."
+            ]},
+            {"heading": "Match the contact without merging unrelated requests", "bullets": [
+                "Use a stable submission or message ID to recognise a retry. A retry should not create another record or send another acknowledgement.",
+                "If the same phone number appears on the form and in WhatsApp, use it to suggest a contact match. Add the message to an existing enquiry only when it is clearly about the same request.",
+                "Keep separate enquiries for a returning customer with a new request. If a number is shared or the match is unclear, leave a note for a person to review."
+            ]},
+            {"heading": "Assign the lead and make the fallback visible", "paragraphs": [
+                "For example, send new website projects to the sales inbox and existing-customer support to the service desk. If there is no match, keep the enquiry in a visible unassigned queue with a backup owner.",
+                "Set a response target during hours your team actually covers. Send a reminder only while the enquiry is waiting for a reply. An automated receipt is useful, but it should not count as the first human response."
+            ]},
+            {"heading": "Run four tests before customers use it", "steps": [
+                "Submit a new form and confirm the CRM has the right source, owner and next action.",
+                "Retry the same submission and check that it creates neither a second enquiry nor a second acknowledgement.",
+                "Use matching test contact details in WhatsApp and check whether a follow-up attaches to the right enquiry without merging a different request.",
+                "Simulate a CRM outage and an unavailable owner. Confirm the fallback keeps the enquiry visible and makes recovery possible."
+            ], "paragraphs": [
+                "Use dummy contact details and a test queue. Compare median time to a first human reply, the number of genuinely new enquiries left unassigned and the number of duplicates staff need to fix. If you report response time separately for opening hours, use the same definition before and after launch."
+            ]},
+        ],
+        "faq": [
+            ("Do we need to replace our current CRM?", "Not necessarily. Check whether it can accept website submissions, handle your WhatsApp setup and assign a named owner. Zoho CRM is one example; verify what your own tools support before buying anything."),
+            ("Should an automation message every lead on WhatsApp?", "No. Design for the person’s chosen channel and check the messaging requirements before enabling outbound replies or follow-ups. Start with internal routing if those rules are not settled."),
+            ("When would AI help with lead routing?", "Consider AI when a person must read varied free-text enquiries before choosing the right queue. Start with simple rules for known categories and send unclear suggestions for human review."),
+        ],
+        "sources": [
+            ("Zoho CRM: website forms and lead assignment", "https://help.zoho.com/portal/en/kb/crm/connect-with-customers/webforms/articles/web-forms-introduction"),
+            ("Zoho CRM: WhatsApp Business integration", "https://help.zoho.com/portal/en/kb/crm/connect-with-customers/business-messaging/articles/business-messaging-using-whatsapp-for-business-integration-with-zoho-crm"),
+            ("Zoho CRM: checking duplicate records", "https://help.zoho.com/portal/en/kb/crm/manage-crm-data/duplication-management/articles/check-duplicate-records"),
+        ],
+        "service_path": "/services/whatsapp-crm-automation",
+        "service_label": "Discuss your enquiry-to-CRM workflow",
+    },
 ]
 
 GUIDE_BY_SLUG = {guide["slug"]: guide for guide in GUIDES}
