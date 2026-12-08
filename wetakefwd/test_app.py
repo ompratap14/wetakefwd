@@ -127,6 +127,7 @@ class WebsiteTests(unittest.TestCase):
         cases = [
             ("/ai-automation-services-india", "What an automation pilot should prove", "/tools/automation-opportunity-calculator", "ai-automation-buyer-page"),
             ("/web-development", "What to check before your website goes live", "/work/woodland-affairs-website-redesign", "website-development-buyer-page"),
+            ("/website-redesign", "Decide what to keep before you redesign", "/work/woodland-affairs-website-redesign", "website-redesign-buyer-page"),
             ("/custom-software-development", "What to agree before a custom software build", "/work/dhumari-public-school-app", "custom-software-buyer-page"),
         ]
         for path, heading, target, tracking in cases:
@@ -141,6 +142,14 @@ class WebsiteTests(unittest.TestCase):
         whatsapp = self.client.get("/services/whatsapp-crm-automation").get_data(as_text=True)
         self.assertIn('name="description" content="Capture WhatsApp enquiries, assign them in your CRM', whatsapp)
         self.assertNotIn('id="buyer-brief-title"', whatsapp)
+
+    def test_redesign_guidance_connects_existing_case_and_enquiry_guide(self):
+        redesign = self.client.get("/website-redesign").get_data(as_text=True)
+        self.assertIn("Choose a refresh, a redesign or a rebuild", redesign)
+        self.assertIn("What affects the cost of a website redesign?", redesign)
+        self.assertIn('href="/guides/website-whatsapp-enquiry-to-crm"', redesign)
+        self.assertIn('href="/website-redesign">Redesign an existing website',
+                      self.client.get("/web-development").get_data(as_text=True))
 
     def test_ai_automation_cost_and_handover_guidance_is_visible(self):
         html = self.client.get("/ai-automation-services-india").get_data(as_text=True)
