@@ -123,6 +123,25 @@ class WebsiteTests(unittest.TestCase):
         with self.client.get('/robots.txt') as robots_response:
             self.assertIn('OAI-SearchBot', robots_response.get_data(as_text=True))
 
+    def test_core_services_have_distinct_buyer_guides_and_enquiry_links(self):
+        cases = [
+            ("/ai-automation-services-india", "What an automation pilot should prove", "/tools/automation-opportunity-calculator", "ai-automation-buyer-page"),
+            ("/web-development", "What to check before your website goes live", "/work/woodland-affairs-website-redesign", "website-development-buyer-page"),
+            ("/custom-software-development", "What to agree before a custom software build", "/work/dhumari-public-school-app", "custom-software-buyer-page"),
+        ]
+        for path, heading, target, tracking in cases:
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                page = response.get_data(as_text=True)
+                self.assertIn(f'id="buyer-brief-title">{heading}', page)
+                self.assertIn(f'href="{target}"', page)
+                self.assertIn(f'href="/#contact" data-track="audit_cta" data-track-location="{tracking}"', page)
+                self.assertIn(f'rel="canonical" href="https://www.wetakefwd.online{path}"', page)
+        whatsapp = self.client.get("/services/whatsapp-crm-automation").get_data(as_text=True)
+        self.assertIn('name="description" content="Capture WhatsApp enquiries, assign them in your CRM', whatsapp)
+        self.assertNotIn('id="buyer-brief-title"', whatsapp)
+
     def test_ai_for_business_pillar_is_indexable_and_connected(self):
         html = self.client.get('/ai-for-business').get_data(as_text=True)
         self.assertIn('<link rel="canonical" href="https://www.wetakefwd.online/ai-for-business">', html)

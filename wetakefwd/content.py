@@ -535,7 +535,7 @@ def _short_meta(text, limit=158):
 
 
 for _service in SERVICES:
-    _service["meta_description"] = _short_meta(
+    _service["meta_description"] = _short_meta(_service.get("meta_description") or
         f"{_service['summary']} Explore WeTakeFWD's practical approach for businesses in India."
     )
 
@@ -550,3 +550,61 @@ LOCAL_DESCRIPTIONS = {
 }
 for _page in SEO_PAGES:
     _page["meta_description"] = LOCAL_DESCRIPTIONS.get(_page["path"], _short_meta(_page["meta_description"]))
+
+# Decision-stage copy for the core service pages. Keep examples distinct from client results.
+CORE_BUYER_BRIEFS = {
+    "/ai-automation-services-india": {
+        "meta_description": "AI automation services for Indian businesses. Scope a pilot for enquiries, documents or follow-up, with human approvals and a measure of success.",
+        "heading": "What an automation pilot should prove",
+        "items": [
+            ("Start with one handoff", "Bring a repeated task, such as assigning incoming enquiries or checking data copied from documents. We map the trigger, systems involved, exceptions and the person who owns the result."),
+            ("Choose a measure before building", "Compare the new workflow with the current one using a measure that matters: response time, manual touches or corrections. Decide what success looks like before automating more."),
+            ("Test failures as well as happy paths", "Review missed records, duplicate inputs and uncertain answers. Agree which actions need approval, what gets logged and how a person continues if the workflow stops."),
+            ("Know what affects cost", "The estimate depends on integrations, usage, permissions and support. A narrow pilot helps separate the first useful build from later features and recurring vendor fees."),
+        ],
+        "links": [
+            ("Estimate the value of one workflow", "/tools/automation-opportunity-calculator"),
+            ("Explore WhatsApp and CRM automation", "/services/whatsapp-crm-automation"),
+        ],
+        "cta": "Map your first workflow",
+        "tracking": "ai-automation-buyer-page",
+    },
+    "/web-development": {
+        "meta_description": "Get a mobile-friendly website or redesign with a clear enquiry path. Explore WeTakeFWD’s real projects, launch checks and handover approach.",
+        "heading": "What to check before your website goes live",
+        "items": [
+            ("Design around the visitor’s next step", "Decide what a customer needs to find, believe or do on each key page. For an enquiry-led site, give visitors a clear route from the service page to the form or contact channel."),
+            ("Keep useful old URLs working", "For a redesign, map important pages before launch. Keep relevant addresses where possible and redirect pages that genuinely move to the closest matching replacement."),
+            ("Test a real mobile journey", "Check navigation, readable content and form completion on small screens. Agree how successful enquiries are counted and who receives them before launch."),
+            ("Plan for updates after launch", "Decide who edits content, what the team can manage without a developer, and which changes or support need separate scope."),
+        ],
+        "links": [
+            ("See the Woodland Affairs website redesign", "/work/woodland-affairs-website-redesign"),
+            ("See the Dr. Lokman Das Public School website", "/work/dr-lokman-das-public-school-website"),
+        ],
+        "cta": "Discuss your website or redesign",
+        "tracking": "website-development-buyer-page",
+    },
+    "/custom-software-development": {
+        "meta_description": "Custom software development for portals, dashboards and workflows. Define the first release, integrations, data handover and ongoing support.",
+        "heading": "What to agree before a custom software build",
+        "items": [
+            ("Decide whether custom is necessary", "If a standard product handles the workflow well, configuration or an integration may be enough. A custom build makes sense when key rules, roles or handoffs cannot fit existing tools."),
+            ("Define the first release", "List the users, tasks, must-have integrations and acceptance checks. Build around a workflow people can use, then decide which improvements belong in later releases."),
+            ("Separate build and operating costs", "Clarify what the project estimate covers and what depends on hosting, third-party services, integrations or continued maintenance."),
+            ("Agree data and handover early", "Before development, document who owns accounts and code, how data is exported, what handover materials are included and who handles ongoing support."),
+        ],
+        "links": [
+            ("See the Dhumari Public School custom application", "/work/dhumari-public-school-app"),
+            ("Explore custom CRM development", "/crm-development"),
+        ],
+        "cta": "Scope your first software release",
+        "tracking": "custom-software-buyer-page",
+    },
+}
+
+for _page in SEO_PAGES:
+    _brief = CORE_BUYER_BRIEFS.get(_page["path"])
+    if _brief:
+        _page["buyer_brief"] = _brief
+        _page["meta_description"] = _short_meta(_brief["meta_description"])
