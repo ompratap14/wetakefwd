@@ -556,20 +556,32 @@ for _page in SEO_PAGES:
 # Decision-stage copy for the core service pages. Keep examples distinct from client results.
 CORE_BUYER_BRIEFS = {
     "/ai-automation-services-india": {
-        "meta_description": "AI automation services for Indian businesses. Scope a pilot for enquiries, documents or follow-up, with human approvals and a measure of success.",
+        "meta_description": "AI automation services in India for enquiries, documents and follow-up. See what a one-workflow pilot costs to build and run, and how to plan handover.",
         "heading": "What an automation pilot should prove",
         "items": [
             ("Start with one handoff", "Bring a repeated task, such as assigning incoming enquiries or checking data copied from documents. We map the trigger, systems involved, exceptions and the person who owns the result."),
             ("Choose a measure before building", "Compare the new workflow with the current one using a measure that matters: response time, manual touches or corrections. Decide what success looks like before automating more."),
             ("Test failures as well as happy paths", "Review missed records, duplicate inputs and uncertain answers. Agree which actions need approval, what gets logged and how a person continues if the workflow stops."),
-            ("Know what affects cost", "The estimate depends on integrations, usage, permissions and support. A narrow pilot helps separate the first useful build from later features and recurring vendor fees."),
+            ("Plan the handover before launch", "Agree who owns the connected accounts, who gets failure alerts and who can pause the workflow. Write down how your team handles exceptions manually and what ongoing support covers."),
         ],
         "links": [
+            ("Download the one-workflow pilot worksheet", "/guides/business-processes-to-automate-first#pilot-worksheet"),
             ("Estimate the value of one workflow", "/tools/automation-opportunity-calculator"),
             ("Explore WhatsApp and CRM automation", "/services/whatsapp-crm-automation"),
         ],
         "cta": "Map your first workflow",
         "tracking": "ai-automation-buyer-page",
+        "cost_heading": "What does a one-workflow automation cost?",
+        "cost_intro": "Compare one-time implementation with the monthly cost of running the workflow. For example, routing website enquiries to a CRM has a different scope from also classifying free-text replies and sending WhatsApp follow-ups.",
+        "cost_factors": [
+            "Build: map the workflow, connect the form and CRM, test repeat enquiries and route failures to a person.",
+            "Run: estimate hosting, subscriptions and any per-message or AI usage at your normal volume and during a busy month.",
+            "Maintain: agree who handles failures, changes and training, and what is included instead of billed separately.",
+            "Keep the pilot small: if a simple rule can assign the enquiry reliably, skip AI and add it only where it solves a problem.",
+        ],
+        "extra_faq": [
+            ("What should I share to get an automation estimate?", "Bring one repeated task, the tools it touches, roughly how often it runs and any approval it needs. A short description or a redacted example is enough to start. Do not send customer records or login details."),
+        ],
     },
     "/web-development": {
         "meta_description": "Get a mobile-friendly website or redesign with a clear enquiry path. Explore WeTakeFWD’s real projects, launch checks and handover approach.",
@@ -610,3 +622,8 @@ for _page in SEO_PAGES:
     if _brief:
         _page["buyer_brief"] = _brief
         _page["meta_description"] = _short_meta(_brief["meta_description"])
+        for _key in ("cost_heading", "cost_intro", "cost_factors"):
+            if _key in _brief:
+                _page[_key] = _brief[_key]
+        if "extra_faq" in _brief:
+            _page["faq"] = [*_page["faq"], *_brief["extra_faq"]]
