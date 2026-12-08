@@ -1,0 +1,43 @@
+WETAKEFWD | ONE-WORKFLOW AUTOMATION PILOT WORKSHEET
+
+Copy this into a document. Fill it out for one repeated workflow. Use counts
+and anonymised examples, not customer names, passwords or private records.
+
+1. THE WORKFLOW
+Name:
+Who is accountable for the outcome:
+What starts it:
+What should be true when it is finished:
+
+2. WHAT HAPPENS TODAY
+Where requests arrive:
+Tools and handoffs involved:
+Requests in a typical week:
+Median time from request to assigned owner:
+Typical manual minutes per request:
+Most common exceptions or errors:
+
+3. WHAT THE PILOT MAY DO
+What the workflow may read:
+What it may change automatically:
+What must wait for human approval:
+Who handles the exceptions, and how they get notified:
+How the team will work if the pilot stops:
+
+4. HOW WE WILL DECIDE
+Pilot window or number of cases:
+One target to compare with the baseline:
+One safeguard that must pass:
+Review date and person making the go/no-go decision:
+Next action: expand, adjust, keep manual, or stop.
+
+ILLUSTRATIVE EXAMPLE | WEBSITE ENQUIRY ROUTING
+A team receives 40 enquiries a week and takes a median of 90 minutes to
+assign an owner. A small pilot could record each enquiry in the CRM and
+alert the owner, aiming to cut the median to 30 minutes. Duplicates,
+uncertain ownership and sensitive messages go to a person. The pilot must
+not send customer replies without approval. After two weeks, compare
+assignment times and check every exception before deciding what to change.
+
+This is a worked example, not a client result or a promised saving.
+Discuss one workflow: https://www.wetakefwd.online/#contact

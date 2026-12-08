@@ -526,7 +526,9 @@ GUIDES = [
         "seo_title": "Business Processes to Automate First: Guide",
         "seo_description": "Discover ten business processes worth automating first and use a practical scorecard to choose a workflow with measurable value and manageable risk.",
         "reading_time": "10 min read",
-        "updated": "28 November 2026",
+        "updated": "8 December 2026",
+        "date_modified": "2026-12-08",
+        "worksheet": True,
         "intro": ["The first automation should not be the most impressive process. It should be the repeated process where a better flow creates visible value and manageable risk.", "Use this list to find candidates, then score each one against volume, time, consistency, data readiness, exceptions and consequence. The best choice will be different for every business."],
         "takeaways": ["Choose work with frequent repetition and a measurable baseline.", "Fix unnecessary steps before automating them.", "Prefer a bounded workflow with clear exceptions.", "Measure the outcome, not the number of automated actions."],
         "sections": [
