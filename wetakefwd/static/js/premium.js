@@ -66,6 +66,9 @@ document.querySelectorAll('[data-track]').forEach(element=>{
     page_path:window.location.pathname
   }));
 });
+const pendingLeadKey='wtf_pending_audit_submit';
+const pendingLeadMaxAge=15*60*1000;
+const leadDetails={form_name:'free_workflow_audit',page_path:window.location.pathname};
 const leadForm=document.querySelector('[data-lead-form]');
 if(leadForm){
   let started=false;
@@ -74,10 +77,24 @@ if(leadForm){
     started=true;
     pushConversion('lead_form_start',{form_name:'free_workflow_audit',page_path:window.location.pathname});
   },{once:true});
-  leadForm.addEventListener('submit',()=>pushConversion('generate_lead',{
-    form_name:'free_workflow_audit',page_path:window.location.pathname
-  }));
+  leadForm.addEventListener('submit',()=>{
+    pushConversion('lead_form_submit',leadDetails);
+    try{window.sessionStorage.setItem(pendingLeadKey,String(Date.now()));}catch{}
+  });
 }
-if(document.querySelector('[data-lead-success]')){
-  pushConversion('lead_confirmation_view',{form_name:'free_workflow_audit',page_path:window.location.pathname});
+const leadConfirmation=document.querySelector('[data-lead-success]');
+if(leadConfirmation){
+  let confirmed=leadConfirmation.dataset.leadSuccess==='server';
+  try{
+    const pendingAt=Number(window.sessionStorage.getItem(pendingLeadKey));
+    window.sessionStorage.removeItem(pendingLeadKey);
+    const age=Date.now()-pendingAt;
+    if(leadConfirmation.dataset.leadSuccess==='provider'){
+      confirmed=pendingAt>0&&age>=0&&age<=pendingLeadMaxAge;
+    }
+  }catch{}
+  if(confirmed){
+    pushConversion('generate_lead',leadDetails);
+    pushConversion('lead_confirmation_view',leadDetails);
+  }
 }
