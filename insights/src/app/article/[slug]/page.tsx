@@ -9,6 +9,7 @@ import { NewsletterSection } from "@/components/newsletter-section";
 import { ReadingProgress } from "@/components/reading-progress";
 import { ArticleContent, plainText } from "@/lib/article-content";
 import { articleBySlug, latestArticles } from "@/lib/queries";
+import { organicServiceLinks } from "@/lib/organic-service-links";
 import { absoluteMediaUrl, absoluteUrl, formatDate, safeExternalUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
   const related = (await latestArticles(4, 0, article.categoryId)).filter((item) => item.id !== article.id).slice(0, 3);
   const canonical = safeExternalUrl(article.canonicalOverride) || absoluteUrl(`/article/${article.slug}`);
+  const serviceLinks = organicServiceLinks(article.slug);
   const readingTime = Math.max(1, Math.ceil(plainText(article.body).split(/\s+/).length / 220));
   const wordCount = plainText(article.body).trim().split(/\s+/).filter(Boolean).length;
   const isEditorialTeam = article.author.slug === "wetakefwd-editorial-team";
@@ -52,6 +54,7 @@ export default async function ArticlePage({ params }: Props) {
       <div className="article-body-shell"><div className="key-takeaways"><strong>KEY TAKEAWAYS</strong><p>{article.summary}</p></div><ArticleContent body={article.body} />
         {Array.isArray(article.sources) && article.sources.length > 0 && <div className="article-end"><h3>Sources &amp; further reading</h3><ol>{article.sources.filter((source): source is { title: string; url: string } => typeof source === "object" && source !== null && "title" in source && "url" in source).map((source) => <li key={source.url}><a href={safeExternalUrl(source.url) || "#"} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ol></div>}
         <div className="author-bio"><span className={`author-avatar${isEditorialTeam ? " brand-author-avatar" : ""}`}>{isEditorialTeam ? <Image src="/images/wetakefwd-mark.png" width={44} height={44} alt="WeTakeFwd" /> : article.author.photoUrl ? <Image src={article.author.photoUrl} width={44} height={44} alt="" /> : article.author.name.slice(0, 1).toUpperCase()}</span><div><h3>About {article.author.name}</h3><p>{article.author.bio}</p><Link href={`/author/${article.author.slug}`}>More from this author →</Link></div></div>
+        {serviceLinks.length > 0 && <aside className="article-end" aria-label="Practical next steps from WeTakeFWD"><h3>Put this into practice</h3><ul>{serviceLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}</ul></aside>}
         <NewsletterSection compact />
       </div>
     </article>
