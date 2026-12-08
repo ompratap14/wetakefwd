@@ -142,6 +142,15 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('name="description" content="Capture WhatsApp enquiries, assign them in your CRM', whatsapp)
         self.assertNotIn('id="buyer-brief-title"', whatsapp)
 
+    def test_ai_automation_cost_and_handover_guidance_is_visible(self):
+        html = self.client.get("/ai-automation-services-india").get_data(as_text=True)
+        self.assertIn("What does a one-workflow automation cost?", html)
+        self.assertIn("Plan the handover before launch", html)
+        self.assertIn("at your normal volume and during a busy month", html)
+        self.assertIn('href="/guides/business-processes-to-automate-first#pilot-worksheet"', html)
+        self.assertIn("What should I share to get an automation estimate?", html)
+        self.assertIn('id="pilot-worksheet"', self.client.get("/guides/business-processes-to-automate-first").get_data(as_text=True))
+
     def test_service_hub_and_evidence_paths_are_connected(self):
         hub = self.client.get("/services").get_data(as_text=True)
         primary_section = hub.split('aria-labelledby="primary-services-heading"', 1)[1].split("</section>", 1)[0]
