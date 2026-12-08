@@ -583,6 +583,25 @@ CORE_BUYER_BRIEFS = {
             ("What should I share to get an automation estimate?", "Bring one repeated task, the tools it touches, roughly how often it runs and any approval it needs. A short description or a redacted example is enough to start. Do not send customer records or login details."),
         ],
     },
+    "/website-redesign": {
+        "meta_description": "Website redesign services in India. Plan what to keep, test old links and mobile enquiries, and see the Woodland Affairs before-and-after.",
+        "heading": "Decide what to keep before you redesign",
+        "items": [
+            ("Name the three pages you cannot afford to break", "Start with pages past customers bookmark or discover in search. Bring your current URL, one mobile task customers struggle to finish and any pages already generating enquiries."),
+            ("Choose a refresh, a redesign or a rebuild", "Refresh the copy or layout if your current site is easy to maintain. Redesign key visitor journeys when people cannot find the right information. Consider a rebuild only when the platform gets in the way."),
+            ("Prove the mobile journey before switching", "Run a path from a service page to a test enquiry on a phone. Check the receipt and where it lands. If addresses must change, test the old links against their new, relevant pages."),
+            ("Compare enquiries after launch, not just visits", "Note the pages and enquiry channels that worked before launch. After switching, recheck old links, indexing and confirmed enquiries using comparable periods. Search positions can still change."),
+        ],
+        "links": [
+            ("Compare the Woodland Affairs homepage and outlet pages before and after", "/work/woodland-affairs-website-redesign"),
+            ("See how to route website enquiries into a CRM", "/guides/website-whatsapp-enquiry-to-crm"),
+        ],
+        "cta": "Review your current website",
+        "tracking": "website-redesign-buyer-page",
+        "extra_faq": [
+            ("What affects the cost of a website redesign?", "The estimate depends on which pages need rewriting or redesigning, whether the platform changes, how many URLs move and which forms or integrations need retesting. Bring the current URL and the pages that matter most to scope the work."),
+        ],
+    },
     "/web-development": {
         "meta_description": "Get a mobile-friendly website or redesign with a clear enquiry path. Explore WeTakeFWD’s real projects, launch checks and handover approach.",
         "heading": "What to check before your website goes live",
@@ -595,6 +614,7 @@ CORE_BUYER_BRIEFS = {
         "links": [
             ("See the Woodland Affairs website redesign", "/work/woodland-affairs-website-redesign"),
             ("See the Dr. Lokman Das Public School website", "/work/dr-lokman-das-public-school-website"),
+            ("Redesign an existing website and plan which URLs to keep", "/website-redesign"),
         ],
         "cta": "Discuss your website or redesign",
         "tracking": "website-development-buyer-page",
