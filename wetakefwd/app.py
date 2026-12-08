@@ -449,6 +449,10 @@ def sitemap():
             [f"{SITE_URL}/tools/automation-opportunity-calculator", f"{SITE_URL}/tools/ai-workflow-readiness-assessment"] +
             [f"{SITE_URL}/privacy", f"{SITE_URL}/terms"])
     updated = "2026-12-04"
+    guide_updates = {
+        f"{SITE_URL}/guides/{guide['slug']}": guide["date_modified"]
+        for guide in GUIDES if guide.get("date_modified")
+    }
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":
@@ -457,7 +461,7 @@ def sitemap():
             priority, frequency = "0.9", "monthly"
         else:
             priority, frequency = "0.8", "monthly"
-        entries.append(f"<url><loc>{url}</loc><lastmod>{updated}</lastmod><changefreq>{frequency}</changefreq><priority>{priority}</priority></url>\n")
+        entries.append(f"<url><loc>{url}</loc><lastmod>{guide_updates.get(url, updated)}</lastmod><changefreq>{frequency}</changefreq><priority>{priority}</priority></url>\n")
     body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(entries) + "</urlset>"
     return app.response_class(body, mimetype="application/xml")
 
