@@ -17,10 +17,12 @@ CASE_STUDIES = [
             dict(file="woodland-new-outlets.png", width=1244, height=532, label="After", alt="Redesigned Woodland Affairs restaurant locations", caption="Restaurant locations now present useful details and contact actions in a consistent system."),
         ],
         outcome="Woodland Affairs now has a cleaner digital foundation that presents the brand more confidently and gives visitors a more direct route to understand and contact it.",
-        related="/website-redesign",
+        related="/website-redesign", related_label="Explore website redesign services",
+        service_companion=dict(path="/web-development", label="Explore website development services"),
     ),
     dict(
         slug="dhumari-public-school-app", client="Dhumari Public School", sector="Education",
+        service_companion=dict(path="/custom-software-development", label="Explore custom software development"),
         service="Custom application", logo="dhumari-public-school.png", logo_width=250, logo_height=250,
         title="A custom application for Dhumari Public School",
         summary="We built a dedicated application to support the school's digital operations and give its community a more useful digital experience.",
@@ -31,7 +33,7 @@ CASE_STUDIES = [
             dict(file="dps-app-portals.png", width=1332, height=604, label="Role-based access", alt="Dhumari Public School student teacher accounts and administration portals", caption="Separate access paths support students, teachers, accounts staff and administration."),
         ],
         outcome="The school has a purpose-built application foundation that can support its operational needs and future digital services.",
-        related="/mobile-app-development",
+        related="/mobile-app-development", related_label="Explore app development services",
     ),
     dict(
         slug="dr-lokman-das-public-school-website", client="Dr. Lokman Das Public School", sector="Education",
@@ -46,7 +48,7 @@ CASE_STUDIES = [
             dict(file="lokman-leadership.png", width=1366, height=768, label="Leadership", alt="Principal and chairman messages on the Dr. Lokman Das Public School website", caption="Leadership messages are presented with readable typography and a consistent visual system."),
         ],
         outcome="The school now has a dedicated online presence that is easier to navigate and better suited to communicating with prospective and current families.",
-        related="/web-development",
+        related="/web-development", related_label="Explore website development services",
         local_related=dict(path="/school-website-development/etah", label="School website development in Etah"),
     ),
     dict(
@@ -61,7 +63,7 @@ CASE_STUDIES = [
             dict(file="tirvu-product.png", width=1293, height=603, label="Product story", alt="Tirvu clinic management product section", caption="Clear product storytelling translates daily clinic workflows into practical benefits."),
         ],
         outcome="Tirvu has one continuing digital relationship for maintaining momentum, resolving needs and improving the experience over time.",
-        related="/services/ongoing-support",
+        related="/services/ongoing-support", related_label="Explore ongoing website and software support",
     ),
     dict(
         slug="ss-cafe-food-delivery-app", client="SS Cafe Dhumari", sector="Food & hospitality",
@@ -76,7 +78,7 @@ CASE_STUDIES = [
             dict(file="ss-cafe-counter.png", width=265, height=491, label="Staff counter", alt="SS Cafe live order counter for staff", caption="A separate staff view keeps incoming orders and fulfilment status visible.", portrait=True),
         ],
         outcome="SS Cafe has its own application-based delivery channel and a stronger foundation for serving customers digitally.",
-        related="/mobile-app-development",
+        related="/mobile-app-development", related_label="Explore app development services",
         local_related=dict(path="/ecommerce-development/etah", label="Ecommerce development in Etah"),
     ),
 ]

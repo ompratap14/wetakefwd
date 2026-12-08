@@ -142,6 +142,18 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('name="description" content="Capture WhatsApp enquiries, assign them in your CRM', whatsapp)
         self.assertNotIn('id="buyer-brief-title"', whatsapp)
 
+    def test_service_hub_and_evidence_paths_are_connected(self):
+        hub = self.client.get("/services").get_data(as_text=True)
+        primary_section = hub.split('aria-labelledby="primary-services-heading"', 1)[1].split("</section>", 1)[0]
+        for path in ("/ai-automation-services-india", "/web-development", "/custom-software-development"):
+            self.assertIn(f'href="{path}"', primary_section)
+        school = self.client.get("/work/dhumari-public-school-app").get_data(as_text=True)
+        self.assertIn('href="/custom-software-development">Explore custom software development', school)
+        redesign = self.client.get("/work/woodland-affairs-website-redesign").get_data(as_text=True)
+        self.assertIn('href="/web-development">Explore website development services', redesign)
+        guide = self.client.get("/guides/business-processes-to-automate-first").get_data(as_text=True)
+        self.assertIn('href="/tools">free WeTakeFWD business tools', guide)
+
     def test_ai_for_business_pillar_is_indexable_and_connected(self):
         html = self.client.get('/ai-for-business').get_data(as_text=True)
         self.assertIn('<link rel="canonical" href="https://www.wetakefwd.online/ai-for-business">', html)
