@@ -230,6 +230,15 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn(guide['title'], html)
                 self.assertIn(f'<loc>{site.SITE_URL}{path}</loc>', sitemap)
 
+    def test_whatsapp_crm_integration_page_sets_clear_setup_and_messaging_expectations(self):
+        page = self.client.get("/services/whatsapp-crm-automation").get_data(as_text=True)
+        self.assertIn('id="whatsapp-crm-integration">How WhatsApp CRM integration works', page)
+        self.assertIn("built-in connector fits", page)
+        self.assertIn("Do we need to automate customer replies?", page)
+        self.assertIn('href="/guides/website-whatsapp-enquiry-to-crm"', page)
+        self.assertIn('data-track-location="whatsapp-crm-hero"', page)
+        self.assertIn('rel="canonical" href="https://www.wetakefwd.online/services/whatsapp-crm-automation"', page)
+
     def test_website_whatsapp_enquiry_guide_supports_service_and_has_publish_date(self):
         path = "/guides/website-whatsapp-enquiry-to-crm"
         service = "/services/whatsapp-crm-automation"
