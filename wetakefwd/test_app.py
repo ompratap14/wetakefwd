@@ -172,6 +172,14 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('href="/website-redesign">Redesign an existing website',
                       self.client.get("/web-development").get_data(as_text=True))
 
+    def test_automation_services_have_distinct_jobs_and_connect_to_each_other(self):
+        ai = self.client.get("/ai-automation-services-india").get_data(as_text=True)
+        process = self.client.get("/business-automation-services").get_data(as_text=True)
+        self.assertIn("interpret free-text enquiries", ai)
+        self.assertIn('href="/business-automation-services">rules-based business process automation', ai)
+        self.assertIn("when the next action follows a rule", process)
+        self.assertIn('href="/ai-automation-services-india">AI workflow automation with human review', process)
+
     def test_ai_automation_cost_and_handover_guidance_is_visible(self):
         html = self.client.get("/ai-automation-services-india").get_data(as_text=True)
         self.assertIn("What does a one-workflow automation cost?", html)
