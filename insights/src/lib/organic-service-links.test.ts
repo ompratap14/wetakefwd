@@ -8,6 +8,13 @@ describe("organic service links", () => {
       "https://www.wetakefwd.online/school-website-development/etah",
     ]);
   });
+  it("keeps pricing readers connected to the calculator and Gurgaon pilot page", () => {
+    expect(organicServiceLinks("ai-automation-cost-india-2027-pricing-roi-guide").map(({ href }) => href)).toEqual([
+      "https://www.wetakefwd.online/tools/automation-opportunity-calculator",
+      "https://www.wetakefwd.online/ai-automation-services-india",
+      "https://www.wetakefwd.online/ai-agency-gurgaon",
+    ]);
+  });
   it("does not display unrelated service links on unmapped articles", () => {
     expect(organicServiceLinks("unmapped")).toEqual([]);
     expect(organicServiceLinks("constructor")).toEqual([]);
