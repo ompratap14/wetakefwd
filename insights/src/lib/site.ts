@@ -39,6 +39,17 @@ export function absoluteMediaUrl(value: string | null | undefined) {
   return safeExternalUrl(value) || undefined;
 }
 
+// Use Next's local optimiser for cover art already served by this publication.
+export function coverImageSource(value: string) {
+  try {
+    const url = new URL(value);
+    if (url.origin === new URL(SITE_URL).origin && url.pathname.startsWith("/images/")) {
+      return url.pathname + url.search;
+    }
+  } catch { /* Keep already-relative image paths as supplied. */ }
+  return value;
+}
+
 export function safeExternalUrl(value: string | null | undefined) {
   if (!value) return null;
   try {
