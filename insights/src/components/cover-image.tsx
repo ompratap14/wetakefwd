@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { coverImageSource } from "@/lib/site";
 import { ForwardArrow } from "@/components/forward-arrow";
 
 const variants = ["navy", "light", "ink", "deep"] as const;
@@ -15,7 +16,7 @@ export function CoverImage({ article, priority = false, sizes = "(max-width: 768
   sizes?: string;
   linked?: boolean;
 }) {
-  const content = article.coverImageUrl ? <Image src={article.coverImageUrl} alt={article.coverImageAlt || article.title} fill sizes={sizes} priority={priority} /> : <>
+  const content = article.coverImageUrl ? <Image src={coverImageSource(article.coverImageUrl)} alt={article.coverImageAlt || article.title} fill sizes={sizes} priority={priority} /> : <>
     <span className="cover-label">INSIGHTS · {article.category.name}</span>
     <strong>{article.title}</strong>
     <ForwardArrow className="cover-arrow" />
