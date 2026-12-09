@@ -303,6 +303,30 @@ def ai_for_business():
                            breadcrumb_schema=breadcrumb([("Home", f"{SITE_URL}/"), ("AI for Business", canonical)]))
 
 
+@app.get("/tools/automation-pilot-worksheet")
+def automation_pilot_worksheet():
+    sections = [
+        ("Name the workflow", [
+            ("workflow", "Task and owner", "What starts the task, who owns it, and what counts as done?"),
+        ]),
+        ("Measure what happens today", [
+            ("baseline", "Baseline and common exceptions", "Note weekly volume, typical staff time or delay, and what goes wrong."),
+        ]),
+        ("Set the pilot boundaries", [
+            ("scope", "Allowed actions, approvals and fallback", "What may it read or change? Who steps in if the workflow is unsure or stops?"),
+        ]),
+        ("Decide whether it worked", [
+            ("decision", "Target, safeguard and review date", "Choose one number to improve, one condition that must pass, and who decides whether to expand, adjust or stop."),
+        ]),
+    ]
+    return render_template("automation_pilot_worksheet.html", worksheet_sections=sections)
+
+
+@app.get("/static/resources/automation-pilot-worksheet.txt")
+def legacy_automation_pilot_worksheet():
+    return redirect(url_for("automation_pilot_worksheet"), code=307)
+
+
 @app.route("/guides/<slug>")
 def guide_page(slug):
     guide = GUIDE_BY_SLUG.get(slug)
