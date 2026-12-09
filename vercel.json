@@ -17,6 +17,7 @@
     }
   ],
   "redirects": [
+    { "source": "/static/resources/automation-pilot-worksheet.txt", "destination": "/tools/automation-pilot-worksheet", "permanent": false },
     { "source": "/wetakeforward", "destination": "/about", "permanent": true },
     { "source": "/we-take-forward", "destination": "/about", "permanent": true },
     { "source": "/ai-development", "destination": "/ai-development-services-india", "permanent": true },

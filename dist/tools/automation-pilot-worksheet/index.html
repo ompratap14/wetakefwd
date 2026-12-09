@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="A free fill-in worksheet for planning one measurable automation pilot.">
+<link rel="canonical" href="https://www.wetakefwd.online/tools/automation-pilot-worksheet">
+<title>Automation Pilot Worksheet | WeTakeFWD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f2;color:#142b26;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+header{background:#102e28;color:#fff;border-radius:1rem;padding:clamp(1.25rem,5vw,2.75rem)}
+.brand{font-size:.82rem;letter-spacing:.13em;font-weight:800;color:#ade8c9}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:.5rem 0 1rem}
+header p{max-width:38rem;margin:.6rem 0;color:#e1f3ea}
+nav{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0 .65rem}
+button,.download{font:inherit;font-weight:700;background:#174f40;color:white;padding:.65rem .95rem;border:2px solid #174f40;border-radius:.55rem;cursor:pointer;text-decoration:none}
+.download{background:#fff;color:#174f40}
+a{color:#174f40}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #a44413;outline-offset:3px}
+section,aside{margin:1rem 0;padding:1rem clamp(1rem,4vw,1.65rem);background:white;border:1px solid #c9d8d2;border-radius:.8rem}
+aside{border-left:.35rem solid #288262}h2{font-size:1.3rem;margin:.3rem 0 .45rem}
+p{margin:.55rem 0}.prompt{color:#37564e;font-size:.94rem}
+label{display:block;font-weight:700;margin-top:.85rem}
+textarea{display:block;width:100%;min-height:3rem;margin:.3rem 0 .65rem;padding:.5rem .65rem;border:1px solid #6c857c;border-radius:.35rem;font:inherit;resize:vertical}
+small{display:block;color:#35534b}
+.print-value{display:none}
+@media print{
+  @page{margin:12mm}body{background:white;color:#000;font-size:9.5pt}main{padding:0;max-width:none}
+  header{background:white;color:#000;padding:0 0 3mm;border-radius:0;border-bottom:1px solid #555}
+  .brand,header p,.prompt{color:#000}h1{font-size:21pt;margin:.2rem 0}
+  nav,footer,.transient,textarea{display:none}
+  section,aside{border:1px solid #777;padding:2.5mm 4mm;margin:2.4mm 0;break-inside:avoid}
+  h2{font-size:12pt;margin:0}label{margin:.25rem 0 0}
+  .print-value{display:block;min-height:5mm;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #aaa}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">WETAKEFWD / FREE WORKSHEET</div><h1>Automation pilot worksheet</h1><p>Pick one repeated task. Measure what happens today, decide what the pilot may do, and agree when to expand it or stop.</p></header>
+<nav aria-label="Worksheet actions">
+<button type="button" id="print" hidden>Print or save as PDF</button>
+<a class="download" href="/static/resources/automation-pilot-worksheet-download.txt" download>Download plain text</a>
+</nav>
+<small class="transient">Type below or print a blank copy. This page doesn’t send or save your entries. Print or save before closing it, and leave out customer names and passwords.</small>
+<noscript><p>Use your browser’s Print command for a blank copy, or download the plain-text version to fill in.</p></noscript>
+<aside aria-labelledby="example"><h2 id="example">Worked example: routing website enquiries</h2><p><strong>Baseline:</strong> 40 requests a week; median 90 minutes to assign an owner. <strong>Pilot:</strong> Record each request in the CRM and alert its owner. Send duplicates or uncertain requests to a person; don’t send replies automatically.</p><p><strong>Decision:</strong> After two weeks, check whether median assignment time fell to 30 minutes without losing any requests. These are example figures, not a client result.</p></aside>
+
+<section aria-labelledby="step-1">
+<h2 id="step-1">1. Name the workflow</h2>
+
+<label for="workflow">Task and owner</label>
+<small class="prompt" id="workflow-hint">What starts the task, who owns it, and what counts as done?</small>
+<textarea id="workflow" aria-describedby="workflow-hint" rows="2" autocomplete="off"></textarea>
+<div class="print-value" data-for="workflow"></div>
+
+</section>
+
+<section aria-labelledby="step-2">
+<h2 id="step-2">2. Measure what happens today</h2>
+
+<label for="baseline">Baseline and common exceptions</label>
+<small class="prompt" id="baseline-hint">Note weekly volume, typical staff time or delay, and what goes wrong.</small>
+<textarea id="baseline" aria-describedby="baseline-hint" rows="2" autocomplete="off"></textarea>
+<div class="print-value" data-for="baseline"></div>
+
+</section>
+
+<section aria-labelledby="step-3">
+<h2 id="step-3">3. Set the pilot boundaries</h2>
+
+<label for="scope">Allowed actions, approvals and fallback</label>
+<small class="prompt" id="scope-hint">What may it read or change? Who steps in if the workflow is unsure or stops?</small>
+<textarea id="scope" aria-describedby="scope-hint" rows="2" autocomplete="off"></textarea>
+<div class="print-value" data-for="scope"></div>
+
+</section>
+
+<section aria-labelledby="step-4">
+<h2 id="step-4">4. Decide whether it worked</h2>
+
+<label for="decision">Target, safeguard and review date</label>
+<small class="prompt" id="decision-hint">Choose one number to improve, one condition that must pass, and who decides whether to expand, adjust or stop.</small>
+<textarea id="decision" aria-describedby="decision-hint" rows="2" autocomplete="off"></textarea>
+<div class="print-value" data-for="decision"></div>
+
+</section>
+
+<footer><a href="/guides/business-processes-to-automate-first#pilot-worksheet">Back to the automation guide</a></footer>
+</main>
+<script>
+const printButton = document.getElementById('print');
+function preparePrint() {
+  for (const node of document.querySelectorAll('[data-for]')) {
+    node.textContent = document.getElementById(node.dataset.for).value;
+  }
+}
+window.addEventListener('beforeprint', preparePrint);
+printButton.addEventListener('click', () => { preparePrint(); window.print(); });
+printButton.hidden = false;
+</script>
+</body>
+</html>

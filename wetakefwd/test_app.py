@@ -143,6 +143,27 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('name="description" content="Capture WhatsApp enquiries, assign them in your CRM', whatsapp)
         self.assertNotIn('id="buyer-brief-title"', whatsapp)
 
+    def test_worksheet_opens_in_browser_and_keeps_a_plain_text_fallback(self):
+        sheet = "/tools/automation-pilot-worksheet"
+        original = "/static/resources/automation-pilot-worksheet.txt"
+        alternative = "/static/resources/automation-pilot-worksheet-download.txt"
+        original_response = self.client.get(original)
+        self.assertEqual(original_response.status_code, 307)
+        self.assertEqual(original_response.headers["Location"], sheet)
+        page = self.client.get(sheet).get_data(as_text=True)
+        self.assertIn('id="baseline"', page)
+        self.assertIn('aria-describedby="baseline-hint"', page)
+        self.assertIn("Print or save as PDF", page)
+        self.assertIn("noindex,follow", page)
+        self.assertIn(f'href="{alternative}" download', page)
+        self.assertNotIn("<form", page)
+        with self.client.get(alternative) as response:
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.mimetype, "text/plain")
+            self.assertIn(b"ONE-WORKFLOW AUTOMATION PILOT", response.data)
+        guide = self.client.get("/guides/business-processes-to-automate-first").get_data(as_text=True)
+        self.assertIn(f'href="{sheet}"', guide)
+
     def test_redesign_guidance_connects_existing_case_and_enquiry_guide(self):
         redesign = self.client.get("/website-redesign").get_data(as_text=True)
         self.assertIn("Choose a refresh, a redesign or a rebuild", redesign)
