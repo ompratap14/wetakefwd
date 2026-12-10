@@ -24,6 +24,18 @@ class WebsiteTests(unittest.TestCase):
         self.client = site.app.test_client()
         self.values = dict(name="Test visitor", email="test@example.com", company="", service="Not sure yet", message="Test enquiry")
 
+    def test_delhi_ai_pilot_shows_source_and_review(self):
+        path = "/ai-development-company-delhi"
+        page = self.client.get(path)
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"Custom AI Development in Delhi | Business Apps &amp; Integrations", page.data)
+        self.assertIn(b'canonical" href="https://www.wetakefwd.online/ai-development-company-delhi"', page.data)
+        self.assertIn(b"ILLUSTRATIVE DEMO / SAMPLE DATA", page.data)
+        self.assertIn(b"Sample Onboarding Policy, section 2", page.data)
+        self.assertIn(b"routes the question to the policy owner", page.data)
+        self.assertIn(b'href="/#contact" data-track="audit_cta" data-track-location="delhi-custom-ai-scope"', page.data)
+        self.assertIn(b'href="/ai-development-company-delhi"', self.client.get("/ai-development-services-india").data)
+
     def test_pages_and_primary_contact_link(self):
         for path in (["/", "/about", "/services", "/work", "/guides", "/ai-for-business", "/tools", "/tools/automation-opportunity-calculator", "/tools/ai-workflow-readiness-assessment", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
                      ["/services/" + s["slug"] for s in site.SERVICES] +
