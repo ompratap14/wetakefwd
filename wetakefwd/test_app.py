@@ -24,6 +24,24 @@ class WebsiteTests(unittest.TestCase):
         self.client = site.app.test_client()
         self.values = dict(name="Test visitor", email="test@example.com", company="", service="Not sure yet", message="Test enquiry")
 
+    def test_ai_sample_is_on_the_indexable_india_service_page_only(self):
+        national = "/ai-development-services-india"
+        delhi = "/ai-development-company-delhi"
+        home = "https://www.wetakefwd.online"
+        page = self.client.get(national)
+        city = self.client.get(delhi)
+        sitemap = self.client.get("/sitemap.xml")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b'content="index,follow,max-image-preview:large"', page.data)
+        self.assertIn(b'ILLUSTRATIVE DEMO / SAMPLE DATA', page.data)
+        self.assertIn(b'Sample Onboarding Policy, section 2', page.data)
+        self.assertIn(b'routes the question to the policy owner', page.data)
+        self.assertIn(b'href="/#contact"', page.data)
+        self.assertIn((home + national + "</loc>").encode(), sitemap.data)
+        self.assertIn(b'content="noindex,follow"', city.data)
+        self.assertNotIn(b'ILLUSTRATIVE DEMO / SAMPLE DATA', city.data)
+        self.assertNotIn((home + delhi + "</loc>").encode(), sitemap.data)
+
     def test_pages_and_primary_contact_link(self):
         for path in (["/", "/about", "/services", "/work", "/guides", "/ai-for-business", "/tools", "/tools/automation-opportunity-calculator", "/tools/ai-workflow-readiness-assessment", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
                      ["/services/" + s["slug"] for s in site.SERVICES] +
