@@ -343,6 +343,8 @@ def guide_page(slug):
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "citation": [url for _title, url in guide["sources"]],
     }
+    if guide.get("cover_image"):
+        article_schema["image"] = f"{SITE_URL}{guide['cover_image']}"
     faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
         for question, answer in guide["faq"]
