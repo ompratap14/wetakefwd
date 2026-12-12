@@ -343,6 +343,8 @@ def guide_page(slug):
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "citation": [url for _title, url in guide["sources"]],
     }
+    if guide.get("cover_image"):
+        article_schema["image"] = f"{SITE_URL}{guide['cover_image']}"
     faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
         for question, answer in guide["faq"]
@@ -352,6 +354,8 @@ def guide_page(slug):
         "ai-strategy-roadmap-for-business": ("ai-implementation-plan-90-days", "ai-readiness-checklist-business", "ai-use-cases-by-department"),
         "rag-knowledge-systems-for-business": ("rag-vs-fine-tuning-business", "ai-evaluation-governance-business", "ai-readiness-checklist-business"),
         "ai-evaluation-governance-business": ("ai-readiness-checklist-business", "rag-vs-fine-tuning-business", "ai-implementation-plan-90-days"),
+        "business-processes-to-automate-first": ("how-ai-can-reduce-operational-expenses", "website-whatsapp-enquiry-to-crm", "ai-use-cases-by-department"),
+        "how-ai-can-reduce-operational-expenses": ("business-processes-to-automate-first", "ai-automation-roi-calculator-india", "ai-readiness-checklist-business"),
         "ai-use-cases-by-department": ("business-processes-to-automate-first", "ai-readiness-checklist-business", "ai-implementation-plan-90-days"),
         "ai-implementation-plan-90-days": ("ai-strategy-roadmap-for-business", "ai-readiness-checklist-business", "ai-use-cases-by-department"),
         "ai-readiness-checklist-business": ("ai-implementation-plan-90-days", "ai-evaluation-governance-business", "ai-use-cases-by-department"),

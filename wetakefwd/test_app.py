@@ -232,6 +232,29 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('/ai-for-business', self.client.get('/guides').get_data(as_text=True))
         self.assertIn('>AI Hub</a>', self.client.get('/').get_data(as_text=True))
 
+    def test_automation_guides_link_to_each_other_and_have_distinct_intents(self):
+        workflow_path = "/guides/business-processes-to-automate-first"
+        costs_path = "/guides/how-ai-can-reduce-operational-expenses"
+        workflow = self.client.get(workflow_path).get_data(as_text=True)
+        costs = self.client.get(costs_path).get_data(as_text=True)
+        self.assertIn("5 Business Processes You Should Stop Doing Manually", workflow)
+        self.assertIn("How AI Can Reduce Operational Expenses", costs)
+        self.assertIn("freeing 44 hours", costs)
+        cover = "/static/images/guides/operational-expenses-cover.webp"
+        self.assertIn(f'property="og:image" content="{site.SITE_URL}{cover}"', costs)
+        self.assertIn(f'src="{cover}" width="1200" height="675"', costs)
+        self.assertIn("The chart does not show measured costs or predict savings.", costs)
+        self.assertIn(f'src="{cover}"', self.client.get("/guides").get_data(as_text=True))
+        self.assertNotIn(cover, workflow)
+        with self.client.get(cover) as response:
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.mimetype, "image/webp")
+        self.assertIn(f'href="{costs_path}"', workflow)
+        self.assertIn(f'href="{workflow_path}"', costs)
+        self.assertIn('href="/guides/ai-automation-roi-calculator-india"', costs)
+        self.assertIn('id="pilot-worksheet"', workflow)
+        self.assertIn(f'href="/tools/automation-pilot-worksheet"', workflow)
+
     def test_evergreen_guides_are_indexable_and_discoverable(self):
         index_html = self.client.get('/guides').get_data(as_text=True)
         sitemap = self.client.get('/sitemap.xml').get_data(as_text=True)
