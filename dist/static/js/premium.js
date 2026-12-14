@@ -98,3 +98,28 @@ if(leadConfirmation){
     pushConversion('lead_confirmation_view',leadDetails);
   }
 }
+
+const quickSignup=document.querySelector('[data-quick-signup]');
+if(quickSignup){
+  const signupButton=quickSignup.querySelector('button[type="submit"]');
+  const signupStatus=quickSignup.querySelector('[data-quick-signup-status]');
+  const originalButtonText=signupButton?.textContent||'Get useful updates';
+  quickSignup.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!quickSignup.reportValidity())return;
+    if(signupButton){signupButton.disabled=true;signupButton.textContent='Sending…'}
+    if(signupStatus){signupStatus.hidden=false;signupStatus.className='quick-signup-status';signupStatus.textContent='Sending your request…'}
+    try{
+      const response=await fetch(quickSignup.action,{method:'POST',body:new FormData(quickSignup),headers:{Accept:'application/json'}});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||result.success===false)throw new Error(result.message||'Unable to subscribe');
+      quickSignup.reset();
+      if(signupStatus){signupStatus.classList.add('is-success');signupStatus.textContent='You’re in. We’ll send only occasional, practical AI and automation updates.'}
+      pushConversion('newsletter_signup',{form_name:'homepage_ai_updates',page_path:window.location.pathname});
+    }catch(error){
+      if(signupStatus){signupStatus.classList.add('is-error');signupStatus.textContent='We could not send this right now. Please try again or email wetakefwd@gmail.com.'}
+    }finally{
+      if(signupButton){signupButton.disabled=false;signupButton.textContent=originalButtonText}
+    }
+  });
+}

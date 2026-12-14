@@ -85,6 +85,11 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('Your next growth move isn', home)
         self.assertIn('builds AI automation, custom software and connected digital systems', home)
         self.assertIn('https://insights.wetakefwd.online/article/ai-for-business-use-cases', home)
+        self.assertIn('data-quick-signup', home)
+        self.assertIn('No account and no separate signup page', home)
+        self.assertIn('name="consent"', home)
+        self.assertIn('I agree to receive occasional AI and automation emails', home)
+        self.assertIn('Your email is sent to WeTakeFWD only for these updates', home)
         self.assertIn('<em>It', home)
         self.assertNotIn('data-video-intro', home)
         self.assertIn('Watch our introduction', home)
@@ -140,6 +145,9 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('shortened form of “We Take Forward.”', about)
         with self.client.get('/robots.txt') as robots_response:
             self.assertIn('OAI-SearchBot', robots_response.get_data(as_text=True))
+        privacy = self.client.get('/privacy').get_data(as_text=True)
+        self.assertIn('Email updates', privacy)
+        self.assertIn('Subscription is optional', privacy)
 
     def test_core_services_have_distinct_buyer_guides_and_enquiry_links(self):
         cases = [

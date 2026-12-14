@@ -4,6 +4,7 @@ import shutil
 import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
+from html import unescape
 
 from flask import render_template
 from app import app, CASE_STUDIES, GUIDES, SEO_PAGES, SERVICES
@@ -54,6 +55,7 @@ def build():
         thanks = render_template('thank_you.html')
     (OUTPUT / 'thank-you').mkdir(exist_ok=True)
     (OUTPUT / 'thank-you' / 'index.html').write_text(thanks, encoding='utf-8')
+    seo_records = []
     for page in OUTPUT.rglob('*.html'):
         html = page.read_text(encoding='utf-8')
         if '{{' in html or '{%' in html:
@@ -64,6 +66,27 @@ def build():
             target = OUTPUT / link.lstrip('/')
             if not target.is_file() and not (target / 'index.html').is_file():
                 raise RuntimeError(f'Missing target {link} in {page}')
+        robots = re.search(r'<meta name="robots" content="([^"]+)"', html)
+        if robots and robots.group(1).startswith('noindex'):
+            continue
+        title = re.search(r'<title>(.*?)</title>', html, re.S)
+        description = re.search(r'<meta name="description" content="([^"]*)"', html)
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+        h1_count = len(re.findall(r'<h1(?:\s|>)', html))
+        if not title or not title.group(1).strip():
+            raise RuntimeError(f'Missing title in {page}')
+        if not description or not 70 <= len(unescape(description.group(1))) <= 180:
+            raise RuntimeError(f'Missing or unsuitable description in {page}')
+        if not canonical or not canonical.group(1).startswith('https://www.wetakefwd.online/'):
+            raise RuntimeError(f'Missing or invalid canonical in {page}')
+        if h1_count != 1:
+            raise RuntimeError(f'Expected one H1 in {page}, found {h1_count}')
+        seo_records.append((page, unescape(title.group(1).strip()), canonical.group(1)))
+    for label, index in (("title", 1), ("canonical", 2)):
+        values = [record[index] for record in seo_records]
+        duplicates = sorted({value for value in values if values.count(value) > 1})
+        if duplicates:
+            raise RuntimeError(f'Duplicate SEO {label}: {duplicates}')
     home = (OUTPUT / 'index.html').read_text(encoding='utf-8')
     assert 'action="https://api.web3forms.com/submit"' in home
     assert re.search(r'name="access_key" value="[0-9a-f-]{36}"', home)

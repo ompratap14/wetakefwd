@@ -502,6 +502,27 @@ button,input,select,textarea,.button,.nav-contact,.neo-btn,.neo-text-link,.neo-c
 .neo-copy .neo-hero-summary{max-width:760px;margin:32px auto 0;color:#454540;font:500 18px/1.65 'DM Sans',sans-serif;text-wrap:balance}
 .ai-pillar-editorial{background:#fff}.ai-pillar-editorial h2{margin:20px 0;font:400 clamp(42px,5vw,68px)/1 Georgia,serif;letter-spacing:-.04em}.ai-pillar-editorial h2 em{color:#315fc7}.ai-pillar-editorial p{color:#626a77;font-size:17px;line-height:1.7}.ai-editorial-card{padding:34px;border:1px solid #bcc6d9;border-radius:18px;background:#e8efff}.ai-editorial-card small{color:#315fc7;font-size:11px;font-weight:800;letter-spacing:.1em}.ai-editorial-card h3{margin:42px 0 18px;font:400 clamp(31px,4vw,48px)/1.02 Georgia,serif;letter-spacing:-.04em}.ai-editorial-card a{display:inline-block;margin-top:18px;color:#132955;font-weight:800;border-bottom:1px solid #718bc1}.case-proof{display:grid;grid-template-columns:repeat(2,1fr);margin:34px 0 0;border-top:1px solid #c9c5ba;border-left:1px solid #c9c5ba}.case-proof>div{padding:18px;border-right:1px solid #c9c5ba;border-bottom:1px solid #c9c5ba}.case-proof dt{color:#315fc7;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.case-proof dd{margin:8px 0 0;font-size:15px;font-weight:700}
 @media(max-width:580px){.neo-copy .neo-hero-summary{margin-top:24px;font-size:16px}.case-proof{grid-template-columns:1fr}.ai-editorial-card{padding:24px}}
+
+/* Transparent, non-blocking email signup. */
+.neo-quick-signup{margin:12px;padding:88px 0;border-radius:var(--radius-lg);overflow:hidden;background:#112753;color:#fff}
+.neo-quick-signup-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(420px,1.15fr);gap:8%;align-items:center}
+.neo-quick-signup-copy>span{font-size:12px;font-weight:800;letter-spacing:.08em;color:#9db8ff}
+.neo-quick-signup h2{margin:18px 0;font:400 clamp(42px,5vw,68px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+.neo-quick-signup h2 em{color:#7da3ff;font-style:italic}
+.neo-quick-signup-copy p{max-width:560px;margin:0;color:#cbd7ef;font-size:17px;line-height:1.65}
+.quick-signup-form{padding:30px;border:1px solid #5872a8;border-radius:24px;background:#fff;color:#17213a;box-shadow:16px 16px 0 #0a1b3b}
+.quick-signup-email{display:block;margin-bottom:9px;font-size:14px;font-weight:800}
+.quick-signup-control{display:grid;grid-template-columns:1fr auto;gap:10px}
+.quick-signup-control input{min-width:0;min-height:54px;padding:0 17px;border:1px solid #b9c4da;border-radius:14px;background:#f7f9fd;color:#17213a;font:inherit}
+.quick-signup-control input:focus{outline:3px solid #a8bfff;outline-offset:2px;border-color:#315fd2}
+.quick-signup-control button{min-height:54px;padding:0 20px;border:0;border-radius:14px;background:#2858df;color:#fff;font:800 14px inherit;cursor:pointer}
+.quick-signup-control button:hover{background:#1945c3}.quick-signup-control button:disabled{cursor:wait;opacity:.7}
+.quick-signup-consent{display:flex;gap:10px;align-items:flex-start;margin-top:17px;color:#46536c;font-size:14px;line-height:1.5;cursor:pointer}
+.quick-signup-consent input{flex:0 0 auto;width:18px;height:18px;margin-top:2px;accent-color:#2858df}
+.quick-signup-privacy{margin:14px 0 0;color:#6b7487;font-size:13px;line-height:1.5}.quick-signup-privacy a{text-decoration:underline;text-underline-offset:3px}
+.quick-signup-status{margin:14px 0 0;padding:11px 13px;border-radius:10px;background:#eef2fb;color:#293957;font-size:14px;font-weight:700}.quick-signup-status.is-success{background:#e5f7ed;color:#17623a}.quick-signup-status.is-error{background:#fff0f0;color:#922b2b}
+@media(max-width:900px){.neo-quick-signup-grid{grid-template-columns:1fr;gap:36px}}
+@media(max-width:580px){.neo-quick-signup{margin:7px;padding:68px 0;border-radius:20px}.quick-signup-form{padding:22px;border-radius:20px;box-shadow:8px 8px 0 #0a1b3b}.quick-signup-control{grid-template-columns:1fr}.quick-signup-control button{width:100%}}
 /* Homepage only: warm highlights alongside the existing blue and neutral palette. */
 .neo-home .neo-hero {
   background-image: radial-gradient(ellipse 34rem 24rem at 89% 18%, #ed8f5124, #ed8f5100 76%);
