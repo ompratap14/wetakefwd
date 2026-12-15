@@ -21,7 +21,15 @@ function update(directory) {
     } else if (entry.isFile() && extensions.has(extname(entry.name))) {
       const before = readFileSync(path, 'utf8');
       if (!before.includes(oldAddress)) continue;
-      writeFileSync(path, before.replaceAll(oldAddress, contactAddress), 'utf8');
+      let after = before.replaceAll(oldAddress, contactAddress);
+      if (extname(entry.name) === '.html') {
+        // A normal HTTPS link works even if a visitor has no default mail app.
+        after = after.replaceAll(
+          'href="mailto:' + contactAddress + '"',
+          'href="/#contact" title="Open the online enquiry form"'
+        );
+      }
+      writeFileSync(path, after, 'utf8');
       count++;
     }
   }
