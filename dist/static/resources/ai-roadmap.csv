@@ -1,0 +1,5 @@
+Workflow,Owner,Monthly cases,Minutes before,Minutes after including review,Monthly monitoring hours,Net hours per month,Human control,Decision rule,Review date
+Example - classify enquiries,Sales lead,300,6,2,3,=C2*(D2-E2)/60-F2,Approve replies,Pause on any missed complaint,Day 90
+Example - route form leads by postcode,Operations lead,120,3,1,1,=C3*(D3-E3)/60-F3,Review missing postcodes,Use a lookup rule if coverage is complete,Day 30
+Your first workflow,,,,,,=C4*(D4-E4)/60-F4,,,
+Your second workflow,,,,,,=C5*(D5-E5)/60-F5,,,

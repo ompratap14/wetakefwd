@@ -28,7 +28,35 @@
 {% elif service.path == '/ai-agent-development' %}<p><a href="/guides/ai-agent-vs-chatbot">Compare an AI agent with a chatbot</a></p>
 {% elif service.path == '/business-automation-services' %}<p>If staff still need to read free-text enquiries, extract document details or draft responses, explore <a href="/ai-automation-services-india">AI workflow automation with human review</a>.</p><p><a href="/guides/ai-automation-small-business-india">Read the small-business automation guide for India</a></p><p><a href="/business-automation-services-usa">Explore business automation services for US businesses</a></p>{% endif %}
 {% if service.get('supporting_links') %}<ul class="service-supporting-links">{% for label, href in service.supporting_links %}<li><a href="{{ href }}">{{ label }} ↗</a></li>{% endfor %}</ul>{% endif %}</div></div></section>
-{% if service.path == '/ai-development-services-india' %}
+{% if service.path in ['/ai-development-services-india', '/ai-automation-services-india', '/ai-agency-gurgaon', '/business-automation-services'] %}
+<section class="service-process section-space"><div class="shell">
+  {% if service.path == '/ai-agency-gurgaon' %}
+  <h2>How to compare AI proposals in Gurugram</h2>
+  <p>Give each team the same test. A buyer requests a quote for a Gurgaon office on WhatsApp, then emails a correction from a different address. Ask for a demonstration using fictional data.</p>
+  <ol>
+    <li><span>01</span><div><h3>Can the team prevent duplicate quotes?</h3><p>A matching business name alone is weak evidence. Ask how a reviewer confirms the two requests belong together before merging records.</p></div></li>
+    <li><span>02</span><div><h3>What happens if the CRM is offline?</h3><p>Look for a visible queue, a named owner and a retry that creates a single record when the connection returns.</p></div></li>
+    <li><span>03</span><div><h3>What will your team own?</h3><p>Compare access to the workflow, handover instructions and the cost of changing a routing rule after launch. Ask whether a site visit is included.</p></div></li>
+  </ol>
+  <p><a href="/guides/website-whatsapp-enquiry-to-crm">Walk through the WhatsApp to CRM workflow</a> or <a href="/#contact">request a workflow review</a>.</p>
+  {% elif service.path == '/ai-development-services-india' %}
+  <h2>How to test a knowledge assistant before buying</h2>
+  <p>Give the developer three questions about the same policy. Use one with a current answer, one where an old document contradicts the new version and one where the answer requires manager access. Run each as a new employee and as a manager.</p>
+  <p>Check the paragraph cited, the document version and whether the answer respects the reader’s permissions. Treat a restricted detail in a summary as a failed test even if the source link itself is locked.</p>
+  <p><a href="/guides/rag-knowledge-systems-for-business">Plan your knowledge sources</a> and <a href="/guides/ai-strategy-roadmap-for-business#roadmap-template">estimate the review workload</a>.</p>
+  {% elif service.path == '/business-automation-services' %}
+  <h2>When does automated order entry pay for itself?</h2>
+  <p>Suppose a distributor processes 400 orders a month. Of those, 300 have a valid product code and save four minutes each. The other 100 need two extra minutes each to resolve mismatches. The net saving is 1,000 minutes, or 16 hours and 40 minutes.</p>
+  <p>At ₹450 per hour that time is worth ₹7,500. If support costs ₹2,500 a month, a ₹20,000 setup takes four months to recover assuming the team uses all the time saved. Count rejected orders in the trial to avoid overstating savings.</p>
+  <p><a href="/tools/automation-opportunity-calculator">Estimate payback for your order volume</a>.</p>
+  {% else %}
+  <h2>What is AI enquiry routing worth each month?</h2>
+  <p>Example budget in rupees, for illustration only. If 300 enquiries each save four minutes after staff review, you recover 20 hours a month. Allow three hours for monitoring. At ₹500 per hour, the remaining 17 hours are worth ₹8,500 in staff time.</p>
+  <p>With ₹3,500 in monthly running costs, that leaves ₹5,000 in potential value. A ₹30,000 setup would take six months to recover if the team can use all that time productively. If only half the time is useful, recovery takes 40 months. Ask for integration and testing costs separately from usage and support.</p>
+  <p><a href="/tools/automation-opportunity-calculator">Calculate your own payback period</a> or <a href="/guides/ai-strategy-roadmap-for-business#roadmap-template">download the AI roadmap template</a>.</p>
+  {% endif %}
+</div></section>
+{% endif %}{% if service.path == '/ai-development-services-india' %}
 <section class="service-intent section-space" id="sample-ai-workflow" aria-labelledby="sample-ai-workflow-title">
   <div class="shell">
     <div class="section-head"><span class="eyebrow">ILLUSTRATIVE DEMO / SAMPLE DATA</span></div>

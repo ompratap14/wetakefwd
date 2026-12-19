@@ -481,6 +481,10 @@ def sitemap():
         f"{SITE_URL}/guides/{guide['slug']}": guide["date_modified"]
         for guide in GUIDES if guide.get("date_modified")
     }
+    for path in ("/ai-agency-gurgaon", "/ai-development-services-india", "/business-automation-services",
+                 "/ai-automation-services-india", "/guides/ai-implementation-plan-90-days",
+                 "/guides/ai-readiness-checklist-business", "/guides/ai-use-cases-by-department"):
+        guide_updates[SITE_URL + path] = "2026-12-19"
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":

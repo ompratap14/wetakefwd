@@ -42,6 +42,17 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn(b'ILLUSTRATIVE DEMO / SAMPLE DATA', city.data)
         self.assertNotIn((home + delhi + "</loc>").encode(), sitemap.data)
 
+    def test_roadmap_resource(self):
+        import csv
+        with (Path(__file__).parent / 'static/resources/ai-roadmap.csv').open(encoding='utf-8') as template:
+            rows = list(csv.reader(template))
+        self.assertEqual([len(row) for row in rows], [10]*5)
+        self.assertEqual([int(r[2])*(int(r[3])-int(r[4]))/60-int(r[5]) for r in rows[1:3]], [17, 3])
+        guide = self.client.get('/guides/ai-strategy-roadmap-for-business').data
+        self.assertIn(b'id="roadmap-template"', guide)
+        self.assertIn(b'/static/resources/ai-roadmap.csv', guide)
+        self.assertIn(b'prevent duplicate quotes', self.client.get('/ai-agency-gurgaon').data)
+
     def test_pages_and_primary_contact_link(self):
         for path in (["/", "/about", "/services", "/work", "/guides", "/ai-for-business", "/tools", "/tools/automation-opportunity-calculator", "/tools/ai-workflow-readiness-assessment", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
                      ["/services/" + s["slug"] for s in site.SERVICES] +
