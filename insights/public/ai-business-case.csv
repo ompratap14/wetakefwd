@@ -1,0 +1,13 @@
+AI business case,Example,Instructions
+Monthly enquiries,600,Replace rows 2 to 9 with your estimates
+Minutes per enquiry before,6,Include all handling time
+Minutes after including review,2,Try 4 for a slower review
+Monthly correction hours,5,Exclude review already counted
+Value per recovered hour INR,400,Use only time you can redeploy
+Monthly operating costs INR,6000,Include subscriptions and support
+Setup cost INR,24000,Include training
+Share of time usable,1,Enter a fraction from 0 to 1
+Hours recovered monthly,=B2*(B3-B4)/60-B5,Before adjusting for usable time
+Monthly net value INR,"=IF(B10>0,B10*B9,B10)*B6-B7",Capacity value is not guaranteed cash savings
+Payback in months,"=IF(B11>0,B8/B11,""No payback"")",Assumes consistent monthly volume
+First year net value INR,=12*B11-B8,After setup and running costs

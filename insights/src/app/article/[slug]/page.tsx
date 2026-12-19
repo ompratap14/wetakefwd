@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/article-card";
+import { FieldNote } from "@/components/field-note";
 import { CategoryTag } from "@/components/category-tag";
 import { CoverImage } from "@/components/cover-image";
 import { NewsletterSection } from "@/components/newsletter-section";
@@ -51,7 +52,9 @@ export default async function ArticlePage({ params }: Props) {
 
       <figure className="article-cover"><CoverImage article={article} priority linked={false} sizes="(max-width: 1100px) 100vw, 1100px" />{article.coverImageAlt && <figcaption>{article.coverImageAlt}</figcaption>}</figure>
 
-      <div className="article-body-shell"><div className="key-takeaways"><strong>KEY TAKEAWAYS</strong><p>{article.summary}</p></div><ArticleContent body={article.body} />
+      <div className="article-body-shell"><div className="key-takeaways"><strong>KEY TAKEAWAYS</strong><p>{article.summary}</p></div>
+        <FieldNote slug={article.slug} />
+        <ArticleContent body={article.body} />
         {article.slug === "ai-automation-cost-india-2027-pricing-roi-guide" && <aside className="article-end" aria-labelledby="customer-communication-budget">
           <h2 id="customer-communication-budget">What does customer communication automation cost?</h2>
           <p>Compare quote line items before comparing totals. For a first pilot, you might connect a website form and one shared inbox to the CRM, with a person reviewing unusual requests. Ask for separate prices for adding WhatsApp or voice, using AI to interpret messages, and providing support after launch.</p>
