@@ -13,6 +13,19 @@
 <div class="shell guide-layout"><aside class="guide-summary"><span>IN THIS GUIDE</span>{% for section in guide.sections %}<a href="#section-{{ loop.index }}">{{ section.heading }}</a>{% endfor %}<a class="guide-service-link" href="{{ guide.service_path }}">{{ guide.service_label }} ↗</a></aside><div class="guide-copy">{% if guide.edition_note is defined %}<aside class="guide-edition-note"><strong>EDITORIAL NOTE</strong><p>{{ guide.edition_note }}</p></aside>{% endif %}
   {% if guide.cover_image %}<figure class="guide-cover"><img src="{{ guide.cover_image }}" width="{{ guide.cover_width }}" height="{{ guide.cover_height }}" alt="{{ guide.cover_alt }}" decoding="async"><figcaption>{{ guide.cover_caption }}</figcaption></figure>{% endif %}{% for paragraph in guide.intro %}<p class="guide-lead">{{ paragraph }}</p>{% endfor %}
   <section class="guide-takeaways"><h2>Key takeaways</h2><ul>{% for item in guide.takeaways %}<li>{{ item }}</li>{% endfor %}</ul></section>
+  {%- if guide.slug == 'ai-use-cases-by-department' %}
+  <section><h2>Which department should run the first AI pilot?</h2>
+    <p>Compare time left after review. In this example, sales handles 400 enquiries and saves two minutes each. Finance handles 80 invoice exceptions and saves eight minutes each. Sales leads by just 160 minutes per month. Three hours of extra supervision would reverse the choice.</p>
+    <p>Ask each manager to bring ten anonymised examples, including one that should go directly to a person. If staff cannot agree on the correct response, clarify the process before testing AI.</p>
+    <p><a href="/guides/ai-implementation-plan-90-days#pilot-plan">Get the 90-day pilot worksheet</a> or <a href="/tools/automation-opportunity-calculator">estimate monthly savings</a>.</p>
+  </section>
+  {%- elif guide.slug == 'ai-implementation-plan-90-days' %}
+  <section id="pilot-plan"><h2>Download the 90-day AI implementation template</h2>
+    <p><a href="/static/resources/ai-pilot-90-days.csv" download>Free pilot tracker for Excel or Google Sheets (CSV)</a>. Replace the example owners and acceptance criteria with your own. Record what happened in the last two columns.</p>
+    <p><strong>Example decision on day 60.</strong> A routing assistant correctly assigns 48 of 50 messages but misses both urgent complaints. The overall score is 96%. Keep manual triage in place until the team can show that urgent cases reliably reach a person.</p>
+    <p><a href="/guides/ai-use-cases-by-department">Compare pilots across six departments</a> or <a href="/#contact">ask WeTakeFWD to review a pilot plan</a>.</p>
+  </section>
+  {%- endif %}
   {%- if guide.slug == 'ai-strategy-roadmap-for-business' %}
   <section id="roadmap-template">
     <h2>AI roadmap template and worked example</h2>

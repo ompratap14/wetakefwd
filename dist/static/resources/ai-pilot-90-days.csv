@@ -1,0 +1,9 @@
+Days,Example owner,Task,Evidence,Example decision rule,Actual result,Decision and next owner
+Days 1-10,Sales lead,Map enquiry routing,Minutes per enquiry and missed follow-ups,Choose one queue with a named reviewer,,
+Days 11-20,Operations lead,Prepare anonymised cases,Expected owner and urgency for each case,Resolve reviewer disagreements,,
+Days 21-30,Team lead,Define exceptions,Urgent cases and unclear requests,Document how to return to manual routing,,
+Days 31-45,Engineer,Run suggestions without sending,Record wrong routes and duplicate tasks,Pause on any unauthorised action,,
+Days 46-60,Reviewer,Test on unseen examples,Count missed urgent cases separately,Keep manual triage if any urgent case is missed,,
+Days 61-75,Sales lead,Trial one queue with approval,Track review minutes and correction time,Revert if backlog increases,,
+Days 76-89,Finance lead,Compare full costs,Value of hours recovered less supervision and software costs,Check whether the benefit covers setup over the agreed period,,
+Day 90,Sponsor,Decide whether to expand,Review incidents and net benefit,Expand only with approval and an assigned owner,,

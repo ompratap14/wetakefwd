@@ -740,8 +740,8 @@ GUIDES = [
         "short_title": "90-day AI implementation plan",
         "kicker": "FROM AI IDEA TO CONTROLLED PILOT",
         "summary": "A practical 90-day plan for moving from AI opportunity and workflow mapping to a controlled pilot, measured results and an evidence-based scale decision.",
-        "seo_title": "90-Day AI Implementation Plan for Business",
-        "seo_description": "Use this practical 90-day AI implementation plan to choose a workflow, prepare data, build controls, test a pilot and measure business results.",
+        "seo_title": "90-Day AI Implementation Plan with Free Template",
+        "seo_description": "Download a free 90-day AI pilot plan for Excel or Google Sheets. Assign owners, test sample cases and decide when to expand or stop.",
         "reading_time": "12 min read", "updated": "4 December 2026",
         "date_published": "2026-12-04", "date_modified": "2026-12-04",
         "intro": [
