@@ -28,7 +28,19 @@
 {% elif service.path == '/ai-agent-development' %}<p><a href="/guides/ai-agent-vs-chatbot">Compare an AI agent with a chatbot</a></p>
 {% elif service.path == '/business-automation-services' %}<p>If staff still need to read free-text enquiries, extract document details or draft responses, explore <a href="/ai-automation-services-india">AI workflow automation with human review</a>.</p><p><a href="/guides/ai-automation-small-business-india">Read the small-business automation guide for India</a></p><p><a href="/business-automation-services-usa">Explore business automation services for US businesses</a></p>{% endif %}
 {% if service.get('supporting_links') %}<ul class="service-supporting-links">{% for label, href in service.supporting_links %}<li><a href="{{ href }}">{{ label }} ↗</a></li>{% endfor %}</ul>{% endif %}</div></div></section>
-{% if service.path in ['/ai-development-services-india', '/ai-automation-services-india', '/ai-agency-gurgaon', '/business-automation-services'] %}
+{% if service.path in ['/business-automation-services', '/business-automation-services-usa', '/business-automation-services-uk', '/business-automation-services-australia'] %}
+<section class="service-process section-space"><div class="shell">
+{% if service.path == '/business-automation-services-usa' %}
+  <h2>Test your CRM before turning on lead routing</h2>
+  <p>Send the same sample inquiry twice, then send a second project from the same buyer. Expect one contact, two opportunities and one owner per project. Verify that a retry never sends a second acknowledgment.</p>
+  <p>Example budget in USD. Saving six minutes on 200 inquiries frees 20 hours per month. At $30 per hour that represents $600 in capacity before software, setup and review costs. Check actual time saved against a sample of completed leads.</p>
+{% endif %}
+  <h2>Business automation by market</h2>
+  <ul>{% for region, label in [('usa','US lead routing and CRM automation'), ('uk','UK maintenance inbox automation'), ('australia','Australian quote and booking automation')] %}
+  {% if service.path != '/business-automation-services-' ~ region %}<li><a href="/business-automation-services-{{ region }}">{{ label }}</a></li>{% endif %}
+  {% endfor %}</ul>
+</div></section>
+{% endif %}{% if service.path in ['/ai-development-services-india', '/ai-automation-services-india', '/ai-agency-gurgaon', '/business-automation-services'] %}
 <section class="service-process section-space"><div class="shell">
   {% if service.path == '/ai-agency-gurgaon' %}
   <h2>How to compare AI proposals in Gurugram</h2>

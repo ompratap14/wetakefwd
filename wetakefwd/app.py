@@ -237,7 +237,8 @@ def seo_service_page(slug):
     ]}
     if service in CITY_SERVICE_PAGES:
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("custom-software-development", "business-automation-services", "ai-agent-development")]
-    elif service in CITY_SERVICE_DETAIL_PAGES or service["path"] in ("/ai-automation/mathura", "/ai-automation/ghaziabad"):
+    elif service in CITY_SERVICE_DETAIL_PAGES or service["path"] in ("/ai-automation/mathura", "/ai-automation/ghaziabad",
+                                                                   "/business-automation-services-uk", "/business-automation-services-australia"):
         related = [RELATED_PAGE_BY_PATH[path] for path in service["related_paths"]]
     elif service in APP_DEVELOPMENT_CITY_PAGES:
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("mobile-app-development", "custom-software-development", "ai-agent-development")]
@@ -245,7 +246,7 @@ def seo_service_page(slug):
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("web-development", "custom-software-development", "ai-automation-services-india")]
     else:
         indexable_pages = [page for page in SEO_PAGES if not page.get("noindex") and
-                           (page is service or not page["path"].startswith("/ai-automation/"))]
+                           (page is service or not page["path"].startswith(("/ai-automation/", "/business-automation-services-uk", "/business-automation-services-australia")))]
         index = indexable_pages.index(service)
         related = [indexable_pages[(index + offset) % len(indexable_pages)] for offset in (1, 2, 3)]
     return render_template("service.html", service=service, service_schema=service_schema,
@@ -483,6 +484,7 @@ def sitemap():
         for guide in GUIDES if guide.get("date_modified")
     }
     for path in ("/ai-automation/mathura", "/ai-automation/ghaziabad",
+                 "/business-automation-services-uk", "/business-automation-services-australia", "/business-automation-services-usa",
                  "/ai-automation/agra", "/ai-automation/aligarh", "/ai-automation/noida",
                  "/ai-agency-gurgaon", "/ai-development-services-india", "/business-automation-services",
                  "/ai-automation-services-india", "/guides/ai-implementation-plan-90-days",
