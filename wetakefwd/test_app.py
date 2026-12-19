@@ -42,6 +42,14 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn(b'ILLUSTRATIVE DEMO / SAMPLE DATA', city.data)
         self.assertNotIn((home + delhi + "</loc>").encode(), sitemap.data)
 
+    def test_local_automation_examples(self):
+        for city in ('mathura', 'ghaziabad', 'agra', 'aligarh', 'noida'):
+            path = '/ai-automation/' + city
+            self.assertIn(path, self.client.get('/ai-automation-services-india').get_data(as_text=True))
+            self.assertIn(site.SITE_URL + path, self.client.get('/sitemap.xml').get_data(as_text=True))
+            self.assertNotIn('href="' + path + '"', self.client.get('/services').get_data(as_text=True))
+            self.assertIn('Illustrative test', self.client.get(path).get_data(as_text=True))
+
     def test_roadmap_resource(self):
         import csv
         with (Path(__file__).parent / 'static/resources/ai-roadmap.csv').open(encoding='utf-8') as template:

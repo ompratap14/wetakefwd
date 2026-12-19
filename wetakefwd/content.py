@@ -679,3 +679,68 @@ for _page in SEO_PAGES:
                 _page[_key] = _brief[_key]
         if "extra_faq" in _brief:
             _page["faq"] = [*_page["faq"], *_brief["extra_faq"]]
+
+_automation_examples = {
+    "agra": (
+        "Tour enquiries", "Coordinate pickup changes for Agra tours without losing the original itinerary.",
+        "A family arriving at Agra Cantt moves its pickup to a hotel. The guide has already received the railway station address. How does the driver know which message to trust?",
+        "Group requests by booking reference. Extract the requested pickup point and time from the latest message, then show the previous itinerary alongside it. A dispatcher confirms the change and requests acknowledgement from the driver.",
+        ["Separate arrival time from pickup time", "Keep a version history for each itinerary", "Flag changes that the driver has yet to confirm"],
+        "Change the pickup twice, then replay the first message. The driver should see only the last approved address. Measure how many trips still need a clarification call.",
+        "Can the system promise entry times?", "No. A guide should check current availability and ticket conditions before confirming a visit."),
+    "aligarh": (
+        "Hardware orders", "Turn dealer messages into draft hardware orders with explicit checks for model, finish and pack size.",
+        "An Aligarh lock supplier receives a voice note asking for another dozen of the same model, this time in brass. The last invoice lists two models. Which one should the warehouse pick?",
+        "Use a transcript to find possible catalogue matches. Show the dealer the two item codes and request confirmation. Convert dozens to pieces only after identifying the unit, then check stock against the approved item.",
+        ["Match dealer descriptions to catalogue codes", "Separate material from surface finish", "Hold incomplete orders for sales review"],
+        "Ask for two dozen locks and then change only the finish. The draft should retain 24 pieces, invalidate the old price and require a fresh stock check. Track corrections before dispatch.",
+        "What if dealers use their own product names?", "Keep a reviewed list of aliases per dealer. A new nickname should trigger a question before it becomes a permanent match."),
+    "noida": (
+        "Software support", "Route software support requests across shifts while protecting customer account boundaries.",
+        "A Noida support team receives several reports of a failed export during a shift change. One customer includes a billing question. The next shift needs incident details without seeing unrelated account information.",
+        "Group tickets by error signature and release version. Summarise shared symptoms in the incident record. Keep the billing request in its original restricted queue and require a support lead to approve customer updates.",
+        ["Remove account identifiers from incident summaries", "Suggest relevant troubleshooting guides", "Assign unresolved tickets to the next shift"],
+        "Replay two fictional tickets from different customers with the same error. Verify that both link to the incident and neither reply mentions the other customer. Measure reassignment time and reopened tickets together.",
+        "Can AI close duplicate tickets?", "Start with suggested links only. A shared symptom can have different causes, so confirm resolution for each customer before closing a ticket."),
+}
+for _item in SEO_PAGES:
+    _city = _item["path"].split("/")[-1]
+    if _city in _automation_examples and _item["path"] == "/ai-automation/" + _city:
+        _topic, _summary, _intro, _detail, _includes, _test, _question, _answer = _automation_examples[_city]
+        _item.update(noindex=False, show_in_directory=False, summary=_summary, intro=_intro, detail=_detail,
+                     includes=_includes, use_case="Illustrative test. " + _test, faq=[(_question, _answer)],
+                     meta_title=f"{_item['title']} for {_topic} | WeTakeFWD", meta_description=_summary,
+                     related_paths=["/business-automation-services", "/ai-automation-services-india", "/services/whatsapp-crm-automation"])
+
+SEO_PAGES.extend([
+    dict(slug="ai-automation-mathura", path="/ai-automation/mathura", location="Mathura",
+         primary_keyword="AI Automation in Mathura", title="AI Automation in Mathura",
+         short_title="Mathura booking enquiries", category="HOSPITALITY / MATHURA", show_in_directory=False,
+         meta_title="AI Automation in Mathura for Hotel Bookings | WeTakeFWD",
+         meta_description="Organise WhatsApp booking enquiries for Mathura and Vrindavan stays. Capture dates, flag missing details and keep availability checks with reception.",
+         summary="Give your front desk a clear list of dates, room requests and open questions from WhatsApp and website enquiries.",
+         intro="A family asks for two rooms near Vrindavan and a pickup from Mathura Junction. Then someone changes the arrival date in a second message. We design a booking enquiry queue that keeps the original request and flags the change for reception.",
+         detail="AI can extract tentative dates and guest counts from Hindi or English messages. A booking calendar or receptionist must confirm inventory. If a guest says ‘next Friday’ or leaves the departure date open, the draft asks for exact dates before anyone offers a rate.",
+         includes=["Group messages under a single enquiry reference", "Separate room nights from pickup times", "Draft a reply in the guest’s language for staff approval", "Flag unanswered enquiries at shift change"],
+         use_case="Illustrative test for a Mathura hotel. Send a fictional two-night request, change it to three nights and cancel the pickup. Reception should see one open request, the revised stay and no transport task. Check that no confirmation went out before approval.",
+         faq=[("Can we start with a shared spreadsheet?", "Yes. Give each request an owner, arrival and departure dates, room count, status and next action. Keep the booking register as the source for availability."),
+              ("How can we measure a hotel enquiry pilot?", "Compare the time from the first message to a complete request across similar shifts. Count date corrections and duplicate reservations separately."),
+              ("Do you need guest identity documents?", "No. Use fictional enquiries to design the first test. Leave identity documents and payment details out of the enquiry queue.")],
+         supporting_links=[("Plan a WhatsApp enquiry workflow", "/guides/website-whatsapp-enquiry-to-crm")],
+         related_paths=["/services/whatsapp-crm-automation", "/ai-chatbot-development", "/ai-automation-services-india"]),
+    dict(slug="ai-automation-ghaziabad", path="/ai-automation/ghaziabad", location="Ghaziabad",
+         primary_keyword="AI Automation in Ghaziabad", title="AI Automation in Ghaziabad",
+         short_title="Ghaziabad supplier quotes", category="SUPPLIERS / GHAZIABAD", show_in_directory=False,
+         meta_title="AI Automation in Ghaziabad for Supplier Quotes | WeTakeFWD",
+         meta_description="Turn email and PDF quote requests into reviewable line items for Ghaziabad suppliers. Check units, track revisions and approve prices before sending.",
+         summary="Prepare quote requests from emails and attachments for your sales desk, with checks for product codes, quantities and revisions.",
+         intro="A buyer asks a Sahibabad supplier for 20 boxes of fasteners. The catalogue lists pieces, and a revised attachment changes the grade. A sales rep needs to spot both details before quoting. We build a review queue that puts each extracted line beside its source.",
+         detail="Start with one product family. Match exact item codes against an approved catalogue and highlight uncertain matches. Keep the original unit, pack size and converted quantity in separate fields. Only apply a conversion when the catalogue confirms the pack size for that exact item.",
+         includes=["Extract RFQ lines with references to the source page", "Compare revised quantities and specifications", "Route unknown items to purchasing", "Prepare a draft for pricing and dispatch approval"],
+         use_case="Illustrative test for a Ghaziabad distributor. At 50 pieces per box, 20 boxes require 1,000 pieces. If the revised grade has no verified pack size, clear the conversion and hold the line. A reviewer should see the changed grade before any price is copied.",
+         faq=[("Can we keep our existing ERP?", "Begin with a reviewable spreadsheet export. Test item codes, units and duplicate handling before enabling any ERP writes."),
+              ("What should we bring to an RFQ review?", "Bring a redacted request, its revision, a few matching catalogue rows and the final approved quote. Remove customer identifiers and confidential prices."),
+              ("How do we test accuracy?", "Compare each line with a staff-approved answer. Track missing lines, wrong units and review time per quote. Treat an unchecked grade change as a reason to pause.")],
+         supporting_links=[("Design a small pilot", "/tools/automation-pilot-worksheet")],
+         related_paths=["/erp-development", "/business-automation-services", "/ai-automation-services-india"]),
+])

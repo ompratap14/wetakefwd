@@ -237,14 +237,15 @@ def seo_service_page(slug):
     ]}
     if service in CITY_SERVICE_PAGES:
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("custom-software-development", "business-automation-services", "ai-agent-development")]
-    elif service in CITY_SERVICE_DETAIL_PAGES:
+    elif service in CITY_SERVICE_DETAIL_PAGES or service["path"] in ("/ai-automation/mathura", "/ai-automation/ghaziabad"):
         related = [RELATED_PAGE_BY_PATH[path] for path in service["related_paths"]]
     elif service in APP_DEVELOPMENT_CITY_PAGES:
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("mobile-app-development", "custom-software-development", "ai-agent-development")]
     elif service.get("noindex"):
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("web-development", "custom-software-development", "ai-automation-services-india")]
     else:
-        indexable_pages = [page for page in SEO_PAGES if not page.get("noindex")]
+        indexable_pages = [page for page in SEO_PAGES if not page.get("noindex") and
+                           (page is service or not page["path"].startswith("/ai-automation/"))]
         index = indexable_pages.index(service)
         related = [indexable_pages[(index + offset) % len(indexable_pages)] for offset in (1, 2, 3)]
     return render_template("service.html", service=service, service_schema=service_schema,
@@ -481,7 +482,9 @@ def sitemap():
         f"{SITE_URL}/guides/{guide['slug']}": guide["date_modified"]
         for guide in GUIDES if guide.get("date_modified")
     }
-    for path in ("/ai-agency-gurgaon", "/ai-development-services-india", "/business-automation-services",
+    for path in ("/ai-automation/mathura", "/ai-automation/ghaziabad",
+                 "/ai-automation/agra", "/ai-automation/aligarh", "/ai-automation/noida",
+                 "/ai-agency-gurgaon", "/ai-development-services-india", "/business-automation-services",
                  "/ai-automation-services-india", "/guides/ai-implementation-plan-90-days",
                  "/guides/ai-readiness-checklist-business", "/guides/ai-use-cases-by-department"):
         guide_updates[SITE_URL + path] = "2026-12-19"
