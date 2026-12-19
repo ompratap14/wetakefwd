@@ -40,9 +40,20 @@
   {% if service.path != '/business-automation-services-' ~ region %}<li><a href="/business-automation-services-{{ region }}">{{ label }}</a></li>{% endif %}
   {% endfor %}</ul>
 </div></section>
-{% endif %}{% if service.path in ['/ai-development-services-india', '/ai-automation-services-india', '/ai-agency-gurgaon', '/business-automation-services'] %}
+{% endif %}{% if service.path in ['/ai-development-services-india', '/ai-automation-services-india', '/ai-agency-gurgaon', '/business-automation-services', '/ai-automation-company-delhi'] %}
 <section class="service-process section-space"><div class="shell">
-  {% if service.path == '/ai-agency-gurgaon' %}
+  {% if service.path == '/ai-automation-company-delhi' %}
+  <h2>Should a Delhi wholesaler start with a WhatsApp chatbot or order automation?</h2>
+  <p>Review the last 20 customer messages. Count how many ask the same question and how many require someone to look up stock, change an order or agree a price. Those groups need different tools.</p>
+  <ol>
+    <li><span>01</span><div><h3>Repeated questions</h3><p>A <a href="/ai-chatbot-development">WhatsApp chatbot</a> can share an approved catalogue or pickup hours. Ask it about a discontinued item to check that it flags missing information.</p></div></li>
+    <li><span>02</span><div><h3>Order changes</h3><p>For a Chandni Chowk distributor, imagine a buyer changes 12 boxes to 12 pieces. A custom AI workflow should show both units, hold the change and ask the salesperson to confirm the revised quantity before billing.</p></div></li>
+    <li><span>03</span><div><h3>Price negotiations</h3><p>Keep discount decisions with staff. Pass the product code, requested quantity and latest message to the account owner in the CRM.</p></div></li>
+  </ol>
+  <p><a href="/services/whatsapp-crm-automation">Explore WhatsApp and CRM automation</a> or <a href="/#contact">request a review using a fictional order</a>.</p>
+  {% elif service.path == '/ai-agency-gurgaon' %}
+  <h2>WhatsApp lead automation for Gurgaon sales teams</h2>
+  <p>Start with a CRM rule when a form already captures the service and territory. Use AI when those details are buried in a conversation. For example, a request for a demo in Cyber City next Friday needs a confirmed date and a sales owner before anyone sends a calendar invite.</p>
   <h2>How to compare AI proposals in Gurugram</h2>
   <p>Give each team the same test. A buyer requests a quote for a Gurgaon office on WhatsApp, then emails a correction from a different address. Ask for a demonstration using fictional data.</p>
   <ol>
@@ -62,6 +73,9 @@
   <p>At ₹450 per hour that time is worth ₹7,500. If support costs ₹2,500 a month, a ₹20,000 setup takes four months to recover assuming the team uses all the time saved. Count rejected orders in the trial to avoid overstating savings.</p>
   <p><a href="/tools/automation-opportunity-calculator">Estimate payback for your order volume</a>.</p>
   {% else %}
+  <h2>Which AI automation service fits your business?</h2>
+  <p>Choose <a href="/ai-chatbot-development">chatbot development</a> when customers need answers from approved information. Choose <a href="/business-automation-services">business process automation</a> when the same steps repeat across tools. Consider <a href="/ai-agent-development">AI agent development</a> when the next step depends on what a customer says and the system needs permission to act.</p>
+  <p>Compare two examples from Delhi NCR. A <a href="/ai-automation-company-delhi">Delhi wholesale order</a> needs a quantity check before billing. A <a href="/ai-agency-gurgaon">Gurgaon sales enquiry</a> needs a single owner even when the buyer uses two channels.</p>
   <h2>What is AI enquiry routing worth each month?</h2>
   <h3>How different teams review AI suggestions</h3>
   <ul class="service-supporting-links">
