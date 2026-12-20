@@ -552,3 +552,58 @@ button,input,select,textarea,.button,.nav-contact,.neo-btn,.neo-text-link,.neo-c
     background-color: CanvasText;
   }
 }
+
+/* Keep workflow labels in normal flow even when the service name wraps. */
+.detail-hero .interior-grid { grid-template-columns: minmax(0, 1fr); }
+.detail-hero .interior-grid > div { min-width: 0; }
+.detail-hero .interior-grid h1 {
+  line-height: 1.09;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.detail-hero .detail-flow {
+  width: 100%;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 42%) 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 28px 16px;
+  min-height: 0;
+  height: auto;
+  padding: 30px;
+}
+.detail-flow :is(.detail-flow-node, .detail-flow-engine, .detail-flow-label, .detail-flow-foot) {
+  position: relative;
+  inset: auto;
+  transform: none;
+  animation: none;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.detail-flow :is(.detail-flow-label, .detail-flow-foot) {
+  grid-column: 1 / -1;
+  line-height: 1.6;
+}
+.detail-flow .detail-flow-engine { width: 100%; min-height: 176px; height: auto; }
+.detail-flow .detail-flow-engine strong { line-height: 1.2; text-wrap: balance; }
+.detail-flow .detail-flow-node strong { line-height: 1.35; }
+.detail-hero ~ section :is(h2, h3), .detail-hero ~ section .scope-list strong {
+  line-height: 1.14;
+  letter-spacing: -.03em;
+}
+@media (max-width: 700px) {
+  .detail-hero .detail-flow {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 16px;
+    gap: 18px;
+  }
+  .detail-flow .detail-flow-engine { max-width: 320px; min-height: 0; padding: 22px 12px; }
+  .detail-flow .detail-flow-engine strong { font-size: clamp(20px, 6vw, 25px); margin: 12px 0; }
+  .detail-flow .detail-flow-track { display: none; }
+  .detail-hero ~ section .scope-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .detail-hero ~ section .scope-intro p { margin: 0; }
+}
