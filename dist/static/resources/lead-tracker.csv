@@ -1,0 +1,4 @@
+Enquiry ID,Received date,Source,Request,Owner,Stage,Next action,Due date,Outcome reason,Order value INR
+EXAMPLE-01,2026-12-18,Search,AC leak inspection,Sales A,Open,Confirm preferred visit time,2026-12-21,,
+EXAMPLE-02,2026-12-18,Referral,AC maintenance,Sales B,Won,,,Visit completed,900
+EXAMPLE-03,2026-12-19,Search,AC repair,Sales A,Lost,,,Outside service area,0

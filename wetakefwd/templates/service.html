@@ -14,7 +14,22 @@
 {% elif service.path == '/ai-automation-services-india' %}<p><a href="/guides/business-processes-to-automate-first">Which business processes should you automate first?</a></p><p>If the next step is already clear from a status, date or form field, start with <a href="/business-automation-services">rules-based business process automation</a> instead.</p>
 {% elif service.path == '/ai-agency-delhi-ncr' %}<p>Based in Gurugram? See <a href="/ai-agency-gurgaon">how we scope an AI pilot for Gurgaon teams</a>, starting with one workflow and a clear fallback.</p>
 {% elif service.path == '/school-website-development/etah' %}<h3>See our work for local schools</h3><p>We built the website for <a href="{{ url_for('case_study', slug='dr-lokman-das-public-school-website') }}">Dr. Lokman Das Public School</a> and a custom app for <a href="{{ url_for('case_study', slug='dhumari-public-school-app') }}">Dhumari Public School</a>. For your site, start with the tasks parents come to do: check admissions dates, read a notice or find the right person to contact.</p>
+{% elif service.slug == 'lead-generation' %}
+<h3>How to generate leads for a small business</h3>
+<p>Start with one service that customers already ask about. A local AC repair shop could offer a visit for a leaking split AC. Show the areas covered, the inspection fee and how to request a time slot. Ask for the locality and the problem so the technician can decide whether to take the job.</p>
+<h3>How to get more customers from the same budget</h3>
+<p>Compare completed jobs by source. Imagine spending ₹3,000 on each of two campaigns. The first brings 30 enquiries and three customers. The second brings 15 enquiries and five customers. Each new customer costs ₹1,000 in the first campaign and ₹600 in the second. Check profit per job before moving the budget.</p>
+<p>If enquiries arrive but few become bookings, review the last ten missed jobs. Separate out-of-area requests from late replies and rejected quotes. Tighten targeting for the first group and <a href="/services/whatsapp-crm-automation#lead-management">set up a lead management routine</a> for the second.</p>
+<p><a href="/static/resources/lead-tracker.csv" download>Download the free lead tracking spreadsheet</a> to compare sources and follow-ups.</p>
 {% elif service.slug == 'whatsapp-crm-automation' %}
+<h3 id="lead-management">How to manage leads from WhatsApp and your website</h3>
+<p>Lead management starts with one record per buying decision. Use a <a href="/static/resources/lead-tracker.csv" download>simple lead tracker</a> until multiple people need to coordinate replies. Replace the sample rows with your own enquiry IDs and keep contact details in your approved system.</p>
+<ol>
+  <li><strong>At intake</strong> record the source, request and person responsible. If a customer follows up on WhatsApp after using a form, check the original enquiry before opening another.</li>
+  <li><strong>After each reply</strong> agree on a next action and date. For a sent quote, record when the buyer wants a call. Close the reminder if they decline.</li>
+  <li><strong>Each morning</strong> filter open rows by overdue date or missing owner. Assign those first. Each week compare won jobs by source and review why others were lost.</li>
+</ol>
+<p>When reminders keep slipping, <a href="/guides/website-whatsapp-enquiry-to-crm">connect the form and WhatsApp to your CRM</a>. If the queue is empty, review <a href="/services/lead-generation">how to generate leads</a> first.</p>
 <h3 id="whatsapp-crm-integration">How WhatsApp CRM integration works</h3>
 <p>A WhatsApp message can create an enquiry or add context to an existing one, then alert the person responsible. A website form can feed the same queue. Someone who asks about a different project should get a new enquiry, even if their phone number is already in the CRM.</p>
 <ul class="service-supporting-links">
@@ -68,6 +83,9 @@
   <p>Check the paragraph cited, the document version and whether the answer respects the reader’s permissions. Treat a restricted detail in a summary as a failed test even if the source link itself is locked.</p>
   <p><a href="/guides/rag-knowledge-systems-for-business">Plan your knowledge sources</a> and <a href="/guides/ai-strategy-roadmap-for-business#roadmap-template">estimate the review workload</a>.</p>
   {% elif service.path == '/business-automation-services' %}
+  <h2>Business automation for sales teams</h2>
+  <p>When a website enquiry arrives, a rule can assign the right salesperson by postcode. AI can summarise a long message for that person. Keep price changes with the salesperson and cancel pending reminders when the buyer replies.</p>
+  <p>Track how many enquiries go a full working day without an owner. If that number is high, start with <a href="/services/whatsapp-crm-automation#lead-management">lead management and follow-up</a>. If the team responds quickly but gets few relevant requests, work on <a href="/services/lead-generation">lead generation</a>.</p>
   <h2>When does automated order entry pay for itself?</h2>
   <p>Suppose a distributor processes 400 orders a month. Of those, 300 have a valid product code and save four minutes each. The other 100 need two extra minutes each to resolve mismatches. The net saving is 1,000 minutes, or 16 hours and 40 minutes.</p>
   <p>At ₹450 per hour that time is worth ₹7,500. If support costs ₹2,500 a month, a ₹20,000 setup takes four months to recover assuming the team uses all the time saved. Count rejected orders in the trial to avoid overstating savings.</p>
