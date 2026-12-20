@@ -100,13 +100,13 @@ ORGANIZATION_SCHEMA = {
     "@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE_URL}/#organization",
     "name": "WeTakeFWD", "alternateName": ["We Take Forward", "WeTakeForward", "We Take Fwd"], "url": SITE_URL,
     "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/static/images/official-logo.png", "width": 2560, "height": 640},
-    "description": "WeTakeFWD is an independent technology team building AI automation, websites, applications, custom software and digital growth systems for businesses in India.",
+    "description": "WeTakeFWD is an independent technology team based in India, building websites, AI automation and custom software for businesses worldwide.",
     "email": "wetakefwd@gmail.com", "telephone": "+91-8191904121",
-    "areaServed": {"@type": "Country", "name": "India"},
+    "areaServed": "Worldwide",
     "sameAs": ["https://www.linkedin.com/company/wetakefwd-369/", "https://www.instagram.com/weta_kefwd", "https://x.com/wetakefwd"],
     "knowsAbout": ["AI development", "AI automation", "AI agents", "business process automation", "custom software development", "AI chatbots", "website development", "app development", "CRM automation", "SEO", "Google Ads", "Meta Ads"],
     "subjectOf": {"@type": "AboutPage", "@id": f"{SITE_URL}/about#about", "url": f"{SITE_URL}/about"},
-    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-8191904121", "email": "wetakefwd@gmail.com", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi"]},
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-8191904121", "email": "wetakefwd@gmail.com", "contactType": "sales", "areaServed": "Worldwide", "availableLanguage": ["English", "Hindi"]},
 }
 
 WEBSITE_SCHEMA = {
@@ -341,11 +341,11 @@ def guide_page(slug):
         "@context": "https://schema.org", "@type": "Article", "headline": guide["title"],
         "description": guide["summary"], "url": canonical,
         "datePublished": guide.get("date_published", "2026-11-27"),
-        "dateModified": guide.get("date_modified", "2026-11-28"), "inLanguage": "en-IN",
+        "dateModified": guide.get("date_modified", "2026-11-28"), "inLanguage": guide.get("language", "en-IN"),
         "author": {"@type": "Organization", "name": "WeTakeFWD", "url": SITE_URL},
         "publisher": {"@id": f"{SITE_URL}/#organization"},
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-        "citation": [url for _title, url in guide["sources"]],
+        "citation": [SITE_URL + url if url.startswith("/") else url for _title, url in guide["sources"]],
     }
     if guide.get("cover_image"):
         article_schema["image"] = f"{SITE_URL}{guide['cover_image']}"
@@ -354,6 +354,9 @@ def guide_page(slug):
         for question, answer in guide["faq"]
     ]}
     related_map = {
+        "how-to-get-more-customers-from-your-website": ("how-to-manage-leads-across-time-zones", "how-to-handle-more-orders-without-delays", "website-whatsapp-enquiry-to-crm"),
+        "how-to-manage-leads-across-time-zones": ("how-to-get-more-customers-from-your-website", "website-whatsapp-enquiry-to-crm", "how-to-handle-more-orders-without-delays"),
+        "how-to-handle-more-orders-without-delays": ("how-to-get-more-customers-from-your-website", "how-to-manage-leads-across-time-zones", "business-processes-to-automate-first"),
         "ai-trends-business-2027": ("ai-use-cases-by-department", "ai-implementation-plan-90-days", "ai-readiness-checklist-business"),
         "ai-strategy-roadmap-for-business": ("ai-implementation-plan-90-days", "ai-readiness-checklist-business", "ai-use-cases-by-department"),
         "rag-knowledge-systems-for-business": ("rag-vs-fine-tuning-business", "ai-evaluation-governance-business", "ai-readiness-checklist-business"),
@@ -495,6 +498,8 @@ def sitemap():
     for page in INDUSTRIES:
         guide_updates[SITE_URL + page["path"]] = "2026-12-20"
     guide_updates[SITE_URL + "/ai-automation-services-india"] = "2026-12-20"
+    for path in ("/", "/guides"):
+        guide_updates[SITE_URL + path] = "2026-12-20"
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":

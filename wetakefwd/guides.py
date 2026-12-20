@@ -1,6 +1,9 @@
 """Evergreen educational content for the main WeTakeFWD website."""
 
+from growth_guides import GROWTH_GUIDES
+
 GUIDES = [
+    *GROWTH_GUIDES,
     {
         "slug": "ai-trends-business-2027",
         "title": "AI Trends for Business in 2027: What Actually Matters",
