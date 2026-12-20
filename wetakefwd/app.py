@@ -14,6 +14,7 @@ from werkzeug.security import check_password_hash
 
 from content import AI_LOCATION_PAGES, APP_DEVELOPMENT_CITY_PAGES, CASE_STUDIES, CITY_SERVICE_DETAIL_PAGES, CITY_SERVICE_PAGES, HOME_FAQ, LOCATION_MARKETING_PAGES, SEO_PAGES, SERVICES, SITE_URL
 from guides import GUIDE_BY_SLUG, GUIDES
+from industries import INDUSTRIES
 
 APP_DIR = Path(__file__).resolve().parent
 
@@ -46,6 +47,7 @@ if os.getenv("FLASK_ENV") == "production":
     app.config["SESSION_COOKIE_SECURE"] = True
 
 SERVICE_BY_SLUG = {service["slug"]: service for service in SERVICES}
+SEO_PAGES = [*SEO_PAGES, *INDUSTRIES]
 SEO_PAGE_BY_SLUG = {page["slug"]: page for page in SEO_PAGES}
 SEO_PAGE_BY_PATH = {page["path"]: page for page in SEO_PAGES}
 CASE_STUDY_BY_SLUG = {case["slug"]: case for case in CASE_STUDIES}
@@ -237,7 +239,7 @@ def seo_service_page(slug):
     ]}
     if service in CITY_SERVICE_PAGES:
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("custom-software-development", "business-automation-services", "ai-agent-development")]
-    elif service in CITY_SERVICE_DETAIL_PAGES or service["path"] in ("/ai-automation/mathura", "/ai-automation/ghaziabad",
+    elif service.get("industry") or service in CITY_SERVICE_DETAIL_PAGES or service["path"] in ("/ai-automation/mathura", "/ai-automation/ghaziabad",
                                                                    "/business-automation-services-uk", "/business-automation-services-australia"):
         related = [RELATED_PAGE_BY_PATH[path] for path in service["related_paths"]]
     elif service in APP_DEVELOPMENT_CITY_PAGES:
@@ -245,7 +247,7 @@ def seo_service_page(slug):
     elif service.get("noindex"):
         related = [SEO_PAGE_BY_SLUG[slug] for slug in ("web-development", "custom-software-development", "ai-automation-services-india")]
     else:
-        indexable_pages = [page for page in SEO_PAGES if not page.get("noindex") and
+        indexable_pages = [page for page in SEO_PAGES if not page.get("industry") and not page.get("noindex") and
                            (page is service or not page["path"].startswith(("/ai-automation/", "/business-automation-services-uk", "/business-automation-services-australia")))]
         index = indexable_pages.index(service)
         related = [indexable_pages[(index + offset) % len(indexable_pages)] for offset in (1, 2, 3)]
@@ -490,6 +492,9 @@ def sitemap():
                  "/ai-automation-services-india", "/guides/ai-implementation-plan-90-days",
                  "/guides/ai-readiness-checklist-business", "/guides/ai-use-cases-by-department"):
         guide_updates[SITE_URL + path] = "2026-12-19"
+    for page in INDUSTRIES:
+        guide_updates[SITE_URL + page["path"]] = "2026-12-20"
+    guide_updates[SITE_URL + "/ai-automation-services-india"] = "2026-12-20"
     entries = []
     for url in urls:
         if url == f"{SITE_URL}/":

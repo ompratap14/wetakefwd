@@ -405,6 +405,23 @@ class WebsiteTests(unittest.TestCase):
                 self.assertLessEqual(len(page['meta_description']), 158)
                 self.assertTrue(page['meta_description'].endswith(('.', '!', '?')))
 
+    def test_industry_pages_are_discoverable_outside_the_services_directory(self):
+        hub = self.client.get("/ai-automation-services-india").get_data(as_text=True)
+        directory = self.client.get("/services").get_data(as_text=True)
+        sitemap = self.client.get("/sitemap.xml").get_data(as_text=True)
+        self.assertEqual(len({item["path"] for item in site.INDUSTRIES}), 10)
+        for item in site.INDUSTRIES:
+            path = item["path"]
+            with self.subTest(path=path):
+                html = self.client.get(path).get_data(as_text=True)
+                self.assertIn(f'href="{path}"', hub)
+                self.assertNotIn(f'href="{path}"', directory)
+                self.assertEqual(sitemap.count(f"<loc>{site.SITE_URL}{path}</loc>"), 1)
+                self.assertEqual(html.count('rel="canonical"'), 1)
+                self.assertNotIn("noindex", html)
+                self.assertIn('href="/ai-automation-services-india#industries"', html)
+                self.assertIn(item["process"][0][0], html)
+
     def test_keyword_landing_pages_own_their_search_intent(self):
         for page in site.SEO_PAGES:
             with self.subTest(path=page["path"]):

@@ -91,6 +91,11 @@
   <p>At ₹450 per hour that time is worth ₹7,500. If support costs ₹2,500 a month, a ₹20,000 setup takes four months to recover assuming the team uses all the time saved. Count rejected orders in the trial to avoid overstating savings.</p>
   <p><a href="/tools/automation-opportunity-calculator">Estimate payback for your order volume</a>.</p>
   {% else %}
+  <h2 id="industries">Automation by industry</h2>
+  <p>Choose a workflow to see what to connect, which decisions need staff review and how to test the result.</p>
+  <ul class="service-supporting-links">{% for item in seo_pages if item.industry is defined %}
+    <li><a href="{{ item.path }}">{{ item.title }} ↗</a> — {{ item.process[0][0] }}</li>
+  {% endfor %}</ul>
   <h2>Which AI automation service fits your business?</h2>
   <p>Choose <a href="/ai-chatbot-development">chatbot development</a> when customers need answers from approved information. Choose <a href="/business-automation-services">business process automation</a> when the same steps repeat across tools. Consider <a href="/ai-agent-development">AI agent development</a> when the next step depends on what a customer says and the system needs permission to act.</p>
   <p>Compare two examples from Delhi NCR. A <a href="/ai-automation-company-delhi">Delhi wholesale order</a> needs a quantity check before billing. A <a href="/ai-agency-gurgaon">Gurgaon sales enquiry</a> needs a single owner even when the buyer uses two channels.</p>
