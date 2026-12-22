@@ -597,7 +597,7 @@ CORE_BUYER_BRIEFS = {
             ("Plan the handover before launch", "Agree who owns the connected accounts, who gets failure alerts and who can pause the workflow. Write down how your team handles exceptions manually and what ongoing support covers."),
         ],
         "links": [
-            ("Download the one-workflow pilot worksheet", "/guides/business-processes-to-automate-first#pilot-worksheet"),
+            ("Open the free automation pilot worksheet", "/tools/automation-pilot-worksheet"),
             ("Estimate the value of one workflow", "/tools/automation-opportunity-calculator"),
             ("Explore WhatsApp and CRM automation", "/services/whatsapp-crm-automation"),
         ],

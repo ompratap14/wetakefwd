@@ -61,6 +61,16 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn(b'/static/resources/ai-roadmap.csv', guide)
         self.assertIn(b'prevent duplicate quotes', self.client.get('/ai-agency-gurgaon').data)
 
+    def test_roadmap_buyer_path_and_direct_worksheet(self):
+        guide = self.client.get('/guides/ai-strategy-roadmap-for-business').get_data(as_text=True)
+        service = self.client.get('/ai-automation-services-india').get_data(as_text=True)
+        self.assertIn('href="/ai-automation-services-india">Explore AI automation services', guide)
+        self.assertIn('href="/tools/automation-pilot-worksheet">Open the free automation pilot worksheet', service)
+        self.assertIn('href="/#contact"', service)
+        self.assertIn('href="/#contact"', guide)
+        self.assertIn('href="/static/resources/ai-roadmap.csv"', guide)
+        self.assertEqual(self.client.get('/tools/automation-pilot-worksheet').status_code, 200)
+
     def test_pages_and_primary_contact_link(self):
         for path in (["/", "/about", "/services", "/work", "/guides", "/ai-for-business", "/tools", "/tools/automation-opportunity-calculator", "/tools/ai-workflow-readiness-assessment", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/llms.txt"] +
                      ["/services/" + s["slug"] for s in site.SERVICES] +
@@ -230,7 +240,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("What does a one-workflow automation cost?", html)
         self.assertIn("Plan the handover before launch", html)
         self.assertIn("at your normal volume and during a busy month", html)
-        self.assertIn('href="/guides/business-processes-to-automate-first#pilot-worksheet"', html)
+        self.assertIn('href="/tools/automation-pilot-worksheet"', html)
         self.assertIn("What should I share to get an automation estimate?", html)
         self.assertIn('id="pilot-worksheet"', self.client.get("/guides/business-processes-to-automate-first").get_data(as_text=True))
 

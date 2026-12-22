@@ -239,7 +239,7 @@ GUIDES = [
             ("Should a small business create an AI strategy?", "Yes, but it can be concise. A clear outcome, ranked opportunities, boundaries, owner, measurement plan and first pilot are more useful than a lengthy document."),
         ],
         "sources": [("NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"), ("OECD AI Principles", "https://oecd.ai/en/ai-principles")],
-        "service_path": "/ai-for-business", "service_label": "Explore the AI for business hub",
+        "service_path": "/ai-automation-services-india", "service_label": "Explore AI automation services",
     },
     {
         "slug": "rag-knowledge-systems-for-business",
